@@ -477,7 +477,24 @@
       "video_id": "rzrCvApNto4",
       "url": "https://www.youtube.com/shorts/rzrCvApNto4",
       "uploaded_at": "2026-11-28T00:19:20+05:30",
-      "thumbnail_checked": "2026-11-28T09:15+05:30 set"
+      "thumbnail_checked": "2026-11-28T23:03+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u092e\u093f\u091f\u094d\u091f\u0940 \u0905\u0932\u0917-\u0905\u0932\u0917 \u0915\u094d\u092f\u094b\u0902 \u0939\u094b\u0924\u0940 \u0939\u0948? (\u092d\u093e\u0917 1) | Why Is Soil Different? \ud83e\udea8 Fun Facts for Kids (Part 1)",
+        "rendered_at": "2026-11-28T22:53:55+05:30",
+        "duration_s": 110.61,
+        "publish_at_ist": "2026-11-29T10:35+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1850187929360473), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "SrlrFLBBmEY",
+        "url": "https://www.youtube.com/shorts/SrlrFLBBmEY",
+        "uploaded_at": "2026-11-28T23:02:26+05:30"
+      }
     },
     "ep076": {
       "voices": "chatterbox",
@@ -575,7 +592,8 @@
         "status": "uploaded",
         "video_id": "VC_fUxnGHwc",
         "url": "https://www.youtube.com/shorts/VC_fUxnGHwc",
-        "uploaded_at": "2026-11-28T09:15:41+05:30"
+        "uploaded_at": "2026-11-28T09:15:41+05:30",
+        "thumbnail_checked": "2026-11-28T23:02+05:30 set"
       }
     }
   }
