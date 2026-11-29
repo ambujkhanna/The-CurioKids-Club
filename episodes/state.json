@@ -493,7 +493,8 @@
         "status": "uploaded",
         "video_id": "SrlrFLBBmEY",
         "url": "https://www.youtube.com/shorts/SrlrFLBBmEY",
-        "uploaded_at": "2026-11-28T23:02:26+05:30"
+        "uploaded_at": "2026-11-28T23:02:26+05:30",
+        "thumbnail_checked": "2026-11-29T08:17+05:30 set"
       }
     },
     "ep076": {
@@ -593,7 +594,26 @@
         "video_id": "VC_fUxnGHwc",
         "url": "https://www.youtube.com/shorts/VC_fUxnGHwc",
         "uploaded_at": "2026-11-28T09:15:41+05:30",
-        "thumbnail_checked": "2026-11-28T23:02+05:30 set"
+        "thumbnail_checked": "2026-11-29T08:18+05:30 set"
+      }
+    },
+    "ep106": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 los r\u00edos van al mar? | Why Do Rivers Flow to the Sea? \ud83c\udfde\ufe0f",
+        "rendered_at": "2026-11-29T08:15:29+05:30",
+        "duration_s": 75.18,
+        "publish_at_ist": "2026-11-30T06:45+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1702755978186715), cover set",
+        "instagram": "posted (reel 18120875270084799), designed cover",
+        "status": "uploaded",
+        "video_id": "3MLiKXD6kKM",
+        "url": "https://www.youtube.com/shorts/3MLiKXD6kKM",
+        "uploaded_at": "2026-11-29T08:17:23+05:30"
       }
     }
   }
