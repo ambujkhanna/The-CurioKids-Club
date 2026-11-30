@@ -70,7 +70,7 @@ Plan and audit: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) · [`docs/GROWTH_A
 - [ ] Regenerate playlist_plan.csv on the next feature-branch analytics run before considering any playlist action; the old CSV still contains the two false positives. Keep Evolution vs Revolution and Children's Day videos in manual topic review unless a clear taxonomy fit is agreed.
 - [ ] Owner validation: compare episode-state publish timestamps with YouTube's actual publishedAt values for the top videos. The report uses state metadata for age cohorts; do not treat cohort comparisons as definitive until reconciled.
 - [ ] Owner review: inspect both Instagram bios, channel links and link-in-bio CTAs. No profile changes have been made.
-- [ ] Editorial experiment: run matched-age first-frame/hook experiments per channel; do not alter already-published videos.
+- [x] Drafted a channel-specific matched-age first-frame/hook experiment plan in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md. [ ] Owner to run the experiments using new, unpublished episodes and Studio Stayed-to-watch data.
 - [ ] Owner validation: run the explicit render-only workflow actions and inspect outputs. CurioKids: en, hi, es. AInation: use Trend Short dry run (auto topic) or an unpublished test script; EP020 is already uploaded.
 - [ ] Owner action: enable YouTube Reporting API in Google Cloud project 702229494667. The last confirmed collector response was HTTP 403 SERVICE_DISABLED; current analytics artifacts still contain no Reach Basic thumbnail-impression/CTR rows.
 - [ ] Reliability fix: review and merge the separate one-file radar syntax-fix PRs to main after checks. The feature branch already has the corrected multiline string; do not merge the growth feature PR as part of this fix.
