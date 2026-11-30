@@ -23,6 +23,16 @@ class PlaylistPlanTests(unittest.TestCase):
         keys = [(r["video_id"], r["playlist"]) for r in rows]
         self.assertEqual(len(keys), len(set(keys)))
 
+    def test_brand_terms_do_not_create_unrelated_topic_assignments(self):
+        if playlist_plan.KIDS:
+            title, unrelated = "Why Is Samsung Galaxy S26 Ultra Special?", "Space & Universe"
+        else:
+            title, unrelated = "What's a Redeem Code in Microsoft Rewards?", "AI Coding & Building"
+        rows = playlist_plan.assignments({"x": {"title": title, "language": "default"}})
+        names = {r["playlist"] for r in rows}
+        self.assertNotIn(unrelated, names)
+        self.assertIn("Needs manual topic review", names)
+
     def test_obvious_curiosity_topics_get_topic_assignments(self):
         if not playlist_plan.KIDS:
             self.skipTest("CurioKids topic taxonomy only")
