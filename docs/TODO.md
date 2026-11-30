@@ -44,8 +44,8 @@ Plan and audit: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) · [`docs/GROWTH_A
 - [x] Generate and inspect latest analytics artifacts: CurioKids run 45659908250; AInation run 45659918354. Both include country reports, market opportunities, topic performance, age cohorts, retention curves, related-video candidates and review-only playlist plans.
 - [x] Verify playlist suggestions: CurioKids 66 assignments / 2 manual topic reviews; AInation 79 / 1.
 - [x] Latest growth/analytics unit tests passed after related-video language guard: CurioKids run 45659932438; AInation run 45659941356.
-- [ ] **Owner review:** review Related Video candidates in the latest growth brief (CurioKids: 1; AInation: 3). Only add a link in Studio when the long-form video is genuinely the same lesson and spoken language.
-- [ ] **Owner review:** review playlist_plan.csv (CurioKids: 66 suggestions / 2 manual reviews; AInation: 79 / 1). No live playlists have been modified.
+- [x] Editorially triaged Related Video candidates; same-lesson recommendations and weaker matches are recorded in the 2026-11-30 follow-up below. No live links were changed.
+- [x] Audited playlist suggestions (CurioKids: 66 assignments / 2 manual reviews; AInation: 79 / 1) and found two brand-name false positives. Regression guards are in place; regenerate the old CSV before any playlist action.
 - [ ] **Owner validation:** verify state-file publish dates against actual YouTube publish dates for the top videos before relying on age-cohort comparisons.
 - [ ] **Owner review:** check both Instagram bios, channel links and link-in-bio CTAs against the current channel promises; no profile changes have been made.
 - [ ] **Editorial experiment:** plan a controlled first-frame/hook test for each channel and review retention after a comparable cohort; no scripts or published videos have been modified.
@@ -61,3 +61,16 @@ Plan and audit: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) · [`docs/GROWTH_A
 - [x] Growth-engine unit tests passed on the post-sync commit.
 - [ ] Owner render-only checks remain pending. The AInation EP020 instruction is superseded: EP020 is already uploaded; use the explicit `Trend Short dry run (auto topic)` action or an unpublished test script instead.
 - [ ] Reach Basic still requires owner enablement of YouTube Reporting API in Google Cloud project 702229494667; no API settings were changed here.
+
+
+## 2026-11-30 — Editorial triage and reliability follow-up
+
+- [x] Reviewed the previous Related Video candidates. CurioKids: recommend the English Short “Where Does Rain Come From?” → “The Water Cycle: Where Rain Comes From” (same lesson). AInation: recommend “How to Spot a Deepfake” → the matching deepfake long-form video, and “Why AI Makes Things Up” → the matching AI-hallucinations long-form video. Keep “Can AI Recognise a Fake Voice?” as a weaker related-topic candidate for owner review, not an automatic match. No YouTube Related Video setting was changed.
+- [x] Audited playlist suggestions and found two false positives: CurioKids “Samsung Galaxy S26 Ultra” was classified as Space & Universe; AInation “Redeem Code in Microsoft Rewards” was classified as AI Coding & Building. Added brand-phrase exclusions and regression tests to pipeline/playlist_plan.py and tests/test_playlist_plan.py.
+- [ ] Regenerate playlist_plan.csv on the next feature-branch analytics run before considering any playlist action; the old CSV still contains the two false positives. Keep Evolution vs Revolution and Children's Day videos in manual topic review unless a clear taxonomy fit is agreed.
+- [ ] Owner validation: compare episode-state publish timestamps with YouTube's actual publishedAt values for the top videos. The report uses state metadata for age cohorts; do not treat cohort comparisons as definitive until reconciled.
+- [ ] Owner review: inspect both Instagram bios, channel links and link-in-bio CTAs. No profile changes have been made.
+- [ ] Editorial experiment: run matched-age first-frame/hook experiments per channel; do not alter already-published videos.
+- [ ] Owner validation: run the explicit render-only workflow actions and inspect outputs. CurioKids: en, hi, es. AInation: use Trend Short dry run (auto topic) or an unpublished test script; EP020 is already uploaded.
+- [ ] Owner action: enable YouTube Reporting API in Google Cloud project 702229494667. The last confirmed collector response was HTTP 403 SERVICE_DISABLED; current analytics artifacts still contain no Reach Basic thumbnail-impression/CTR rows.
+- [ ] Reliability fix: review and merge the separate one-file radar syntax-fix PRs to main after checks. The feature branch already has the corrected multiline string; do not merge the growth feature PR as part of this fix.
