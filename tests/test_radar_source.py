@@ -26,7 +26,7 @@ class RadarSourceTests(unittest.TestCase):
         self.assertEqual(getattr(split_call.func, "attr", None), "split")
         terms = set(ast.literal_eval(split_call.func.value).split())
         self.assertTrue({"gold", "price", "pricing", "crypto", "election"} <= terms)
-        self.assertNotIn("commodities", terms - {"commodities"})
+        self.assertIn("commodities", terms)
 
 
 if __name__ == "__main__":
