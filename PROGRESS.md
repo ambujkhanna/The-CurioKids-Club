@@ -268,3 +268,5 @@
 - [x] Prepared isolated main-targeted fixes and regression tests: CurioKids PR #18; AInation PR #13. The fix-branch growth-test checks passed (CurioKids 46348978069; AInation 46348979884). These PRs remain unmerged pending owner approval; no main branch or publishing settings were changed.
 - [ ] Merge the isolated radar fixes after owner approval; then verify the next scheduled Topic Radar and Trend Short runs.
 - [ ] Complete owner-only render-only checks, YouTube Reporting API enablement, publish-date reconciliation, Instagram CTA review and controlled hook experiments.
+
+- [x] Added channel-specific first-frame/hook experiment plans in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md; execution remains pending owner scheduling and Studio metric capture.
