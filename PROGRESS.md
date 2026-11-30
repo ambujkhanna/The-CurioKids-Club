@@ -256,3 +256,15 @@
 - [ ] Render-only visual inspection remains owner-triggered; the connected GitHub integration does not expose a workflow-dispatch operation.
 - [ ] Reach Basic remains blocked until the owner enables YouTube Reporting API in Google Cloud project 702229494667.
 - No feature work was merged into `main`; no upload, publishing, playlist, public metadata, queue or schedule settings were changed by this sync.
+
+
+## 2026-11-30 — Analytics review, topic-classifier guard and radar incident
+
+- [x] Inspected latest scheduled analytics artifacts (reporting window 2026-10-30 through 2026-11-26). CurioKids: 3,636 views / 1,764 engaged views; AInation: 1,277 views / 519 engaged views. Reports still have no Reach Basic CTR rows.
+- [x] Editorially triaged prior Related Video suggestions: strong same-lesson recommendations identified for CurioKids rain/water-cycle and AInation deepfake / AI-hallucination videos; fake-voice candidate remains weaker and needs owner confirmation. No live Related Video links changed.
+- [x] Found and guarded two playlist-classifier false positives (Samsung Galaxy → Space & Universe; Microsoft Rewards redeem code → AI Coding & Building); added regression tests in both feature branches. Old generated playlist CSVs are stale until regenerated.
+- [x] Both feature-branch growth test workflows passed after classifier updates: CurioKids run 46349121594; AInation run 46349135190.
+- [x] Investigated 2026-11-29 scheduled failures: both Topic Radar jobs failed with SyntaxError: unterminated string literal in pipeline/radar.py line 49; both Trend Short render jobs failed importing the same module. Regular CurioKids daily render succeeded on 2026-11-30.
+- [x] Prepared isolated main-targeted fixes and regression tests: CurioKids PR #18; AInation PR #13. The fix-branch growth-test checks passed (CurioKids 46348978069; AInation 46348979884). These PRs remain unmerged pending owner approval; no main branch or publishing settings were changed.
+- [ ] Merge the isolated radar fixes after owner approval; then verify the next scheduled Topic Radar and Trend Short runs.
+- [ ] Complete owner-only render-only checks, YouTube Reporting API enablement, publish-date reconciliation, Instagram CTA review and controlled hook experiments.
