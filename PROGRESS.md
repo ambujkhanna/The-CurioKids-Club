@@ -270,3 +270,5 @@
 - [ ] Complete owner-only render-only checks, YouTube Reporting API enablement, publish-date reconciliation, Instagram CTA review and controlled hook experiments.
 
 - [x] Added channel-specific first-frame/hook experiment plans in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md; execution remains pending owner scheduling and Studio metric capture.
+
+- [x] Re-synced latest production episode and long-video state from main into the growth feature branch via CurioKids PR #19 / AInation PR #14. Both feature branches are now 0 commits behind main (CurioKids 109 ahead; AInation 100 ahead). No growth code was merged into main.
