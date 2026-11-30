@@ -37,7 +37,13 @@ else:
 
 def classify_topics(title: str) -> list[str]:
     """Return deterministic topic matches; an empty list means manual review, never a guessed category."""
-    words = set(__import__("re").findall(r"[a-z0-9]+", (title or "").lower()))
+    normalized = (title or "").lower()
+    # Brand/product phrases must not be classified from ambiguous words such as "galaxy" or "code".
+    if KIDS and "samsung galaxy" in normalized:
+        return []
+    if not KIDS and "microsoft rewards" in normalized and "redeem code" in normalized:
+        return []
+    words = set(__import__("re").findall(r"[a-z0-9]+", normalized))
     return [name for name, terms in TOPICS.items() if words & terms]
 
 
