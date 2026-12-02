@@ -649,9 +649,10 @@
         "status": "uploaded",
         "video_id": "7STpn6u2WO0",
         "url": "https://www.youtube.com/shorts/7STpn6u2WO0",
-        "uploaded_at": "2026-12-02T19:02:37+05:30"
+        "uploaded_at": "2026-12-02T19:02:37+05:30",
+        "thumbnail_checked": "2026-12-02T22:56+05:30 set"
       },
-      "thumbnail_checked": "2026-12-02T19:03+05:30 set"
+      "thumbnail_checked": "2026-12-02T22:57+05:30 set"
     },
     "ep095": {
       "es": {
@@ -731,6 +732,25 @@
         "url": "https://www.youtube.com/shorts/pAKbk6bV9Pw",
         "uploaded_at": "2026-12-01T15:55:59+05:30",
         "thumbnail_checked": "2026-12-02T19:03+05:30 set"
+      }
+    },
+    "ep110": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 una pajita se ve doblada en el agua? | Why Does a Straw Look Bent in Water? \ud83e\udd64",
+        "rendered_at": "2026-12-02T22:48:33+05:30",
+        "duration_s": 77.06,
+        "publish_at_ist": "2026-12-03T06:35+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1172300308632002), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "y4Cmd1m3RE8",
+        "url": "https://www.youtube.com/shorts/y4Cmd1m3RE8",
+        "uploaded_at": "2026-12-02T22:56:27+05:30"
       }
     }
   }
