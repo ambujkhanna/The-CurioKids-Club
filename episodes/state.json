@@ -633,7 +633,25 @@
       "instagram": "posted (reel 18131910982875100), designed cover",
       "video_id": "3aig5mngX2A",
       "url": "https://www.youtube.com/shorts/3aig5mngX2A",
-      "uploaded_at": "2026-12-02T11:54:05+05:30"
+      "uploaded_at": "2026-12-02T11:54:05+05:30",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0939\u092e \u0926\u093f\u0928 \u092e\u0947\u0902 \u0926\u094b \u092c\u093e\u0930 \u092c\u094d\u0930\u0936 \u0915\u094d\u092f\u094b\u0902 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902? | Why Do We Brush Our Teeth Twice a Day? \ud83e\udea5",
+        "rendered_at": "2026-12-02T18:54:44+05:30",
+        "duration_s": 104.41,
+        "publish_at_ist": "2026-12-03T09:35+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 2014998765843128), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "7STpn6u2WO0",
+        "url": "https://www.youtube.com/shorts/7STpn6u2WO0",
+        "uploaded_at": "2026-12-02T19:02:37+05:30"
+      },
+      "thumbnail_checked": "2026-12-02T19:03+05:30 set"
     },
     "ep095": {
       "es": {
@@ -712,7 +730,7 @@
         "video_id": "pAKbk6bV9Pw",
         "url": "https://www.youtube.com/shorts/pAKbk6bV9Pw",
         "uploaded_at": "2026-12-01T15:55:59+05:30",
-        "thumbnail_checked": "2026-12-02T11:54+05:30 set"
+        "thumbnail_checked": "2026-12-02T19:03+05:30 set"
       }
     }
   }
