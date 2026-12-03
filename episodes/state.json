@@ -650,7 +650,7 @@
         "video_id": "7STpn6u2WO0",
         "url": "https://www.youtube.com/shorts/7STpn6u2WO0",
         "uploaded_at": "2026-12-02T19:02:37+05:30",
-        "thumbnail_checked": "2026-12-02T22:56+05:30 set"
+        "thumbnail_checked": "2026-12-03T23:17+05:30 set"
       },
       "thumbnail_checked": "2026-12-02T22:57+05:30 set"
     },
@@ -672,7 +672,26 @@
         "url": "https://www.youtube.com/shorts/VC_fUxnGHwc",
         "uploaded_at": "2026-11-28T09:15:41+05:30",
         "thumbnail_checked": "2026-11-29T08:18+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Why Do Stars Shine? \u2b50 Fun Facts for Kids",
+      "rendered_at": "2026-12-03T23:14:20+05:30",
+      "duration_s": 73.69,
+      "publish_at_ist": "2026-12-04T17:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1193017373411460), cover set",
+      "instagram": "posted (reel 17900383677416871), designed cover",
+      "status": "uploaded",
+      "video_id": "D0_qxirspT4",
+      "url": "https://www.youtube.com/shorts/D0_qxirspT4",
+      "uploaded_at": "2026-12-03T23:16:20+05:30"
     },
     "ep106": {
       "es": {
@@ -750,7 +769,8 @@
         "status": "uploaded",
         "video_id": "y4Cmd1m3RE8",
         "url": "https://www.youtube.com/shorts/y4Cmd1m3RE8",
-        "uploaded_at": "2026-12-02T22:56:27+05:30"
+        "uploaded_at": "2026-12-02T22:56:27+05:30",
+        "thumbnail_checked": "2026-12-03T23:16+05:30 set"
       }
     }
   }
