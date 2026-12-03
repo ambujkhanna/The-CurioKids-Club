@@ -691,7 +691,8 @@
       "status": "uploaded",
       "video_id": "D0_qxirspT4",
       "url": "https://www.youtube.com/shorts/D0_qxirspT4",
-      "uploaded_at": "2026-12-03T23:16:20+05:30"
+      "uploaded_at": "2026-12-03T23:16:20+05:30",
+      "thumbnail_checked": "2026-12-04T03:11+05:30 set"
     },
     "ep106": {
       "es": {
@@ -770,7 +771,26 @@
         "video_id": "y4Cmd1m3RE8",
         "url": "https://www.youtube.com/shorts/y4Cmd1m3RE8",
         "uploaded_at": "2026-12-02T22:56:27+05:30",
-        "thumbnail_checked": "2026-12-03T23:16+05:30 set"
+        "thumbnail_checked": "2026-12-04T03:12+05:30 set"
+      }
+    },
+    "ep082": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 me suena la pancita? | Why Does My Tummy Rumble? \ud83c\udf7d\ufe0f",
+        "rendered_at": "2026-12-04T03:09:18+05:30",
+        "duration_s": 82.15,
+        "publish_at_ist": "2026-12-04T05:50+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1150468427853371), cover set",
+        "instagram": "posted (reel 18199216993396458), designed cover",
+        "status": "uploaded",
+        "video_id": "p-2hs3j48dk",
+        "url": "https://www.youtube.com/shorts/p-2hs3j48dk",
+        "uploaded_at": "2026-12-04T03:11:33+05:30"
       }
     }
   }
