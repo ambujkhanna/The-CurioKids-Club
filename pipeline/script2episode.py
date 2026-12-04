@@ -164,7 +164,8 @@ def build(path):
     q = re.sub(r"\s*(fun facts for kids|explained simply)\s*$", "", re.sub(r"[^\w\s?!',.:-]", "", title), flags=re.I).strip(" |-")
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
     q = re.sub(r"\s{2,}", " ", q)
-    from visual_planner import plan_board\n    eps = []; last_board = -9
+    from visual_planner import plan_board
+    eps = []; last_board = -9
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
         if l["hint"] or i == 0:
