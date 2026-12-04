@@ -22,6 +22,6 @@ jobs:
       - name: Syntax check
         run: python -m py_compile pipeline/visual_planner.py pipeline/script2episode.py pipeline/validate_episode.py
       - name: Test topic-to-scene selection
-        run: PYTHONPATH=pipeline python -m unittest tests.test_visual_planner -v
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_planner.py' -v
       - name: Validate episode library
         run: python pipeline/validate_episode.py episodes/*/episode.json
