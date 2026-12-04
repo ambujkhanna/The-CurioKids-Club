@@ -102,3 +102,31 @@ Two board types put **real** pictures in the card. They use no API key and are c
 ## Ideas for the next scenes
 
 `zoom_in` (look inside: a heart, a cell, a computer chip) · `build_up` (parts assemble: a sandwich, a robot) · `day_night` (Earth turns, Sun and Moon) · `food_chain` · `tokens` (a sentence splits into coloured chunks for AInation). Add them to `pipeline/scenes.py`, `BUILDERS` and the validator's `TYPES`.
+
+
+## Topic-specific visual scenes (CurioKids)
+
+Use animated scenes that demonstrate the subject rather than relying on a generic tick/cross or a single icon.
+
+- `road_scene`: cartoon road with a moving car and lane markings. `mode: "traffic"` progressively introduces cars, pedestrians, bikes and signs. `mode: "hazards"` shows falling rain, wet-road reflections, roadworks cones and unexpected hazards. Use short, spoken cue words on each item.
+- `tokens`: splits a short phrase into readable chunks, highlights each active piece, and reveals the complete token sequence. Use for age-appropriate language/AI literacy episodes.
+
+Example road board:
+```json
+{"type":"road_scene","title":"WHAT CAN WE SEE?","mode":"traffic","items":[
+ {"label":"Cars","icon":"🚙","cue":"cars"},
+ {"label":"People","icon":"🚶","cue":"people"},
+ {"label":"Bikes","icon":"🚲","cue":"bikes"}
+]}
+```
+
+Example hazard board:
+```json
+{"type":"road_scene","title":"TRICKY ROAD CONDITIONS","mode":"hazards","items":[
+ {"label":"Heavy rain","icon":"🌧️","cue":"rain"},
+ {"label":"Roadworks","icon":"🚧","cue":"roadworks"},
+ {"label":"Unexpected hazards","icon":"⚠️","cue":"hazards"}
+]}
+```
+
+Use the CurioKids illustration language and 3D/house icon pipeline; do not use AInation's Dad/Teen characters, real-photo treatment, or room styling. For future scripts, prefer a subject-specific picture or animated diagram when the dialogue describes a real object, place, action or process. Use generic symbols only when they communicate the idea more clearly than an illustration.
