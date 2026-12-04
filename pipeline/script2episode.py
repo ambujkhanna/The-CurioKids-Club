@@ -178,7 +178,7 @@ def build(path):
                 e["board"] = {"type": "title", "left": {"icon": a[0] or "❓", "label": _short(a[1].upper(), 28)},
                               "right": {"icon": b[0] or "💡", "label": _short(b[1].upper(), 28)}, "subtitle": _short(q), "mid": "→"}
             else:
-                planned = None if (i == 0 and head.get("TITLE_BOARD") and "->" in head["TITLE_BOARD"]) else plan_board(l["text"], title, auto_icon, kids=KIDS)
+                planned = None if l["hint"] or (i == 0 and head.get("TITLE_BOARD") and "->" in head["TITLE_BOARD"]) else plan_board(l["text"], title, auto_icon, kids=KIDS)
                 if planned:
                     e["board"] = planned
                 else:
