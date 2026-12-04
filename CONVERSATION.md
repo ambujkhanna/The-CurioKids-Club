@@ -257,3 +257,7 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 
 ## 2026-12-04 19:10 IST (13:40 UTC) — User requested AInation visual upgrade be merged and applied to CurioKids
 AInation PR #21 was merged to main (squash commit 54da7dd52707683f3c8c37a80a6f6b5d7fa4d488) after the user reviewed the improved preview and approved proceeding. Started CurioKids branch `feature/topic-specific-visual-scenes` from current main. Added reusable `tokens` and kid-styled `road_scene` scene builders, validator registration and authoring docs. Preserve CurioKids' Leo/Mia, clay-style visual language, 3D/house icons and existing camera/spotlight approach; do not copy AInation Dad/Teen or photo styling. Validation and rendered preview are still pending; do not merge the CurioKids branch until those pass.
+
+
+## 2026-12-04 — Automatic visual planner
+User approved moving beyond episode-specific scene additions to automatic visual planning for both channels. Created `feature/automatic-visual-planner` in CurioKids. Converter uses a deterministic planner when no manual hint exists; channel renderer and kids art style remain distinct. Validation and tests are required before merge.

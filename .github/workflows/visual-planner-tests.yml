@@ -1,0 +1,27 @@
+name: Automatic visual planner checks
+on:
+  pull_request:
+    paths:
+      - "pipeline/visual_planner.py"
+      - "pipeline/script2episode.py"
+      - "pipeline/validate_episode.py"
+      - "tests/test_visual_planner.py"
+      - "episodes/**"
+      - ".github/workflows/visual-planner-tests.yml"
+permissions:
+  contents: read
+jobs:
+  planner-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check
+        run: python -m py_compile pipeline/visual_planner.py pipeline/script2episode.py pipeline/validate_episode.py
+      - name: Test topic-to-scene selection
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_planner.py' -v
+      - name: Validate episode library
+        run: python pipeline/validate_episode.py episodes/*/episode.json
