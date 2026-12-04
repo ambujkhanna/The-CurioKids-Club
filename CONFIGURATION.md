@@ -21,7 +21,7 @@ When you add or change a variable, update this file in both repos and add a line
 
 | Variable | Kids default | AInation default | Values and what they do |
 |---|---|---|---|
-| `THEME` | (not used: kids look) | `studio_open` | AInation room look: `classic` (old living room) · `studio_light` · `studio_dark` · `studio_open` (light studio, no board frame; **chosen**) |
+| `THEME` | (not used: kids look) | `classic` | AInation room look: `classic` (original living room; **chosen**) · `studio_light` · `studio_dark` · `studio_open` (light studio, no board frame) |
 | `BOARD_STYLE` | – | `hanging` | AInation board look: `hanging` · `display` · `whiteboard`. The long-video **Run workflow** box can override it for one run |
 | `PANEL` | empty = automatic | – | Kids board look: empty = glass `card` when a HD background is on, else `stage` · force `stage` · `card` · `cloud` · `book` |
 | `ART` | `on` | – | Kids HD clay backgrounds and picture boards (`assets/art/`). `off` = old drawn playroom, picture boards fall back to icon boards |
@@ -44,7 +44,7 @@ When you add or change a variable, update this file in both repos and add a line
 | Variable | Kids default | AInation default | Values and what they do |
 |---|---|---|---|
 | `INTRO` | `on` | `on` | Logo intro on **long videos** (2 s, shows the topic; kids version has blasting sparklers) |
-| `SHORT_INTRO` | `off` | `off` | Logo intro on **Shorts**. Off since 2026-11-22: Shorts start straight with the hook (better for "viewed vs swiped away"). Rule: any intro must show the title/topic |
+| `SHORT_INTRO` | `off` | `off` | Logo intro on **Shorts**. Off since 2026-11-22: Shorts start straight with the hook. Independently, the video's topic appears as a banner over the actual opening footage for 5 seconds; no separate title card or intro delay |
 | `OUTRO` | `on` | `on` | "Find us online" end card on long videos (and Shorts, unless `SHORT_OUTRO` says otherwise) |
 | `SHORT_OUTRO` | empty = follow `OUTRO` | empty = follow `OUTRO` | `off` = no end card on Shorts |
 | `PUBLISH_WINDOW` | `17:00-20:00` | `17:00-20:00` | IST time window the upload is scheduled inside (English videos) |
@@ -165,7 +165,7 @@ Full board reference: `SCRIPT_GUIDE_*.md` and `docs/ANIMATED_SCENES.md`.
 | `STATE_BOT` | Git name used when the run saves `state.json` |
 | `ANALYTICS_CHANNEL_KEY`, `ANALYTICS_DB_PATH`, `ANALYTICS_OUTPUT_DIR` | Analytics storage locations |
 
-Fixed in code (not variables): Shorts render at 24 fps; intro 2.0 s, outro 3.5 s; kids hook card waits 2.35 s; gentle camera push-in (`SMOOTH_CAM`).
+Fixed in code (not variables): Shorts render at 24 fps; topic banner overlays the actual opening scene for 5.0 seconds (no added duration); intro 2.0 s, outro 3.5 s; kids hook card waits 2.35 s; gentle camera push-in (`SMOOTH_CAM`).
 
 ---
 
@@ -184,3 +184,4 @@ Fixed in code (not variables): Shorts render at 24 fps; intro 2.0 s, outro 3.5 s
 | 2026-11-23 05:00 IST (2026-11-22 23:30 UTC) | `CAM_STYLE=steady` also for AInation (full frame, spotlight, 2 % step). AInation `TREND_SHORTS=on` (repo variable; separate Google Cloud projects confirmed). |
 | 2026-11-23 06:30 IST (01:00 UTC) | Weekly art run: `ART_WEEKLY`, `ART_AUTO_COMMIT`, `ART_DAYS`, secrets `KAGGLE_USERNAME` / `KAGGLE_KEY`. AInation: `BOARD_BRIDGE` (on). Analytics: audience by country. |
 | 2026-11-23 07:15 IST (01:45 UTC) | `TREND_CHECK_MODEL` (hybrid: big model writes, small model checks). |
+| 2026-12-04 15:30 IST (10:00 UTC) | AInation default theme set to `classic`; both channels overlay each Short's topic on the actual opening footage for 5 seconds. |
