@@ -126,3 +126,10 @@
 - [ ] New Visual Engine integrated dry-run 44739867903, triggered by the episode-validator fix on `feature/modern-visual-engine`, is still in progress. Inspect its final MP4/contact-sheet artifact and visually review before accepting.
 - [ ] Safe Daily Short dry-run remains pending in both repositories; the GitHub integration used here does not expose workflow dispatch. Do not use the scheduled/publish default.
 - [ ] Visual Engine remains feature-branch-only; no merge to `main` or production default change without owner visual approval.
+
+
+## 2026-12-04 19:10 IST (13:40 UTC) — CurioKids topic-specific visual scene upgrade
+- Started `feature/topic-specific-visual-scenes` from current `main`.
+- Ported reusable progressive token visual and topic-specific animated road scene to the CurioKids scene engine, preserving the children's visual style, Leo/Mia cast, clay backgrounds, and existing 3D/house icon rendering.
+- Registered both scene types and item limits in the episode validator; documented usage and authoring guidance.
+- These are reusable scene types for future episodes, not an automatic semantic visual planner yet. Next: validate all episodes, render at least one CurioKids preview, inspect visuals and fix issues before opening/merging a PR.
