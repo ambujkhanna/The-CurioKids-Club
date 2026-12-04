@@ -332,8 +332,108 @@ def build_plant_growth(E, i, t0, t1, sc):
     E.el(t0, t1, _safe(draw), None, (px, gy))
 
 
+
+# ------------------------------------------------------------------ tokens: phrase splits into readable pieces
+def build_tokens(E, i, t0, t1, sc):
+    """Progressively reveal word pieces, highlight the active token, then show the complete sequence."""
+    raw = sc.get("items") or [{"label": part} for part in sc.get("text", "Hello world").split()]
+    items = raw[:6]; n = len(items)
+    if not n: return
+    top = _title(E, i, t0, t1, sc) + 18
+    start = E.cue_t(i, sc, t0 + 0.35)
+    times = [E.cue_t(i, it, start + k * 0.48) if it.get("cue") else start + k * 0.48 for k, it in enumerate(items)]
+    gap = 18; w = min(220, (E.BW - 100 - gap * (n - 1)) / n); h = 150
+    x0 = E.BCX - (n * w + (n - 1) * gap) / 2
+    cy = top + (E.BY + E.BH - top) * 0.43
+    def draw(c, t, e):
+        current = max([k for k in range(n) if t >= times[k]] or [-1])
+        for k, it in enumerate(items):
+            if t < times[k] - 0.04: continue
+            active = k == current; u = _back((t - times[k]) / 0.32)
+            x = x0 + k * (w + gap)
+            _card(c, x, cy - h / 2, w, h, TINTS[k % len(TINTS)], 1.0, 24)
+            c.save(); c.translate(x + w / 2, cy); c.scale(0.88 + 0.12 * u, 0.88 + 0.12 * u)
+            E.big_text(c, it.get("label", ""), 0, 0, 46, NAVY, w - 24, lines=2, min_size=26)
+            c.restore()
+            if active: c.drawCircle(x + w - 18, cy - h / 2 + 18, 9 + 3 * math.sin(t * 8), _p("#2ECC71"))
+        if current >= 0:
+            x = x0 + current * (w + gap) + w / 2
+            c.drawLine(x0 + w / 2, cy + h / 2 + 30, x, cy + h / 2 + 30, _p("#2F80ED", 1, 8))
+        if t >= times[-1] + 0.35:
+            E.big_text(c, "TOKENS → AI", E.BCX, cy + h / 2 + 105, 38, "#2878E8", E.BW - 80, lines=1, min_size=26)
+    E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+
+
+# ------------------------------------------------------------------ road_scene: topic-specific road illustration for kids explanations
+def build_road_scene(E, i, t0, t1, sc):
+    """Cartoon road, moving car, lane markings and progressively revealed road users or hazards."""
+    items = sc.get("items", [])[:4]
+    if not items: return
+    top = _title(E, i, t0, t1, sc) + 4
+    times = _times(E, i, t0, items, 0.9)
+    L, R = E.BX + 28, E.BX + E.BW - 28
+    road_top = top + 92
+    road_bottom = E.BY + E.BH - 54
+    road_mid = (road_top + road_bottom) / 2
+    mode = sc.get("mode", "traffic")
+    def draw(c, t, e):
+        c.drawRect(skia.Rect.MakeLTRB(L, top + 8, R, road_bottom), _p("#DDF3FF"))
+        c.drawRect(skia.Rect.MakeLTRB(L, road_top + 48, R, road_bottom), _p("#A5D68A"))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(L, road_top + 82, R, road_bottom + 24), 26, 26), _p("#596579"))
+        c.drawLine(L + 12, road_top + 90, R - 12, road_top + 90, _p("#FFFFFF", 0.9, 7))
+        dash_y = road_mid + 42
+        offset = (t * 95) % 130
+        x = L - 130 + offset
+        while x < R:
+            c.drawRRect(_rr(x, dash_y, 58, 10, 5), _p("#FFE082"))
+            x += 130
+        # Bright cartoon car moving along the lane
+        car_x = L + 145 + ((t - t0) * 42) % max(150, R - L - 290)
+        car_y = road_bottom - 66
+        c.drawOval(skia.Rect.MakeXYWH(car_x - 82, car_y + 25, 164, 20), _p("#263238", 0.18, blur=7))
+        c.drawRRect(_rr(car_x - 84, car_y - 28, 168, 62, 20), _p("#FF7043"))
+        c.drawRRect(_rr(car_x - 43, car_y - 68, 90, 48, 18), _p("#81D4FA"))
+        c.drawRRect(_rr(car_x - 34, car_y - 60, 32, 30, 8), _p("#E1F5FE"))
+        c.drawRRect(_rr(car_x + 5, car_y - 60, 32, 30, 8), _p("#E1F5FE"))
+        for wx in (car_x - 54, car_x + 54):
+            c.drawCircle(wx, car_y + 31, 18, _p("#263238")); c.drawCircle(wx, car_y + 31, 8, _p("#CFD8DC"))
+        cur = max([k for k in range(len(items)) if t >= times[k]] or [-1])
+        if mode == "traffic":
+            actors = [("🚙", L + 230, road_top + 112), ("🚶", E.BCX, road_top + 110),
+                      ("🚲", R - 220, road_top + 115), ("🚦", R - 80, road_top + 30)]
+            for k, (ico, ax, ay) in enumerate(actors[:len(items)]):
+                if t < times[k]: continue
+                u = _back((t - times[k]) / 0.4)
+                _icon(E, c, ico, ax, ay, 1.25 * u)
+                c.drawRRect(_rr(ax - 54, ay - 62, 108, 124, 18), _p("#2ECC71", 0.9, 4))
+                E.pill(c, ax, ay + 82, items[k].get("label", ""), "#167D55", 26)
+        else:
+            if mode in ("rain", "hazards") and (mode == "rain" or cur == 0):
+                for k in range(28):
+                    rx = L + ((k * 83 + t * (80 + (k % 3) * 14)) % (R - L))
+                    ry = road_top - 10 + ((k * 39 + t * 145) % (road_bottom - road_top + 24))
+                    c.drawLine(rx, ry, rx - 10, ry + 22, _p("#2196F3", 0.75, 4))
+                E.pill(c, L + 120, road_top + 26, "HEAVY RAIN", "#1976D2", 26)
+                c.drawOval(skia.Rect.MakeXYWH(L + 48, road_bottom - 42, 160, 18), _p("#90CAF9", 0.55, blur=5))
+                c.drawOval(skia.Rect.MakeXYWH(R - 210, road_bottom - 36, 150, 16), _p("#90CAF9", 0.5, blur=5))
+            if mode in ("roadworks", "hazards") and (mode == "roadworks" or cur == 1):
+                for k in range(4):
+                    cx = E.BCX + 12 + k * 62; cy = road_mid + 12
+                    pth = skia.Path(); pth.moveTo(cx, cy - 34); pth.lineTo(cx - 25, cy + 28); pth.lineTo(cx + 25, cy + 28); pth.close()
+                    c.drawPath(pth, _p("#FF8F00"))
+                    c.drawLine(cx - 17, cy + 6, cx + 17, cy + 6, _p("#FFFFFF", 1, 6))
+                E.pill(c, E.BCX, road_top + 26, "ROAD WORKS", "#EF6C00", 26)
+            if mode == "hazards" and cur >= 2:
+                _icon(E, c, "⚠️", R - 120, road_top + 34, 1.5, 1.0, rot=4 * math.sin(t * 4))
+                _icon(E, c, "🚧", E.BCX + 120, road_mid - 8, 1.25)
+            if cur >= 0:
+                _icon(E, c, items[cur].get("icon", "⚠️"), E.BCX, road_top + 36, 1.0, 1.0, rot=2 * math.sin(t * 3))
+                E.pill(c, E.BCX, road_top + 94, items[cur].get("label", ""), "#D35400", 26)
+    E.el(t0, t1, _safe(draw), None, (E.BCX, road_mid))
+
+
 BUILDERS = {"lifecycle": build_lifecycle, "flow": build_flow, "transform": build_transform,
-            "water_cycle": build_water_cycle, "plant_growth": build_plant_growth}
+            "water_cycle": build_water_cycle, "plant_growth": build_plant_growth, "tokens": build_tokens, "road_scene": build_road_scene}
 
 
 # ------------------------------------------------------------------ list designs (lighter alternatives to the full-width rows)
