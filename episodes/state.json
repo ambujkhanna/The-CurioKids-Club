@@ -692,7 +692,24 @@
       "video_id": "D0_qxirspT4",
       "url": "https://www.youtube.com/shorts/D0_qxirspT4",
       "uploaded_at": "2026-12-03T23:16:20+05:30",
-      "thumbnail_checked": "2026-12-04T16:29+05:30 set"
+      "thumbnail_checked": "2026-12-04T16:29+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0924\u093e\u0930\u0947 \u0915\u094d\u092f\u094b\u0902 \u091a\u092e\u0915\u0924\u0947 \u0939\u0948\u0902? | Why Do Stars Shine? \u2b50",
+        "rendered_at": "2026-12-04T23:03:38+05:30",
+        "duration_s": 104.23,
+        "publish_at_ist": "2026-12-05T10:55+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1718411373036563), cover set",
+        "instagram": "posted (reel 17915467908663545) with the 2 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "Qp0BlDdKVWE",
+        "url": "https://www.youtube.com/shorts/Qp0BlDdKVWE",
+        "uploaded_at": "2026-12-04T23:09:46+05:30"
+      }
     },
     "ep106": {
       "es": {
@@ -791,7 +808,7 @@
         "video_id": "p-2hs3j48dk",
         "url": "https://www.youtube.com/shorts/p-2hs3j48dk",
         "uploaded_at": "2026-12-04T03:11:33+05:30",
-        "thumbnail_checked": "2026-12-04T16:29+05:30 set"
+        "thumbnail_checked": "2026-12-04T23:10+05:30 set"
       }
     },
     "ep077": {
@@ -822,7 +839,8 @@
         "status": "uploaded",
         "video_id": "H5E7F2SQ0zM",
         "url": "https://www.youtube.com/shorts/H5E7F2SQ0zM",
-        "uploaded_at": "2026-12-04T16:28:46+05:30"
+        "uploaded_at": "2026-12-04T16:28:46+05:30",
+        "thumbnail_checked": "2026-12-04T23:10+05:30 set"
       }
     }
   }
