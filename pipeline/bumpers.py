@@ -498,11 +498,11 @@ def wrap(mp4, long=False, topic=None):
     use_out = os.environ.get("OUTRO", "on").strip().lower() not in ("off", "0", "false", "no")
     use_topic = bool(topic) and not long
     if not (use_in or use_out or use_topic): return "intro/outro off"
-    if use_topic:
-        _add_topic_banner(mp4, topic, long=False, duration=5.0)
     if not long and _dur(mp4) + INTRO_S * use_in + OUTRO_S * use_out > 179:
         return "intro/outro skipped (the Short would go over 180 s)"
     try:
+        if use_topic:
+            _add_topic_banner(mp4, topic, long=False, duration=5.0)
         d = tempfile.mkdtemp(); parts = []
         if use_in: parts.append(make_intro(os.path.join(d, "intro.mp4"), long))
         parts.append(mp4)
@@ -518,7 +518,8 @@ def wrap(mp4, long=False, topic=None):
                 "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp]
         subprocess.run(cmd, check=True)
         os.replace(tmp, mp4)
-        return "added " + " + ".join(x for x, on in (("intro", use_in), ("outro", use_out)) if on)
+        added = [x for x, on in (("topic banner (5 s)", use_topic), ("intro", use_in), ("outro", use_out)) if on]
+        return "added " + " + ".join(added)
     except Exception as e:  # never lose the video because of the extras
         print("note: intro/outro not added:", e)
         return f"intro/outro not added: {e}"[:160]
