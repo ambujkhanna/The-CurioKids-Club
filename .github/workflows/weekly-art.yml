@@ -58,9 +58,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install
+      - name: Install system dependencies
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1
+
+      - name: Install Python dependencies
         if: steps.gate.outputs.go == 'yes'
         run: pip install -q "kaggle==1.6.17" pillow numpy skia-python
+
+      - name: Verify Skia
+        if: steps.gate.outputs.go == 'yes'
+        run: python -c "import skia; print('Skia import OK')"
 
       - name: 1. What is missing?
         id: queue
