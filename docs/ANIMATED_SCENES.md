@@ -130,3 +130,7 @@ Example hazard board:
 ```
 
 Use the CurioKids illustration language and 3D/house icon pipeline; do not use AInation's Dad/Teen characters, real-photo treatment, or room styling. For future scripts, prefer a subject-specific picture or animated diagram when the dialogue describes a real object, place, action or process. Use generic symbols only when they communicate the idea more clearly than an illustration.
+
+
+## Automatic visual planning
+Custom scripts use `pipeline/visual_planner.py` when no explicit board hint is supplied. Manual hints remain authoritative. Conservative topic signals select dedicated scenes for road/traffic and driving hazards, the water cycle, plant growth, tokenization, and clearly signalled input-process-output flows. If no dedicated scene is a confident match, a relevant subject picture or existing big-board fallback is used. This is deterministic keyword-based planning, not general semantic understanding.
