@@ -692,7 +692,7 @@
       "video_id": "D0_qxirspT4",
       "url": "https://www.youtube.com/shorts/D0_qxirspT4",
       "uploaded_at": "2026-12-03T23:16:20+05:30",
-      "thumbnail_checked": "2026-12-04T03:11+05:30 set"
+      "thumbnail_checked": "2026-12-04T16:29+05:30 set"
     },
     "ep106": {
       "es": {
@@ -790,7 +790,8 @@
         "status": "uploaded",
         "video_id": "p-2hs3j48dk",
         "url": "https://www.youtube.com/shorts/p-2hs3j48dk",
-        "uploaded_at": "2026-12-04T03:11:33+05:30"
+        "uploaded_at": "2026-12-04T03:11:33+05:30",
+        "thumbnail_checked": "2026-12-04T16:29+05:30 set"
       }
     },
     "ep077": {
@@ -804,6 +805,25 @@
       "duration_s": 75.99,
       "status": "rendered",
       "note": "dry run"
+    },
+    "ep107": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfQu\u00e9 hace las olas del mar? | What Makes Waves in the Sea? \ud83c\udf0a",
+        "rendered_at": "2026-12-04T16:26:48+05:30",
+        "duration_s": 74.6,
+        "publish_at_ist": "2026-12-05T07:10+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1730812295235460), cover set",
+        "instagram": "posted (reel 17884144587548738), designed cover",
+        "status": "uploaded",
+        "video_id": "H5E7F2SQ0zM",
+        "url": "https://www.youtube.com/shorts/H5E7F2SQ0zM",
+        "uploaded_at": "2026-12-04T16:28:46+05:30"
+      }
     }
   }
 }
