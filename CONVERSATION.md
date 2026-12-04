@@ -253,3 +253,7 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 - 2026-11-23 07:15 IST (01:45 UTC): Owner: decide more languages on data → **audience by country** added to analytics. **Weekly Kaggle art run** built (secrets added; first manual run next). Hybrid trend model option. AInation board bridge. **docs/PLATFORMS.md** for more platforms (advice: Threads → Pinterest → LinkedIn → Bluesky).
 - 2026-11-23 08:30 IST (03:00 UTC): **Plans:** make the code private but keep free runs (docs/PRIVATE_CODE_PLAN.md), Pinterest for kids (docs/PINTEREST_PLAN.md); open tasks in **docs/TODO.md**. LICENSE: All rights reserved. 14B model not better than 7B.
 - 2026-11-23 09:15 IST (03:45 UTC): ▶ CURRENT STATE snapshot added at the top of this file; HOW_IT_WORKS.md refreshed.
+
+
+## 2026-12-04 19:10 IST (13:40 UTC) — User requested AInation visual upgrade be merged and applied to CurioKids
+AInation PR #21 was merged to main (squash commit 54da7dd52707683f3c8c37a80a6f6b5d7fa4d488) after the user reviewed the improved preview and approved proceeding. Started CurioKids branch `feature/topic-specific-visual-scenes` from current main. Added reusable `tokens` and kid-styled `road_scene` scene builders, validator registration and authoring docs. Preserve CurioKids' Leo/Mia, clay-style visual language, 3D/house icons and existing camera/spotlight approach; do not copy AInation Dad/Teen or photo styling. Validation and rendered preview are still pending; do not merge the CurioKids branch until those pass.
