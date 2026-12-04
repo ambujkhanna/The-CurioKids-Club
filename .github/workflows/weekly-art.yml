@@ -83,6 +83,27 @@ jobs:
         id: kaggle
         if: steps.gate.outputs.go == 'yes' && steps.queue.outputs.count != '0'
         run: |
+          # Kaggle CLI 1.6.17 uses Latin-1 in parts of its upload path. Strip invisible
+          # Unicode format characters from copied secrets and request strings first.
+          export KAGGLE_USERNAME="$(printf '%s' "$KAGGLE_USERNAME" | python -c 'import sys,unicodedata; print("".join(c for c in sys.stdin.read() if unicodedata.category(c) != "Cf").strip())')"
+          export KAGGLE_KEY="$(printf '%s' "$KAGGLE_KEY" | python -c 'import sys,unicodedata; print("".join(c for c in sys.stdin.read() if unicodedata.category(c) != "Cf").strip())')"
+          python - <<'PY'
+          import json, unicodedata
+          p = "out/art_requests/art_requests.json"
+          def clean(value):
+              if isinstance(value, str):
+                  return "".join(c for c in value if unicodedata.category(c) != "Cf")
+              if isinstance(value, list):
+                  return [clean(v) for v in value]
+              if isinstance(value, dict):
+                  return {clean(k): clean(v) for k, v in value.items()}
+              return value
+          with open(p, encoding="utf-8") as f:
+              data = clean(json.load(f))
+          with open(p, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=True, indent=1)
+          print("Sanitized invisible Unicode format characters from Kaggle request payload")
+          PY
           SLUG="$(echo "${GITHUB_REPOSITORY#*/}" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9\n' '-' | cut -c1-30 | sed 's/-*$//')"
           DS="$KAGGLE_USERNAME/$SLUG-art-requests"; KN="$KAGGLE_USERNAME/$SLUG-art-auto"
           echo "ds=$DS" >> "$GITHUB_OUTPUT"; echo "kn=$KN" >> "$GITHUB_OUTPUT"
