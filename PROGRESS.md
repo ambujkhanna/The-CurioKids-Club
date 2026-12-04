@@ -133,3 +133,9 @@
 - Ported reusable progressive token visual and topic-specific animated road scene to the CurioKids scene engine, preserving the children's visual style, Leo/Mia cast, clay backgrounds, and existing 3D/house icon rendering.
 - Registered both scene types and item limits in the episode validator; documented usage and authoring guidance.
 - These are reusable scene types for future episodes, not an automatic semantic visual planner yet. Next: validate all episodes, render at least one CurioKids preview, inspect visuals and fix issues before opening/merging a PR.
+
+
+## 2026-12-04 — Automatic visual planner
+- Added deterministic topic-aware scene selection to custom-script conversion; manual hints retain priority.
+- Initial scene families: road/traffic and driving hazards, water cycle, plant growth, tokenization, input-process-output flows; conservative picture fallback otherwise.
+- Rules-based first version; pending syntax/episode validation and representative planner tests. No render is claimed yet.
