@@ -708,7 +708,8 @@
         "status": "uploaded",
         "video_id": "Qp0BlDdKVWE",
         "url": "https://www.youtube.com/shorts/Qp0BlDdKVWE",
-        "uploaded_at": "2026-12-04T23:09:46+05:30"
+        "uploaded_at": "2026-12-04T23:09:46+05:30",
+        "thumbnail_checked": "2026-12-05T08:50+05:30 set"
       }
     },
     "ep106": {
@@ -840,7 +841,26 @@
         "video_id": "H5E7F2SQ0zM",
         "url": "https://www.youtube.com/shorts/H5E7F2SQ0zM",
         "uploaded_at": "2026-12-04T16:28:46+05:30",
-        "thumbnail_checked": "2026-12-04T23:10+05:30 set"
+        "thumbnail_checked": "2026-12-05T08:51+05:30 set"
+      }
+    },
+    "ep093": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 las manzanas se ponen caf\u00e9s? | Why Do Apples Turn Brown? \ud83c\udf4e",
+        "rendered_at": "2026-12-05T08:43:51+05:30",
+        "duration_s": 81.09,
+        "publish_at_ist": "2026-12-06T06:05+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 4612371952384736), cover set",
+        "instagram": "posted (reel 18097674767179252) with the 1.5 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "xVxyFVyNWKA",
+        "url": "https://www.youtube.com/shorts/xVxyFVyNWKA",
+        "uploaded_at": "2026-12-05T08:50:15+05:30"
       }
     }
   }
