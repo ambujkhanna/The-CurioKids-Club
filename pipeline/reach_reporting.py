@@ -55,8 +55,18 @@ def reporting_clients():
 
 
 def find_or_create_job(service, ensure_job: bool = False) -> dict[str, Any] | None:
-    response = service.jobs().list(pageSize=50).execute()
-    jobs = response.get("jobs", []) or []
+    """Find the channel's Reach Basic job, following job-list pagination."""
+    jobs: list[dict[str, Any]] = []
+    page_token = None
+    while True:
+        kwargs = {}
+        if page_token:
+            kwargs["pageToken"] = page_token
+        response = service.jobs().list(**kwargs).execute()
+        jobs.extend(response.get("jobs", []) or [])
+        page_token = response.get("nextPageToken")
+        if not page_token:
+            break
     for job in jobs:
         if job.get("reportTypeId") == REPORT_TYPE:
             return job
