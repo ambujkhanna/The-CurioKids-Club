@@ -273,64 +273,131 @@ def build_water_cycle(E, i, t0, t1, sc):
 
 # ------------------------------------------------------------------ plant growth (soil cross-section)
 def build_plant_growth(E, i, t0, t1, sc):
-    items = (sc.get("items") or [{"label": "Seed"}, {"label": "Roots"}, {"label": "Shoot"}, {"label": "Leaves"}, {"label": "Tree"}])[:5]
+    """Show a biologically connected seed-to-tree sequence across the soil line."""
+    items = (sc.get("items") or [{"label": "Seed"}, {"label": "Roots"}, {"label": "Shoot"}, {"label": "Leaves"}, {"label": "Plant"}])[:5]
     n = len(items)
+    if n < 5:  # the five growth stages are structural, even when some cue words are absent
+        defaults = [{"label": "Seed"}, {"label": "Roots"}, {"label": "Shoot"}, {"label": "Leaves"}, {"label": "Plant"}]
+        items = (items + defaults[n:])[:5]
     top = _title(E, i, t0, t1, sc)
     times = _times(E, i, t0, items, 1.3)
     L, R, T, B = E.BX + 20, E.BX + E.BW - 20, top + 10, E.BY + E.BH - 20
     W, H = R - L, B - T
-    gy = T + H * 0.58  # ground line
-    px = L + W * 0.5
-
-    def stage(k): return _smooth((t_now[0] - times[k]) / 1.1) if k < n and t_now[0] >= times[k] else 0.0
+    gy = T + H * 0.58  # the visible soil surface
+    px = E.BCX
     t_now = [0.0]
+
+    def stage(k):
+        return _smooth((t_now[0] - times[k]) / 1.1) if t_now[0] >= times[k] else 0.0
 
     def draw(c, t, e):
         t_now[0] = t
-        c.save(); c.clipRect(skia.Rect.MakeLTRB(L, T, R, B))
-        sky = skia.Paint(AntiAlias=True); sky.setShader(skia.GradientShader.MakeLinear([(0, T), (0, gy)], [_c("#C8ECFF"), _c("#F2FBFF")]))
+        s0, s1, s2, s3, s4 = (stage(k) for k in range(5))
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(L, T, R, B))
+
+        sky = skia.Paint(AntiAlias=True)
+        sky.setShader(skia.GradientShader.MakeLinear([(0, T), (0, gy)], [_c("#C8ECFF"), _c("#F2FBFF")]))
         c.drawRect(skia.Rect.MakeLTRB(L, T, R, gy), sky)
-        soil = skia.Paint(AntiAlias=True); soil.setShader(skia.GradientShader.MakeLinear([(0, gy), (0, B)], [_c("#8D6E63"), _c("#5D4037")]))
+        soil = skia.Paint(AntiAlias=True)
+        soil.setShader(skia.GradientShader.MakeLinear([(0, gy), (0, B)], [_c("#8D6E63"), _c("#5D4037")]))
         c.drawRect(skia.Rect.MakeLTRB(L, gy, R, B), soil)
         c.drawRect(skia.Rect.MakeLTRB(L, gy - 8, R, gy + 6), _p("#7CB342"))
         rnd = random.Random(5)
-        for _ in range(26): c.drawCircle(rnd.uniform(L, R), rnd.uniform(gy + 20, B), rnd.uniform(3, 7), _p("#4E342E", 0.6))
+        for _ in range(26):
+            c.drawCircle(rnd.uniform(L, R), rnd.uniform(gy + 20, B), rnd.uniform(3, 7), _p("#4E342E", 0.6))
         _icon(E, c, "☀️", R - 110, T + 90, 1.8, 1.0, rot=t * 6)
-        s0, s1, s2, s3, s4 = (stage(k) for k in range(5))
-        sy = gy + 70
-        # 1 seed: wobbles, then cracks
-        seed_a = 1.0 - 0.6 * s2
-        _icon(E, c, "🌰", px, sy, 2.0 * (0.6 + 0.4 * _back((t - times[0]) / 0.5)) if t >= times[0] else 0, seed_a, rot=6 * math.sin(t * 4) * (1 - s1))
-        # 2 roots grow down and sideways
-        if s1 > 0:
-            for ang, ln in ((-25, 170), (0, 210), (25, 170), (-55, 110), (55, 110)):
+
+        seed_y = gy + 70
+        # Early stages: a seed cracks open below the surface, then roots spread through soil.
+        seed_alpha = (1.0 - _smooth(s2)) * (1.0 - s4)
+        if s0 < 1.0 or s1 < 1.0:
+            _icon(E, c, "🌰", px, seed_y, 1.8 * (0.65 + 0.35 * _back((t - times[0]) / 0.5)) if t >= times[0] else 0,
+                  seed_alpha, rot=6 * math.sin(t * 4) * (1 - s1))
+        if s1 > 0 and s4 < 0.98:
+            root_alpha = 1.0 - s4
+            for ang, length in ((-25, 170), (0, 210), (25, 170), (-55, 110), (55, 110)):
                 a = math.radians(90 + ang)
-                ex, ey = px + math.cos(a) * ln * s1, sy + math.sin(a) * ln * s1
-                pth = skia.Path(); pth.moveTo(px, sy + 10); pth.quadTo(px + math.cos(a) * ln * 0.4 * s1 + 12, sy + math.sin(a) * ln * 0.5 * s1, ex, ey)
-                c.drawPath(pth, _p("#F5E6C8", 1, 7))
-        # 3 shoot grows up, 4 leaves open
-        stem_top = sy - (sy - (gy - H * 0.36)) * s2 - (H * 0.10) * s4
-        if s2 > 0:
-            stem = skia.Path(); stem.moveTo(px, sy - 10); stem.cubicTo(px - 18, sy - 80, px + 18, (sy + stem_top) / 2, px, stem_top)
-            c.drawPath(stem, _p("#43A047", 1, 14 + 22 * s4))
-        if s3 > 0:
+                ex = px + math.cos(a) * length * s1
+                ey = seed_y + math.sin(a) * length * s1
+                path = skia.Path()
+                path.moveTo(px, seed_y + 10)
+                path.quadTo(px + math.cos(a) * length * 0.4 * s1 + 12,
+                            seed_y + math.sin(a) * length * 0.5 * s1, ex, ey)
+                c.drawPath(path, _p("#F5E6C8", root_alpha, 7))
+
+        # The seedling grows from the seed towards the light.
+        shoot_top = gy - H * 0.34
+        stem_top = seed_y - (seed_y - shoot_top) * s2
+        if s2 > 0 and s4 < 0.98:
+            stem = skia.Path()
+            stem.moveTo(px, seed_y - 10)
+            stem.cubicTo(px - 18, seed_y - 80, px + 18, (seed_y + stem_top) / 2, px, stem_top)
+            c.drawPath(stem, _p("#43A047", 1.0 - s4, 14 + 22 * s3))
+        if s3 > 0 and s4 < 0.98:
             for side in (-1, 1):
                 for j, f in enumerate((0.55, 0.85)):
-                    yy = sy - (sy - stem_top) * f
-                    c.save(); c.translate(px, yy); c.rotate(side * (55 - 25 * s3) + 5 * math.sin(t * 2 + j)); c.scale(side * s3 * 1.45, s3 * 1.45)
-                    leaf = skia.Path(); leaf.moveTo(0, 0); leaf.quadTo(40, -38, 95, -8); leaf.quadTo(45, 18, 0, 0)
-                    c.drawPath(leaf, _p("#66BB6A")); c.drawPath(leaf, _p("#2E7D32", 1, 3)); c.restore()
-        if s4 > 0:  # 5 tree crown appears
-            _icon(E, c, "🌳", px, stem_top - 40, 4.2 * _elastic((t - times[4]) / 0.9) if n > 4 else 0, 1.0, rot=2 * math.sin(t * 1.5))
-        c.restore()
-        cur = max([k for k in range(n) if t >= times[k]] or [-1])
-        if cur >= 0:  # current stage name, big and clear
-            a = _back((t - times[cur]) / 0.4)
-            c.save(); c.translate(L + 190, T + 70); c.scale(a, a)
-            E.pill(c, 0, 0, f"{cur + 1}. {items[cur].get('label', '')}", "#2E7D32", 36); c.restore()
-            _sparkles(c, px, stem_top if cur >= 2 else sy, t, times[cur], n=8, r=110, col="#FFF59D")
-    E.el(t0, t1, _safe(draw), None, (px, gy))
+                    yy = seed_y - (seed_y - stem_top) * f
+                    c.save()
+                    c.translate(px, yy)
+                    c.rotate(side * (55 - 25 * s3) + 5 * math.sin(t * 2 + j))
+                    c.scale(side * s3 * 1.45, s3 * 1.45)
+                    leaf = skia.Path()
+                    leaf.moveTo(0, 0)
+                    leaf.quadTo(40, -38, 95, -8)
+                    leaf.quadTo(45, 18, 0, 0)
+                    c.drawPath(leaf, _p("#66BB6A", 1.0 - s4))
+                    c.drawPath(leaf, _p("#2E7D32", 1.0 - s4, 3))
+                    c.restore()
 
+        # Final stage: one continuous mature tree. Its trunk starts exactly at
+        # the soil surface and its roots branch from that same point below ground.
+        if s4 > 0:
+            a = s4
+            canopy_y = T + H * 0.27
+            trunk_top = canopy_y + 112
+            root_len = min(245, H * 0.38)
+            for ang, frac in ((55, 0.82), (78, 1.0), (102, 0.96), (125, 0.82), (35, 0.62), (145, 0.62)):
+                rad = math.radians(ang)
+                length = root_len * frac * a
+                ex, ey = px + math.cos(rad) * length, gy + 10 + math.sin(rad) * length
+                root = skia.Path()
+                root.moveTo(px, gy + 4)
+                root.quadTo(px + math.cos(rad) * length * 0.45, gy + math.sin(rad) * length * 0.35, ex, ey)
+                c.drawPath(root, _p("#F5E6C8", a, max(3, 9 - frac * 3)))
+
+            # Canopy first, so the trunk and branches visibly join it.
+            clusters = ((px, canopy_y, 105), (px - 82, canopy_y + 38, 76),
+                        (px + 82, canopy_y + 38, 76), (px - 35, canopy_y - 48, 72),
+                        (px + 38, canopy_y - 45, 72))
+            for cx, cy, radius in clusters:
+                c.drawCircle(cx, cy, radius * a, _p("#2E7D32", a))
+                c.drawCircle(cx, cy - 5 * a, radius * 0.88 * a, _p("#43A047", a))
+            trunk = skia.Path()
+            trunk.moveTo(px, gy + 3)
+            trunk.cubicTo(px - 12, gy - 115 * a, px + 18, trunk_top + 90 * a, px, trunk_top)
+            c.drawPath(trunk, _p("#795548", a, 34 * a))
+            for side in (-1, 1):
+                branch = skia.Path()
+                branch.moveTo(px, canopy_y + 125 * a)
+                branch.cubicTo(px + side * 25 * a, canopy_y + 72 * a,
+                               px + side * 75 * a, canopy_y + 95 * a,
+                               px + side * 105 * a, canopy_y + 60 * a)
+                c.drawPath(branch, _p("#795548", a, 18 * a))
+        c.restore()
+
+        cur = max([k for k in range(5) if t >= times[k]] or [-1])
+        if cur >= 0:
+            a = _back((t - times[cur]) / 0.4)
+            c.save()
+            c.translate(L + 190, T + 70)
+            c.scale(a, a)
+            E.pill(c, 0, 0, f"{cur + 1}. {items[cur].get('label', '')}", "#2E7D32", 36)
+            c.restore()
+            focus_y = gy - H * 0.22 if cur >= 4 else (stem_top if cur >= 2 else seed_y)
+            _sparkles(c, px, focus_y, t, times[cur], n=8, r=110, col="#FFF59D")
+
+    E.el(t0, t1, _safe(draw), None, (px, gy))
 
 
 # ------------------------------------------------------------------ tokens: phrase splits into readable pieces
