@@ -209,13 +209,15 @@ def build(path):
         first_scene = next((x.get("board") for x in eps if x.get("board", {}).get("type") == "plant_growth"), None)
         if first_scene is not None:
             staged = []
+            search_from = 0
             for label, icon, pattern in stage_specs:
-                hit = next(((j, re.search(pattern, ln["text"], re.I)) for j, ln in enumerate(lines)
-                            if re.search(pattern, ln["text"], re.I)), None)
+                hit = next(((j, re.search(pattern, lines[j]["text"], re.I)) for j in range(search_from, len(lines))
+                            if re.search(pattern, lines[j]["text"], re.I)), None)
                 item = {"label": label, "icon": icon}
                 if hit:
                     item["cue"] = hit[1].group(1).lower()
                     item["cue_line"] = hit[0]
+                    search_from = hit[0] + 1
                 staged.append(item)
             first_scene["items"] = staged
     sid = "s-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(os.path.basename(path))[0].lower()).strip("-")[:40]
