@@ -66,10 +66,23 @@ def find_or_create_job(service, ensure_job: bool = False) -> dict[str, Any] | No
 
 
 def list_reports(service, job_id: str, start_time: str, end_time: str) -> list[dict[str, Any]]:
-    response = service.jobs().reports().list(
-        jobId=job_id, startTimeAtOrAfter=start_time, endTimeBefore=end_time, pageSize=50
-    ).execute()
-    return response.get("reports", []) or []
+    """Return every report in the requested window, following API pagination."""
+    reports: list[dict[str, Any]] = []
+    page_token = None
+    while True:
+        kwargs = {
+            "jobId": job_id,
+            "startTimeAtOrAfter": start_time,
+            "endTimeBefore": end_time,
+            "pageSize": 50,
+        }
+        if page_token:
+            kwargs["pageToken"] = page_token
+        response = service.jobs().reports().list(**kwargs).execute()
+        reports.extend(response.get("reports", []) or [])
+        page_token = response.get("nextPageToken")
+        if not page_token:
+            return reports
 
 
 def download_report(session, url: str) -> str:
