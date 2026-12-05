@@ -65,5 +65,37 @@ class ReachReportingTests(unittest.TestCase):
         self.assertEqual(service.job_api.report_api.calls[1]["pageToken"], "next")
 
 
+    def test_find_or_create_job_follows_job_pages_without_forcing_page_size(self):
+        class Request:
+            def __init__(self, response):
+                self.response = response
+
+            def execute(self):
+                return self.response
+
+        class Jobs:
+            def __init__(self):
+                self.calls = []
+
+            def list(self, **kwargs):
+                self.calls.append(kwargs)
+                if len(self.calls) == 1:
+                    return Request({"jobs": [{"id": "other", "reportTypeId": "other"}], "nextPageToken": "next"})
+                return Request({"jobs": [{"id": "reach-job", "reportTypeId": reach_reporting.REPORT_TYPE}]})
+
+        class Service:
+            def __init__(self):
+                self.job_api = Jobs()
+
+            def jobs(self):
+                return self.job_api
+
+        service = Service()
+        job = reach_reporting.find_or_create_job(service)
+
+        self.assertEqual(job["id"], "reach-job")
+        self.assertEqual(service.job_api.calls, [{}, {"pageToken": "next"}])
+
+
 if __name__ == "__main__":
     unittest.main()
