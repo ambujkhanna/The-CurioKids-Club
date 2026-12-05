@@ -709,7 +709,7 @@
         "video_id": "Qp0BlDdKVWE",
         "url": "https://www.youtube.com/shorts/Qp0BlDdKVWE",
         "uploaded_at": "2026-12-04T23:09:46+05:30",
-        "thumbnail_checked": "2026-12-05T08:50+05:30 set"
+        "thumbnail_checked": "2026-12-05T23:15+05:30 set"
       }
     },
     "ep106": {
@@ -819,10 +819,20 @@
         "ok": true
       },
       "title": "Why Do We Say \"An Apple\" but \"A Ball\"? \ud83c\udf4e Fun Facts for Kids",
-      "rendered_at": "2026-12-04T20:56:12+05:30",
+      "rendered_at": "2026-12-05T23:12:15+05:30",
       "duration_s": 75.99,
-      "status": "rendered",
-      "note": "dry run"
+      "status": "uploaded",
+      "note": "dry run",
+      "publish_at_ist": "2026-12-06T19:10+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: hi",
+      "facebook": "posted (reel 1521437253174883), cover set",
+      "instagram": "posted (reel 18122399900003720), designed cover",
+      "video_id": "H92DmeE06qQ",
+      "url": "https://www.youtube.com/shorts/H92DmeE06qQ",
+      "uploaded_at": "2026-12-05T23:14:43+05:30"
     },
     "ep107": {
       "es": {
@@ -860,7 +870,8 @@
         "status": "uploaded",
         "video_id": "xVxyFVyNWKA",
         "url": "https://www.youtube.com/shorts/xVxyFVyNWKA",
-        "uploaded_at": "2026-12-05T08:50:15+05:30"
+        "uploaded_at": "2026-12-05T08:50:15+05:30",
+        "thumbnail_checked": "2026-12-05T23:15+05:30 set"
       }
     }
   }
