@@ -165,7 +165,7 @@ def build(path):
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
     q = re.sub(r"\s{2,}", " ", q)
     from visual_planner import plan_board
-    plant_topic = KIDS and bool(re.search(r"\\b(seed|germin|sprout|plant growth)\\w*\\b", title + " " + " ".join(x["text"] for x in lines), re.I))
+    plant_topic = KIDS and bool(re.search(r"\b(seed|germin|sprout|plant growth)\w*\b", title + " " + " ".join(x["text"] for x in lines), re.I))
     eps = []; last_board = -9
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
@@ -200,11 +200,11 @@ def build(path):
         # One continuous lifecycle scene spans the whole explanation. Each stage is
         # cued by the dialogue line that actually explains it, not by a fixed timer.
         stage_specs = [
-            ("Seed", "🌰", r"\\b(seed|seeds)\\b"),
-            ("Roots", "🌱", r"\\b(root|roots)\\b"),
-            ("Shoot", "🌿", r"\\b(shoot|shoots|sprout|sprouts)\\b"),
-            ("Leaves", "🍃", r"\\b(leaf|leaves)\\b"),
-            ("Plant", "🌳", r"\\b(plant|tree|trees)\\b"),
+            ("Seed", "🌰", r"\b(seed|seeds)\b"),
+            ("Roots", "🌱", r"\b(root|roots)\b"),
+            ("Shoot", "🌿", r"\b(shoot|shoots|sprout|sprouts)\b"),
+            ("Leaves", "🍃", r"\b(leaf|leaves)\b"),
+            ("Plant", "🌳", r"\b(plant|tree|trees)\b"),
         ]
         first_scene = next((x.get("board") for x in eps if x.get("board", {}).get("type") == "plant_growth"), None)
         if first_scene is not None:
