@@ -7,6 +7,7 @@ import csv
 import datetime as dt
 import gzip
 import io
+import json
 import os
 from pathlib import Path
 from typing import Any
@@ -175,7 +176,22 @@ def main(argv=None) -> int:
         count, message = collect(Path(args.output_dir), start.isoformat() + "T00:00:00Z",
                                  (end + dt.timedelta(days=1)).isoformat() + "T00:00:00Z", args.ensure_job)
     except Exception as exc:
-        print(f"Reach report unavailable: {exc}")
+        # Keep this optional collector non-blocking, but expose Google's structured
+        # error body so a green analytics workflow cannot hide a broken reach feed.
+        status = getattr(getattr(exc, "resp", None), "status", None)
+        raw = getattr(exc, "content", b"")
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8", errors="replace")
+        try:
+            payload = json.loads(raw) if raw else {}
+        except (TypeError, ValueError):
+            payload = {}
+        api_error = payload.get("error", {}) if isinstance(payload, dict) else {}
+        details = api_error.get("details") or api_error.get("errors") or []
+        message = api_error.get("message") or str(exc)
+        print(f"Reach report unavailable (HTTP {status or 'unknown'}): {message}")
+        if details:
+            print("Reporting API error details: " + json.dumps(details, ensure_ascii=True))
         return 0
     print(message)
     return 0
