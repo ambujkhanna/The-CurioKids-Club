@@ -833,7 +833,24 @@
       "video_id": "H92DmeE06qQ",
       "url": "https://www.youtube.com/shorts/H92DmeE06qQ",
       "uploaded_at": "2026-12-05T23:14:43+05:30",
-      "thumbnail_checked": "2026-12-06T08:23+05:30 set"
+      "thumbnail_checked": "2026-12-06T23:16+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0939\u092e \"\u0910\u0928 \u0910\u092a\u0932\" \u092a\u0930 \"\u0905 \u092c\u0949\u0932\" \u0915\u094d\u092f\u094b\u0902 \u0915\u0939\u0924\u0947 \u0939\u0948\u0902? | Why Do We Say \"An Apple\" but \"A Ball\"? \ud83c\udf4e",
+        "rendered_at": "2026-12-06T23:08:00+05:30",
+        "duration_s": 104.96,
+        "publish_at_ist": "2026-12-07T10:10+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1694276485685378), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "3MhqAV68BTc",
+        "url": "https://www.youtube.com/shorts/3MhqAV68BTc",
+        "uploaded_at": "2026-12-06T23:15:48+05:30"
+      }
     },
     "ep107": {
       "es": {
@@ -891,7 +908,8 @@
         "status": "uploaded",
         "video_id": "2xm3-dl2Ub8",
         "url": "https://www.youtube.com/shorts/2xm3-dl2Ub8",
-        "uploaded_at": "2026-12-06T08:22:51+05:30"
+        "uploaded_at": "2026-12-06T08:22:51+05:30",
+        "thumbnail_checked": "2026-12-06T23:16+05:30 set"
       }
     }
   }
