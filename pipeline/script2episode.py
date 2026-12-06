@@ -165,6 +165,7 @@ def build(path):
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
     q = re.sub(r"\s{2,}", " ", q)
     from visual_planner import plan_board
+    plant_topic = KIDS and bool(re.search(r"\b(seed|germin|sprout|plant growth)\w*\b", title + " " + " ".join(x["text"] for x in lines), re.I))
     eps = []; last_board = -9
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
@@ -190,11 +191,35 @@ def build(path):
                         e["board"]["sub"] = sub.strip()[:32]; c2 = cue_for(sub, l["text"])
                         if c2: e["board"]["sub_cue"] = c2
             last_board = i
-        elif i - last_board >= 3 and not l.get("auto"):  # keep the board lively: a picture for a keyword in this line
+        elif i - last_board >= 3 and not l.get("auto") and not plant_topic:  # keep lifecycle scenes intact across their full explanation
             ic, w = auto_icon(l["text"])
             if ic:
                 e["board"] = {"type": "big", "icon": ic, "text": w.capitalize() + "!", "cue": w}; last_board = i
         eps.append(e)
+    if plant_topic:
+        # One continuous lifecycle scene spans the whole explanation. Each stage is
+        # cued by the dialogue line that actually explains it, not by a fixed timer.
+        stage_specs = [
+            ("Seed", "🌰", r"\b(seed|seeds)\b"),
+            ("Roots", "🌱", r"\b(root|roots)\b"),
+            ("Shoot", "🌿", r"\b(shoot|shoots|sprout|sprouts)\b"),
+            ("Leaves", "🍃", r"\b(leaf|leaves)\b"),
+            ("Plant", "🌳", r"\b(plant|tree|trees)\b"),
+        ]
+        first_scene = next((x.get("board") for x in eps if x.get("board", {}).get("type") == "plant_growth"), None)
+        if first_scene is not None:
+            staged = []
+            search_from = 0
+            for label, icon, pattern in stage_specs:
+                hit = next(((j, re.search(pattern, lines[j]["text"], re.I)) for j in range(search_from, len(lines))
+                            if re.search(pattern, lines[j]["text"], re.I)), None)
+                item = {"label": label, "icon": icon}
+                if hit:
+                    item["cue"] = hit[1].group(1).lower()
+                    item["cue_line"] = hit[0]
+                    search_from = hit[0] + 1
+                staged.append(item)
+            first_scene["items"] = staged
     sid = "s-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(os.path.basename(path))[0].lower()).strip("-")[:40]
     first_answer = next((l["text"] for l in lines[1:] if l["who"] != lines[0]["who"]), lines[0]["text"])
     tags = head.get("HASHTAGS", "").split() or [f"#{w.capitalize()}" for w in re.findall(r"[A-Za-z]{4,}", q)[:2]]

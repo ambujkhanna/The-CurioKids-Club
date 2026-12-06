@@ -184,8 +184,12 @@ def scene_window(k):
 
 
 def cue_t(i, item, default):
-    if item.get("cue"):
-        t = wt(i, item["cue"]); CUES.append((t, i)); return t
+    # Animated multi-line scenes can cue a stage from a later dialogue line.
+    cue_line = item.get("cue_line", i)
+    if item.get("cue") and isinstance(cue_line, int) and 0 <= cue_line < len(LN):
+        t = wt(cue_line, item["cue"])
+        CUES.append((t, cue_line))
+        return t
     return default
 
 
