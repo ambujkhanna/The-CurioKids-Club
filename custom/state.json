@@ -82,6 +82,28 @@
       "duration_s": 49.02,
       "status": "rendered",
       "note": "dry run"
+    },
+    "s-trend-2026-12-07-heart-touching-story": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "trend_topic": "heart touching story",
+      "title": "What's the Story Behind Glass Heart? \ud83c\udfbc Fun Facts for Kids",
+      "rendered_at": "2026-12-08T00:58:35+05:30",
+      "duration_s": 49.73,
+      "publish_at_ist": "2026-12-08T13:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en",
+      "facebook": "posted (reel 2347095402498994), cover set",
+      "instagram": "posted (reel 18106400354437056), designed cover",
+      "status": "uploaded",
+      "video_id": "TdPUQxkooZM",
+      "url": "https://www.youtube.com/shorts/TdPUQxkooZM",
+      "uploaded_at": "2026-12-08T01:00:20+05:30"
     }
   }
 }
