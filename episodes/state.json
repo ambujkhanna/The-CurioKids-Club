@@ -750,7 +750,7 @@
       "video_id": "59eAycqWC9g",
       "url": "https://www.youtube.com/shorts/59eAycqWC9g",
       "uploaded_at": "2026-12-08T03:50:41+05:30",
-      "thumbnail_checked": "2026-12-08T12:57+05:30 set"
+      "thumbnail_checked": "2026-12-08T23:59+05:30 set"
     },
     "ep080": {
       "es": {
@@ -969,7 +969,8 @@
         "status": "uploaded",
         "video_id": "yXIg3aM77aI",
         "url": "https://www.youtube.com/shorts/yXIg3aM77aI",
-        "uploaded_at": "2026-12-08T12:57:04+05:30"
+        "uploaded_at": "2026-12-08T12:57:04+05:30",
+        "thumbnail_checked": "2026-12-08T23:59+05:30 set"
       }
     }
   }
