@@ -766,7 +766,8 @@
         "status": "uploaded",
         "video_id": "F-_gdbI3mN8",
         "url": "https://www.youtube.com/shorts/F-_gdbI3mN8",
-        "uploaded_at": "2026-12-09T02:36:53+05:30"
+        "uploaded_at": "2026-12-09T02:36:53+05:30",
+        "thumbnail_checked": "2026-12-09T11:52+05:30 set"
       }
     },
     "ep080": {
@@ -987,7 +988,26 @@
         "video_id": "yXIg3aM77aI",
         "url": "https://www.youtube.com/shorts/yXIg3aM77aI",
         "uploaded_at": "2026-12-08T12:57:04+05:30",
-        "thumbnail_checked": "2026-12-09T02:37+05:30 set"
+        "thumbnail_checked": "2026-12-09T11:52+05:30 set"
+      }
+    },
+    "ep091": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo siente las cosas tu piel? | How Does Your Skin Feel Things? \ud83d\udd90\ufe0f",
+        "rendered_at": "2026-12-09T11:49:39+05:30",
+        "duration_s": 76.82,
+        "publish_at_ist": "2026-12-10T06:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 2346016466231976), cover set",
+        "instagram": "posted (reel 17982662112167790), designed cover",
+        "status": "uploaded",
+        "video_id": "ZQy2D6fo-m4",
+        "url": "https://www.youtube.com/shorts/ZQy2D6fo-m4",
+        "uploaded_at": "2026-12-09T11:51:46+05:30"
       }
     }
   }
