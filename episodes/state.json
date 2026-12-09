@@ -767,7 +767,7 @@
         "video_id": "F-_gdbI3mN8",
         "url": "https://www.youtube.com/shorts/F-_gdbI3mN8",
         "uploaded_at": "2026-12-09T02:36:53+05:30",
-        "thumbnail_checked": "2026-12-09T11:52+05:30 set"
+        "thumbnail_checked": "2026-12-10T05:27+05:30 set"
       }
     },
     "ep080": {
@@ -788,7 +788,26 @@
         "url": "https://www.youtube.com/shorts/DtC33rTwbWI",
         "uploaded_at": "2026-11-30T08:37:06+05:30",
         "thumbnail_checked": "2026-12-01T15:57+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.985,
+        "ok": true
+      },
+      "title": "Why Do Fingers Get Wrinkly in the Bath? \ud83d\udec1 Fun Facts for Kids",
+      "rendered_at": "2026-12-10T05:24:35+05:30",
+      "duration_s": 71.27,
+      "publish_at_ist": "2026-12-10T18:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1194844129755223), cover set",
+      "instagram": "posted (reel 18084275591769002), designed cover",
+      "status": "uploaded",
+      "video_id": "doXXb4fiIss",
+      "url": "https://www.youtube.com/shorts/doXXb4fiIss",
+      "uploaded_at": "2026-12-10T05:26:29+05:30"
     },
     "ep096": {
       "es": {
@@ -1007,7 +1026,8 @@
         "status": "uploaded",
         "video_id": "ZQy2D6fo-m4",
         "url": "https://www.youtube.com/shorts/ZQy2D6fo-m4",
-        "uploaded_at": "2026-12-09T11:51:46+05:30"
+        "uploaded_at": "2026-12-09T11:51:46+05:30",
+        "thumbnail_checked": "2026-12-10T05:26+05:30 set"
       }
     }
   }
