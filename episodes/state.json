@@ -807,7 +807,8 @@
       "status": "uploaded",
       "video_id": "doXXb4fiIss",
       "url": "https://www.youtube.com/shorts/doXXb4fiIss",
-      "uploaded_at": "2026-12-10T05:26:29+05:30"
+      "uploaded_at": "2026-12-10T05:26:29+05:30",
+      "thumbnail_checked": "2026-12-10T15:36+05:30 set"
     },
     "ep096": {
       "es": {
@@ -1027,7 +1028,26 @@
         "video_id": "ZQy2D6fo-m4",
         "url": "https://www.youtube.com/shorts/ZQy2D6fo-m4",
         "uploaded_at": "2026-12-09T11:51:46+05:30",
-        "thumbnail_checked": "2026-12-10T05:26+05:30 set"
+        "thumbnail_checked": "2026-12-10T15:37+05:30 set"
+      }
+    },
+    "ep109": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo flotan las nubes? | How Do Clouds Float? \u2601\ufe0f",
+        "rendered_at": "2026-12-10T15:34:31+05:30",
+        "duration_s": 81.05,
+        "publish_at_ist": "2026-12-11T06:50+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1838091597423484), cover set",
+        "instagram": "posted (reel 18093633701705025), designed cover",
+        "status": "uploaded",
+        "video_id": "lYBFLl52EXs",
+        "url": "https://www.youtube.com/shorts/lYBFLl52EXs",
+        "uploaded_at": "2026-12-10T15:36:31+05:30"
       }
     }
   }
