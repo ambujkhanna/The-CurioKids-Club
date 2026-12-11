@@ -808,7 +808,24 @@
       "video_id": "doXXb4fiIss",
       "url": "https://www.youtube.com/shorts/doXXb4fiIss",
       "uploaded_at": "2026-12-10T05:26:29+05:30",
-      "thumbnail_checked": "2026-12-10T15:36+05:30 set"
+      "thumbnail_checked": "2026-12-11T07:41+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u092a\u093e\u0928\u0940 \u092e\u0947\u0902 \u0909\u0901\u0917\u0932\u093f\u092f\u093e\u0901 \u0915\u094d\u092f\u094b\u0902 \u0938\u093f\u0915\u0941\u0921\u093c\u0924\u0940 \u0939\u0948\u0902? | Why Do Fingers Get Wrinkly in the Bath? \ud83d\udec1",
+        "rendered_at": "2026-12-11T07:36:49+05:30",
+        "duration_s": 111.36,
+        "publish_at_ist": "2026-12-11T10:50+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1035351918904648), cover set",
+        "instagram": "posted (reel 17916417528484460) with the 3 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "SkeM5E8Z3Wg",
+        "url": "https://www.youtube.com/shorts/SkeM5E8Z3Wg",
+        "uploaded_at": "2026-12-11T07:40:44+05:30"
+      }
     },
     "ep096": {
       "es": {
@@ -1047,7 +1064,8 @@
         "status": "uploaded",
         "video_id": "lYBFLl52EXs",
         "url": "https://www.youtube.com/shorts/lYBFLl52EXs",
-        "uploaded_at": "2026-12-10T15:36:31+05:30"
+        "uploaded_at": "2026-12-10T15:36:31+05:30",
+        "thumbnail_checked": "2026-12-11T07:41+05:30 set"
       }
     }
   }
