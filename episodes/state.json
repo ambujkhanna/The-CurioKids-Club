@@ -824,7 +824,8 @@
         "status": "uploaded",
         "video_id": "SkeM5E8Z3Wg",
         "url": "https://www.youtube.com/shorts/SkeM5E8Z3Wg",
-        "uploaded_at": "2026-12-11T07:40:44+05:30"
+        "uploaded_at": "2026-12-11T07:40:44+05:30",
+        "thumbnail_checked": "2026-12-11T16:47+05:30 set"
       }
     },
     "ep096": {
@@ -1065,7 +1066,26 @@
         "video_id": "lYBFLl52EXs",
         "url": "https://www.youtube.com/shorts/lYBFLl52EXs",
         "uploaded_at": "2026-12-10T15:36:31+05:30",
-        "thumbnail_checked": "2026-12-11T07:41+05:30 set"
+        "thumbnail_checked": "2026-12-11T16:47+05:30 set"
+      }
+    },
+    "ep083": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 nos mareamos despu\u00e9s de girar? | Why Do We Feel Dizzy After Spinning? \ud83d\ude35",
+        "rendered_at": "2026-12-11T16:45:19+05:30",
+        "duration_s": 78.83,
+        "publish_at_ist": "2026-12-12T06:35+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 30010688868516740), cover set",
+        "instagram": "posted (reel 18022896197968118), designed cover",
+        "status": "uploaded",
+        "video_id": "jsiG1id6FMk",
+        "url": "https://www.youtube.com/shorts/jsiG1id6FMk",
+        "uploaded_at": "2026-12-11T16:47:11+05:30"
       }
     }
   }
