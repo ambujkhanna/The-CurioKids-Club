@@ -825,7 +825,7 @@
         "video_id": "SkeM5E8Z3Wg",
         "url": "https://www.youtube.com/shorts/SkeM5E8Z3Wg",
         "uploaded_at": "2026-12-11T07:40:44+05:30",
-        "thumbnail_checked": "2026-12-12T05:10+05:30 set"
+        "thumbnail_checked": "2026-12-12T07:38+05:30 set"
       }
     },
     "ep096": {
@@ -846,7 +846,26 @@
         "url": "https://www.youtube.com/shorts/pAKbk6bV9Pw",
         "uploaded_at": "2026-12-01T15:55:59+05:30",
         "thumbnail_checked": "2026-12-02T19:03+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.995,
+        "ok": true
+      },
+      "title": "Why Can We See the Moon in the Daytime? \ud83c\udf19 Fun Facts for Kids",
+      "rendered_at": "2026-12-12T07:34:47+05:30",
+      "duration_s": 67.56,
+      "publish_at_ist": "2026-12-12T19:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1334675128785524), cover set",
+      "instagram": "posted (reel 18107584235448230), designed cover",
+      "status": "uploaded",
+      "video_id": "pjCXqCW8qPk",
+      "url": "https://www.youtube.com/shorts/pjCXqCW8qPk",
+      "uploaded_at": "2026-12-12T07:36:50+05:30"
     },
     "ep110": {
       "es": {
@@ -1086,7 +1105,7 @@
         "video_id": "jsiG1id6FMk",
         "url": "https://www.youtube.com/shorts/jsiG1id6FMk",
         "uploaded_at": "2026-12-11T16:47:11+05:30",
-        "thumbnail_checked": "2026-12-12T05:09+05:30 set"
+        "thumbnail_checked": "2026-12-12T07:37+05:30 set"
       }
     }
   }
