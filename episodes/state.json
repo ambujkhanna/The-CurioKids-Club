@@ -865,7 +865,25 @@
       "status": "uploaded",
       "video_id": "pjCXqCW8qPk",
       "url": "https://www.youtube.com/shorts/pjCXqCW8qPk",
-      "uploaded_at": "2026-12-12T07:36:50+05:30"
+      "uploaded_at": "2026-12-12T07:36:50+05:30",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u091a\u093e\u0901\u0926 \u0926\u093f\u0928 \u092e\u0947\u0902 \u0915\u094d\u092f\u094b\u0902 \u0926\u093f\u0916\u0924\u093e \u0939\u0948? | Why Can We See the Moon in the Daytime? \ud83c\udf19",
+        "rendered_at": "2026-12-12T13:34:47+05:30",
+        "duration_s": 104.15,
+        "publish_at_ist": "2026-12-13T09:40+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1155588970807365), cover set",
+        "instagram": "posted (reel 18510808228101885) with the 1.5 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "5uCg0lrTNEo",
+        "url": "https://www.youtube.com/shorts/5uCg0lrTNEo",
+        "uploaded_at": "2026-12-12T13:41:57+05:30"
+      },
+      "thumbnail_checked": "2026-12-12T13:42+05:30 set"
     },
     "ep110": {
       "es": {
@@ -1105,7 +1123,7 @@
         "video_id": "jsiG1id6FMk",
         "url": "https://www.youtube.com/shorts/jsiG1id6FMk",
         "uploaded_at": "2026-12-11T16:47:11+05:30",
-        "thumbnail_checked": "2026-12-12T07:37+05:30 set"
+        "thumbnail_checked": "2026-12-12T13:43+05:30 set"
       }
     }
   }
