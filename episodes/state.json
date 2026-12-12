@@ -881,9 +881,10 @@
         "status": "uploaded",
         "video_id": "5uCg0lrTNEo",
         "url": "https://www.youtube.com/shorts/5uCg0lrTNEo",
-        "uploaded_at": "2026-12-12T13:41:57+05:30"
+        "uploaded_at": "2026-12-12T13:41:57+05:30",
+        "thumbnail_checked": "2026-12-12T17:16+05:30 set"
       },
-      "thumbnail_checked": "2026-12-12T13:42+05:30 set"
+      "thumbnail_checked": "2026-12-12T17:17+05:30 set"
     },
     "ep110": {
       "es": {
@@ -1124,6 +1125,25 @@
         "url": "https://www.youtube.com/shorts/jsiG1id6FMk",
         "uploaded_at": "2026-12-11T16:47:11+05:30",
         "thumbnail_checked": "2026-12-12T13:43+05:30 set"
+      }
+    },
+    "ep111": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 las sombras cambian de tama\u00f1o? | Why Do Shadows Change Size? \ud83d\udc64",
+        "rendered_at": "2026-12-12T17:10:32+05:30",
+        "duration_s": 82.54,
+        "publish_at_ist": "2026-12-13T06:40+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 3376908459170219), cover set",
+        "instagram": "posted (reel 18137552359767293) with the 2 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "ObapXtl7R_U",
+        "url": "https://www.youtube.com/shorts/ObapXtl7R_U",
+        "uploaded_at": "2026-12-12T17:15:53+05:30"
       }
     }
   }
