@@ -882,7 +882,7 @@
         "video_id": "5uCg0lrTNEo",
         "url": "https://www.youtube.com/shorts/5uCg0lrTNEo",
         "uploaded_at": "2026-12-12T13:41:57+05:30",
-        "thumbnail_checked": "2026-12-13T03:53+05:30 set"
+        "thumbnail_checked": "2026-12-13T14:55+05:30 set"
       },
       "thumbnail_checked": "2026-12-12T17:17+05:30 set"
     },
@@ -1144,7 +1144,26 @@
         "video_id": "ObapXtl7R_U",
         "url": "https://www.youtube.com/shorts/ObapXtl7R_U",
         "uploaded_at": "2026-12-12T17:15:53+05:30",
-        "thumbnail_checked": "2026-12-13T03:53+05:30 set"
+        "thumbnail_checked": "2026-12-13T14:54+05:30 set"
+      }
+    },
+    "ep092": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 tenemos cejas? | Why Do We Have Eyebrows? \ud83e\udd28",
+        "rendered_at": "2026-12-13T14:52:43+05:30",
+        "duration_s": 73.75,
+        "publish_at_ist": "2026-12-14T06:10+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 4822910301367289), cover set",
+        "instagram": "posted (reel 18082527761565586), designed cover",
+        "status": "uploaded",
+        "video_id": "CQjnVgvp_K4",
+        "url": "https://www.youtube.com/shorts/CQjnVgvp_K4",
+        "uploaded_at": "2026-12-13T14:54:39+05:30"
       }
     }
   }
