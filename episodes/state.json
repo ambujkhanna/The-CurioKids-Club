@@ -923,7 +923,8 @@
       "status": "uploaded",
       "video_id": "JIyXOGqjiZU",
       "url": "https://www.youtube.com/shorts/JIyXOGqjiZU",
-      "uploaded_at": "2026-12-14T05:49:39+05:30"
+      "uploaded_at": "2026-12-14T05:49:39+05:30",
+      "thumbnail_checked": "2026-12-14T15:23+05:30 set"
     },
     "ep082": {
       "es": {
@@ -1183,7 +1184,26 @@
         "video_id": "CQjnVgvp_K4",
         "url": "https://www.youtube.com/shorts/CQjnVgvp_K4",
         "uploaded_at": "2026-12-13T14:54:39+05:30",
-        "thumbnail_checked": "2026-12-14T05:49+05:30 set"
+        "thumbnail_checked": "2026-12-14T15:23+05:30 set"
+      }
+    },
+    "ep112": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 el metal se siente m\u00e1s fr\u00edo que la madera? | Why Does Metal Feel Colder Than Wood? \ud83e\udd44",
+        "rendered_at": "2026-12-14T15:20:59+05:30",
+        "duration_s": 83.43,
+        "publish_at_ist": "2026-12-15T07:05+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1409802187733025), cover set",
+        "instagram": "posted (reel 18440934958198248), designed cover",
+        "status": "uploaded",
+        "video_id": "IpNMzukS18w",
+        "url": "https://www.youtube.com/shorts/IpNMzukS18w",
+        "uploaded_at": "2026-12-14T15:23:13+05:30"
       }
     }
   }
