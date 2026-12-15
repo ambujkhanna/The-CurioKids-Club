@@ -41,7 +41,24 @@
         "uploaded_at": "2026-11-08T13:54:13+05:30",
         "facebook_cover": "cover set"
       },
-      "facebook_cover": "cover set"
+      "facebook_cover": "cover set",
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 ronronean los gatos? | Why Do Cats Purr? \ud83d\udc31",
+        "rendered_at": "2026-12-15T21:20:21+05:30",
+        "duration_s": 74.84,
+        "publish_at_ist": "2026-12-16T05:50+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1633576044731252), cover set",
+        "instagram": "posted (reel 18158175766529774) with the 2 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "-_qUMzwya-0",
+        "url": "https://www.youtube.com/shorts/-_qUMzwya-0",
+        "uploaded_at": "2026-12-15T21:25:16+05:30"
+      }
     },
     "ep003": {
       "title": "How Does Your Heart Pump Blood? \u2764\ufe0f Fun Facts for Kids",
@@ -924,7 +941,7 @@
       "video_id": "JIyXOGqjiZU",
       "url": "https://www.youtube.com/shorts/JIyXOGqjiZU",
       "uploaded_at": "2026-12-14T05:49:39+05:30",
-      "thumbnail_checked": "2026-12-14T15:23+05:30 set"
+      "thumbnail_checked": "2026-12-15T21:26+05:30 set"
     },
     "ep082": {
       "es": {
@@ -1203,7 +1220,8 @@
         "status": "uploaded",
         "video_id": "IpNMzukS18w",
         "url": "https://www.youtube.com/shorts/IpNMzukS18w",
-        "uploaded_at": "2026-12-14T15:23:13+05:30"
+        "uploaded_at": "2026-12-14T15:23:13+05:30",
+        "thumbnail_checked": "2026-12-15T21:25+05:30 set"
       }
     }
   }
