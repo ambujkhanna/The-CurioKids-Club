@@ -149,5 +149,6 @@
 - [x] Moved the weekly long-video render to Friday 18:00 IST so its Saturday publication remains at 03:00 IST.
 - [x] Updated README, setup, configuration, trend and channel-reference documentation.
 - [x] Added regression tests in `tests/test_publish_schedule.py` for language consistency, exact 03:00 scheduling and next-day rollover.
-- [ ] CI/test workflow execution and first scheduled upload verification remain pending.
+- [x] CI passed: [publish schedule tests run #1](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49842424719) — scheduler syntax check and all fixed-03:00 regression tests succeeded.
+- [ ] First real scheduled upload verification remains pending.
 - Existing YouTube scheduled videos are unchanged. Manual “publish now” remains an explicit override.
