@@ -270,3 +270,6 @@ User approved moving beyond episode-specific scene additions to automatic visual
 
 ## 2026-12-16 — Analytics detailed-report upgrade
 Owner approved fixing the existing CurioKids analytics pipeline and generating full detailed reports. Confirmed the detailed-report writer was defined but not called from `main()`; fixed the collection flow on `main`. Added traffic-source/device reports, documented retention metrics, configurable top-video retention limit, availability/empty/error distinctions, clarified country-filter scope, regression coverage and updated analytics docs. GitHub Actions analytics run #118 (49850823947) is pending; inspect the run and artifact before calling the work validated. No publishing or AInation changes.
+
+
+Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
