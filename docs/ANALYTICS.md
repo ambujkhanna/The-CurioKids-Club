@@ -105,3 +105,8 @@ Official references:
 - https://developers.google.com/youtube/analytics/metrics
 - https://developers.google.com/youtube/analytics/sample-requests
 - https://developers.google.com/youtube/reporting/
+
+
+### Daily report compatibility adjustment (2026-12-16)
+
+The first live detailed-report run exposed one unsupported combined daily-metrics request (HTTP 400). The daily report is now split into three independent queries: playback metrics, subscriber gains/losses, and unique viewers. This keeps one rejected metric combination from suppressing the other daily datasets. Retention report titles are now enriched from episode metadata where a mapping exists.
