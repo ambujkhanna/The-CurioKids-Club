@@ -141,8 +141,8 @@ def audience_report(service, start: str, end: str, metadata: dict, out: Path) ->
         except Exception as exc:
             lines += [f"**{label}:** not available ({str(exc)[:80]})", ""]; continue
         data[label] = rows
-        n = len(ids) if ids else len(metadata) or "all"
-        lines += [f"**{label}** ({n} videos)", "", "| Country | Views | Share | Avg % viewed |", "|---|---:|---:|---:|"]
+        scope = f"{len(ids)} video IDs queried" if ids else "channel-wide (all videos)"
+        lines += [f"**{label}** ({scope})", "", "| Country | Views | Share | Avg % viewed |", "|---|---:|---:|---:|"]
         lines += [f"| {COUNTRY_NAMES.get(r['country'], r['country'])} | {r['views']:,} | {r['share_pct']}% | {r['avg_viewed_pct']}% |" for r in rows[:8]]
         lines += [""] if rows else ["| (no views yet) | | | |", ""]
     out.mkdir(parents=True, exist_ok=True)
@@ -311,7 +311,18 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
 
     lines = [f"# Detailed channel analytics ({start} to {end})", "",
              "> YouTube Analytics data is delayed and some reports may be withheld for privacy or eligibility reasons.", "",
-             "## Daily channel trends", "",
+             "## Report availability", "",
+             "| Dataset | Status | Rows |",
+             "|---|---|---:|"]
+    for name, data in datasets.items():
+        if name == "retention_curves":
+            ok = sum(1 for points in data.values() if points and "unavailable" not in points[0])
+            lines.append(f"| {name} | {ok} videos returned curves; {len(data) - ok} unavailable/empty | {len(data)} videos attempted |")
+        elif name in errors:
+            lines.append(f"| {name} | unavailable: {errors[name]} | — |")
+        else:
+            lines.append(f"| {name} | {'available' if data else 'empty (API returned no rows)'} | {len(data)} |")
+    lines += ["", "## Daily channel trends", "",
              "| Day | Views | Engaged views | Watch minutes | Avg viewed | Likes | Comments | Shares | Subs + | Subs − |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in datasets["daily_trends"]:
