@@ -82,7 +82,7 @@ The thumbnail JPG is also in the run's Artifacts if you want to add it by hand.
 
 ## 5. Running two channels from one GitHub account
 
-- **AInation Studio** runs at 14:45 IST and posts at 17:00–20:00. **The CurioKids Club** runs at 14:10 and 21:10 IST and posts on alternate days: Hindi 09:00–11:00, English 17:00–20:00.
+- **AInation Studio** runs at 14:45 IST and posts at 17:00–20:00. **The CurioKids Club** runs its preparation workflows at 14:10 and 21:10 IST; all CurioKids Shorts and long videos are scheduled for 03:00 IST.
 - **GitHub's free minutes:** private repos get 2,000 minutes a month in total, shared by both repos. Each run takes about 15 minutes, so two channels use about 900 minutes a month, which is fine.
 - **When episodes run out:** the run stays green and says "No ready episode left in the backlog". Add more episode files.
 
