@@ -163,3 +163,18 @@
 - [x] Documented API/reporting limitations: thumbnail impressions/CTR, Shorts viewed-vs-swiped-away, new-vs-returning viewers and audience-online heatmap are not represented as if they were available from these targeted API calls.
 - [ ] Validate the expanded workflow run after the latest commits; inspect report outputs and confirm optional report errors are handled without breaking core collection.
 - [ ] If long-term history is required, replace best-effort Actions cache with durable storage or retain downloaded artifacts outside the 90-day GitHub Actions retention window.
+
+
+## 2026-12-16 — Detailed analytics pipeline wiring and report expansion
+
+- [x] Confirmed a concrete defect on `main`: detailed-report functions existed but `main()` never called `write_detailed_reports()`, so the advertised JSON/Markdown diagnostics were not included in the collection artifact.
+- [x] Wired detailed report generation into every successful core collection. Optional diagnostics remain isolated: a failure is logged and does not discard the core CSV/SQLite collection.
+- [x] Added traffic-source and device-type breakdowns; retained daily trends, content-type, subscribed-status, country/language and per-video retention reports.
+- [x] Corrected the retention query to use the documented `audienceWatchRatio` and `relativeRetentionPerformance` metrics only. The previous extra retention metric names were not part of the documented audience-retention query.
+- [x] Made the retention limit configurable through `--retention-limit` / `ANALYTICS_RETENTION_VIDEO_LIMIT` (workflow default: 20).
+- [x] Added report-availability status so a successful empty dataset is not confused with an API error. Clarified that country-report video-ID scope is not the same as per-video rows with views.
+- [x] Added tests for the actual `main()` report-generation call, retention-limit propagation and retention metric names.
+- [x] Updated `docs/ANALYTICS.md` with the report contents, scope caveats and official API references.
+- [ ] GitHub Actions validation pending: analytics workflow run #118 (run ID `49850823947`) was created by the code push. Inspect test and collection results before declaring the fix validated.
+- [ ] After successful collection, inspect the new artifact to confirm `detailed_analytics.json` and `detailed_analytics.md` contain live API results and record any unavailable report combinations. Do not infer CTR, Shorts viewed-vs-swiped, new-vs-returning or audience-online data.
+- Guardrails: read-only analytics only; no uploads, schedules, publishing behaviour, episode state or AInation changes.
