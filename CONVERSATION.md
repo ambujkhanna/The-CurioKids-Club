@@ -266,3 +266,7 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - 2026-12-16: Owner requested all future CurioKids Shorts/videos be scheduled for **03:00 IST** and asked for direct commits to `main`. Updated the scheduler, Short and long workflow environments, English/Hindi/Spanish/trend slots, weekly long render timing, documentation and regression tests. Existing scheduled videos were not edited. CI and first-upload verification remain pending.
 
 - 2026-12-16: The new CurioKids publish-schedule CI passed (run #49842424719): Python syntax check and fixed 03:00 IST regression tests succeeded. First real scheduled-upload verification is still pending.
+
+
+## 2026-12-16 — Analytics detailed-report upgrade
+Owner approved fixing the existing CurioKids analytics pipeline and generating full detailed reports. Confirmed the detailed-report writer was defined but not called from `main()`; fixed the collection flow on `main`. Added traffic-source/device reports, documented retention metrics, configurable top-video retention limit, availability/empty/error distinctions, clarified country-filter scope, regression coverage and updated analytics docs. GitHub Actions analytics run #118 (49850823947) is pending; inspect the run and artifact before calling the work validated. No publishing or AInation changes.
