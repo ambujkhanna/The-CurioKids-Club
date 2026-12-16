@@ -248,15 +248,28 @@ def fetch_subscribed_status(service, start: str, end: str) -> list[dict[str, Any
 
 
 def fetch_content_type(service, start: str, end: str) -> list[dict[str, Any]]:
-    """Compare YouTube-native content formats where the API exposes creatorContentType."""
-    return query_rows(service, start, end, "day,creatorContentType", DETAIL_METRICS)
+    """Compare YouTube-native content formats using supported playback metrics."""
+    metrics = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage"
+    return query_rows(service, start, end, "day,creatorContentType", metrics)
+
+
+def fetch_traffic_sources(service, start: str, end: str) -> list[dict[str, Any]]:
+    """How viewers discovered the channel's videos."""
+    return query_rows(service, start, end, "insightTrafficSourceType",
+                      "views,engagedViews,estimatedMinutesWatched", max_results=50)
+
+
+def fetch_device_types(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Playback device mix; useful for checking mobile-first viewing assumptions."""
+    return query_rows(service, start, end, "deviceType",
+                      "views,engagedViews,estimatedMinutesWatched", max_results=50)
 
 
 def fetch_retention(service, start: str, end: str, videos: list[dict[str, Any]],
                     limit: int = 20) -> dict[str, list[dict[str, Any]]]:
     """Fetch retention curves for the highest-view videos; retention endpoint requires one video per query."""
     result: dict[str, list[dict[str, Any]]] = {}
-    metrics = "audienceWatchRatio,relativeRetentionPerformance,startedWatching,stoppedWatching,totalSegmentImpressions"
+    metrics = "audienceWatchRatio,relativeRetentionPerformance"
     for video in sorted(videos, key=lambda x: int(x.get("views", 0)), reverse=True)[:max(0, limit)]:
         video_id = str(video.get("video_id") or "")
         if not video_id:
@@ -280,6 +293,8 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
         ("daily_trends", fetch_daily_trends),
         ("subscribed_status", fetch_subscribed_status),
         ("content_type", fetch_content_type),
+        ("traffic_sources", fetch_traffic_sources),
+        ("device_types", fetch_device_types),
     ):
         try:
             datasets[name] = fn(service, start, end)
@@ -313,6 +328,21 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
             day=r.get("day",""), creatorContentType=r.get("creatorContentType",""), views=r.get("views",0),
             engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0),
             averageViewPercentage=r.get("averageViewPercentage",0), subscribersGained=r.get("subscribersGained",0)))
+    lines += ["", "## Traffic sources", "",
+              "| Source type | Views | Engaged views | Watch minutes |",
+              "|---|---:|---:|---:|"]
+    for r in datasets["traffic_sources"]:
+        lines.append("| {insightTrafficSourceType} | {views} | {engagedViews} | {estimatedMinutesWatched} |".format(
+            insightTrafficSourceType=r.get("insightTrafficSourceType",""),
+            views=r.get("views",0), engagedViews=r.get("engagedViews",0),
+            estimatedMinutesWatched=r.get("estimatedMinutesWatched",0)))
+    lines += ["", "## Device types", "",
+              "| Device | Views | Engaged views | Watch minutes |",
+              "|---|---:|---:|---:|"]
+    for r in datasets["device_types"]:
+        lines.append("| {deviceType} | {views} | {engagedViews} | {estimatedMinutesWatched} |".format(
+            deviceType=r.get("deviceType",""), views=r.get("views",0),
+            engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0)))
     lines += ["", "## Subscribed vs. unsubscribed viewers", "",
               "| Viewer status | Views | Engaged views | Watch minutes | Avg viewed |",
               "|---|---:|---:|---:|---:|"]
@@ -332,15 +362,13 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
             lines.append(f"- **{title}** ({vid}): unavailable — {reason}")
             continue
         lines += [f"### {title} ({vid})", "",
-                  "| Elapsed video ratio | Audience watch ratio | Relative retention | Started | Stopped | Segment impressions |",
-                  "|---:|---:|---:|---:|---:|---:|"]
+                  "| Elapsed video ratio | Audience watch ratio | Relative retention |",
+                  "|---:|---:|---:|"]
         for point in points:
             lines.append("| {elapsedVideoTimeRatio} | {audienceWatchRatio} | {relativeRetentionPerformance} | {startedWatching} | {stoppedWatching} | {totalSegmentImpressions} |".format(
                 elapsedVideoTimeRatio=point.get("elapsedVideoTimeRatio",""),
                 audienceWatchRatio=point.get("audienceWatchRatio",""),
-                relativeRetentionPerformance=point.get("relativeRetentionPerformance",""),
-                startedWatching=point.get("startedWatching",""), stoppedWatching=point.get("stoppedWatching",""),
-                totalSegmentImpressions=point.get("totalSegmentImpressions","")))
+                relativeRetentionPerformance=point.get("relativeRetentionPerformance","")))
         lines.append("")
     if errors:
         lines += ["## Reports unavailable", ""] + [f"- **{name}:** {reason}" for name, reason in errors.items()]
@@ -358,6 +386,8 @@ def main(argv=None) -> int:
     parser.add_argument("--start-date"); parser.add_argument("--end-date")
     parser.add_argument("--output-dir", default=os.environ.get("ANALYTICS_OUTPUT_DIR", str(DEFAULT_OUTPUT)))
     parser.add_argument("--channel-key", default=os.environ.get("ANALYTICS_CHANNEL_KEY") or ROOT.name)
+    parser.add_argument("--retention-limit", type=int,
+                        default=int(os.environ.get("ANALYTICS_RETENTION_VIDEO_LIMIT", "20")))
     args = parser.parse_args(argv)
     ds, de = default_period()
     start, end = args.start_date or ds.isoformat(), args.end_date or de.isoformat()
@@ -378,6 +408,13 @@ def main(argv=None) -> int:
             print("Audience by country:", audience_report(service, start, end, meta, out))
         except Exception as exc:
             print(f"note: audience by country skipped: {exc}", file=sys.stderr)
+        try:
+            detail_paths = write_detailed_reports(service, start, end, rows, out,
+                                                   retention_limit=max(0, args.retention_limit))
+            print("Detailed reports:", ", ".join(str(p) for p in detail_paths))
+        except Exception as exc:
+            # Optional diagnostics must never discard a successful core collection.
+            print(f"note: detailed analytics skipped: {exc}", file=sys.stderr)
     except Exception as exc:
         print(f"Analytics collection failed: {exc}", file=sys.stderr); return 1
     print(f"Collected {len(rows)} video rows for {args.channel_key} ({start} to {end}) at {stamp}.")
