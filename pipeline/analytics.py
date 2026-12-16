@@ -418,6 +418,93 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return [json_path, md_path]
 
+
+
+def reporting_service():
+    """Read-only YouTube Reporting API client; uses the same yt-analytics.readonly grant."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    client_id = os.environ.get("YT_ANALYTICS_CLIENT_ID") or os.environ.get("YT_CLIENT_ID")
+    client_secret = os.environ.get("YT_ANALYTICS_CLIENT_SECRET") or os.environ.get("YT_CLIENT_SECRET")
+    token = os.environ.get("YT_ANALYTICS_REFRESH_TOKEN")
+    if not all((client_id, client_secret, token)):
+        raise RuntimeError("YouTube Reporting API credentials are not configured")
+    creds = Credentials(None, refresh_token=token, token_uri="https://oauth2.googleapis.com/token",
+                        client_id=client_id, client_secret=client_secret, scopes=[SCOPE])
+    return build("youtubereporting", "v1", credentials=creds, cache_discovery=False), creds
+
+
+def fetch_bulk_reports(start: str, end: str, output_dir: Path) -> dict[str, Any]:
+    """Provision and retrieve asynchronous bulk reach/demographic reports when YouTube has generated them.
+
+    Jobs are persistent and produce daily reports after provisioning; the first run may only create jobs.
+    Reports are retained locally as raw CSV plus normalized rows for auditability.
+    """
+    import csv
+    from io import StringIO
+    from google.auth.transport.requests import AuthorizedSession
+
+    service, credentials = reporting_service()
+    session = AuthorizedSession(credentials)
+    report_types = {
+        "reach": "channel_reach_basic_a1",
+        "demographics": "channel_demographics_a1",
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    result: dict[str, Any] = {"jobs": {}, "reports": {}, "notes": []}
+    jobs_response = service.jobs().list().execute()
+    jobs = jobs_response.get("jobs", []) or []
+    for label, report_type in report_types.items():
+        job = next((j for j in jobs if j.get("reportTypeId") == report_type), None)
+        if job is None:
+            try:
+                job = service.jobs().create(body={
+                    "reportTypeId": report_type,
+                    "name": "CurioKids " + label + " analytics",
+                }).execute()
+                result["notes"].append(f"{label}: job created; YouTube may need up to 24 hours to generate the first report.")
+            except Exception as exc:
+                result["reports"][label] = []
+                result["notes"].append(f"{label}: job creation unavailable: {str(exc)[:240]}")
+                continue
+        job_id = job.get("id")
+        result["jobs"][label] = {"id": job_id, "report_type": report_type}
+        try:
+            listing = service.jobs().reports().list(
+                jobId=job_id,
+                startTimeAtOrAfter=start + "T00:00:00Z",
+                endTimeBefore=(dt.date.fromisoformat(end) + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
+                pageSize=200,
+            ).execute()
+            rows: list[dict[str, Any]] = []
+            raw_files = []
+            for report in listing.get("reports", []) or []:
+                url = report.get("downloadUrl")
+                if not url:
+                    continue
+                response = session.get(url, timeout=90)
+                response.raise_for_status()
+                text = response.content.decode("utf-8-sig")
+                reader = csv.DictReader(StringIO(text))
+                report_rows = list(reader)
+                rows.extend(report_rows)
+                safe_start = str(report.get("startTime", "unknown")).replace(":", "-")
+                raw_path = output_dir / f"reporting_{label}_{safe_start}.csv"
+                raw_path.write_text(text, encoding="utf-8")
+                raw_files.append(str(raw_path.name))
+            result["reports"][label] = rows
+            result.setdefault("report_metadata", {})[label] = {
+                "report_count": len(raw_files), "raw_files": raw_files,
+                "row_count": len(rows),
+            }
+            if not raw_files:
+                result["notes"].append(f"{label}: job exists but no matching daily reports have been generated yet.")
+        except Exception as exc:
+            result["reports"][label] = []
+            result["notes"].append(f"{label}: report retrieval unavailable: {str(exc)[:240]}")
+    return result
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-date"); parser.add_argument("--end-date")
@@ -451,8 +538,14 @@ def main(argv=None) -> int:
                                                    retention_limit=max(0, args.retention_limit))
             print("Detailed reports:", ", ".join(str(p) for p in detail_paths))
         except Exception as exc:
-            # Optional diagnostics must never discard a successful core collection.
             print(f"note: detailed analytics skipped: {exc}", file=sys.stderr)
+        try:
+            bulk = fetch_bulk_reports(start, end, out / "reporting_bulk")
+            bulk_path = out / "reporting_bulk_analytics.json"
+            bulk_path.write_text(json.dumps({"period":{"start":start,"end":end}, **bulk}, indent=2) + "\n", encoding="utf-8")
+            print("Bulk Reporting API:", bulk.get("report_metadata", {}), "; ".join(bulk.get("notes", [])))
+        except Exception as exc:
+            print(f"note: bulk Reporting API skipped: {exc}", file=sys.stderr)
     except Exception as exc:
         print(f"Analytics collection failed: {exc}", file=sys.stderr); return 1
     print(f"Collected {len(rows)} video rows for {args.channel_key} ({start} to {end}) at {stamp}.")
