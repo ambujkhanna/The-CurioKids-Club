@@ -50,3 +50,5 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 
 
 | 2026-12-16 | Curio | Studio importer unit tests passed in Actions run #124 (26 total). Added one more collector-level integration regression test after #124; final Actions run for the complete integration is pending. Current live Reporting API reach/demographic jobs still have no daily rows. The local importer is code-complete but cannot contain actual channel Studio values until exports are provided. |
+
+| 2026-12-16 | Curio | Integrated collector run #125 succeeded on commit 83554b0; 26 tests passed, live analytics returned 75 rows and growth brief completed. Reach and demographics reports still have zero daily files/rows. Added an additional test for the collector's optional \`--studio-export-dir\` integration; final run #126 was queued at last check. |
