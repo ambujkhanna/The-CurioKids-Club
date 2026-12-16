@@ -47,3 +47,6 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 
 
 | 2026-12-16 | Curio | Reviewed Analytics workflow #123 logs: all 23 tests passed, 75 video rows collected for 2026-11-16..2026-12-13 and growth metadata coverage was 98.7%. Reach and demographics Reporting API jobs exist but returned no daily files/rows yet. Added local Studio CSV/JSON importer for Shorts viewed-vs-swiped, viewer segments and audience-online heatmap, integrated via optional \`STUDIO_EXPORT_DIR\`, with regression tests. Latest importer commits still need CI. Actual Studio exports still need to be supplied; raw audience exports should remain local/private. Artifact #123 ZIP was downloaded but detailed content inspection remains pending. No publishing/schedule changes. |
+
+
+| 2026-12-16 | Curio | Studio importer unit tests passed in Actions run #124 (26 total). Added one more collector-level integration regression test after #124; final Actions run for the complete integration is pending. Current live Reporting API reach/demographic jobs still have no daily rows. The local importer is code-complete but cannot contain actual channel Studio values until exports are provided. |
