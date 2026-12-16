@@ -21,8 +21,8 @@ This is the quick reference for both channels: links, schedules, workflow option
 | Item | The CurioKids Club | AInation Studio |
 |---|---|---|
 | **Daily Shorts workflow** | *Daily Curio Kids Short*: runs 14:10 and 21:10 daily (automatic mode) | *Daily AInation Short*: runs 14:45 daily |
-| **Short publish time** | Alternate days: **Hindi 09:00–11:00** (from Mon 9 Nov 2026), **English 17:00–20:00** on the days in between | 17:00–20:00 every day |
-| **Weekly long video (16:9)** | *Weekly Curio Kids Long Video*: Saturday 10:00 | *Weekly AInation Long Video*: Sunday 10:00 |
+| **Short publish time** | **03:00 IST daily** (English/Hindi alternate days; Spanish and trend Shorts use separate queues) | 17:00–20:00 every day |
+| **Weekly long video (16:9)** | *Weekly Curio Kids Long Video*: Saturday 10:00; publishes at **03:00 IST** on its scheduled date | *Weekly AInation Long Video*: Sunday 10:00 |
 | **Voice Lab** | *Voice Lab (Chatterbox / Turbo voice samples)*: manual only | – |
 | **Topic radar** | *Weekly topic radar*: Mondays 08:47 → GitHub issue with topics + viewers' requests | same |
 | **Opening hook** | The episode's question in big yellow letters for the first 2.3 s; curtains start half open (optional `"hook"` field in episode.json overrides the text) | Same (no curtains) |
@@ -76,8 +76,8 @@ Never paste tokens into chat, files or commits; they go only into GitHub Secrets
 |---|---|---|---|
 | `TTS_ENGINE` | `chatterbox` (`kokoro` = the old voices) | ✅ | ✅ |
 | `CB_TURBO_LAUGHS` | `1` (`0` = no Turbo laughs) | ✅ | ✅ |
-| `PUBLISH_WINDOW` | `17:00-20:00` (English Shorts and weekly long video) | ✅ | ✅ |
-| `PUBLISH_WINDOW_HI` | `09:00-11:00` (Hindi Shorts) | ✅ | – |
+| `PUBLISH_WINDOW` | `03:00-03:05` (all CurioKids uploads; fixed 03:00 IST slot) | ✅ | ✅ |
+| `PUBLISH_WINDOW_HI` | `03:00-03:05` (same fixed 03:00 IST slot) | ✅ | – |
 | `BOARD_STYLE` | `hanging` (dark border, ceiling rods) · `display` (3D screen, black bezel) · `whiteboard` (aluminium frame, magnets, marker tray) | – | ✅ |
 | `HI_TTS_ENGINE` | `kokoro` (native Hindi voices; `chatterbox` = cloned voices) | ✅ | – |
 | `HI_VOICE_CLIP` | `english` (`hindi` = clone Hindi lines from the native Hindi clips in `assets/voices/hi/`) | ✅ | – |
