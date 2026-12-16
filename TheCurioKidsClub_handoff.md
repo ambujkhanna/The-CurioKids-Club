@@ -22,3 +22,16 @@
 | 2026-11-23 07:15 IST (01:45 UTC) | Curio | Owner: focus B + G, explain E; more languages only if data shows the audience. Built: (1) audience by country in analytics (+ growth brief), and Spanish/trend Shorts now mapped in analytics (were 'unknown'); (2) B weekly Kaggle art run: art_queue.py (missing icons/pictures for the next 7 days + wanted w_grass), tools/kaggle/auto/art_auto.py (FLUX 4-bit + rembg on Kaggle), art_install.py (checks, keeps best of 2, never overwrites), weekly-art.yml (Fri 22:13 UTC when ART_WEEKLY=on; review via Artifacts unless ART_AUTO_COMMIT=on); 'grass' switches to house:w_grass once it exists. Owner added KAGGLE secrets in both repos. (3) G: TREND_CHECK_MODEL for a hybrid (14B writes, 7B checks); 14B timing: ~3 min to write + ~45-80 s per checked line on CPU here. (4) AInation BOARD_BRIDGE. (5) docs/PLATFORMS.md (E: Threads, Pinterest, LinkedIn, Bluesky advice). |
 | 2026-11-23 08:30 IST (03:00 UTC) | Curio | Owner chose option 2 (private 'core' repos + public runner repos; runs stay free) as a PLAN to execute later: docs/PRIVATE_CODE_PLAN.md. Also planned: Pinterest for kids (docs/PINTEREST_PLAN.md). Task list: docs/TODO.md. Added LICENSE (All rights reserved) + README notice. 14B trend model tested: slower (7m43s) and not better -> keep 7B (docs). |
 | 2026-11-23 09:15 IST (03:45 UTC) | Curio | Owner asked whether the MD files are up to date: added a ▶ CURRENT STATE snapshot at the top of CONVERSATION.md (old 'Open items' section marked superseded) and refreshed docs/HOW_IT_WORKS.md (art run, country data, topic ranking, spotlight) + the presentation page. |
+
+
+## 2026-12-16 — Publishing schedule change
+
+Owner instruction: all future CurioKids YouTube Shorts and videos should be scheduled for **03:00 IST (UTC+5:30)**. Changes were committed directly to `main`:
+
+- Standard English/Hindi Shorts, Spanish Shorts, automatic trend Shorts and weekly long-form videos now use the fixed 03:00 IST slot.
+- Workflows use a 03:00–03:05 window; `pipeline/daily.py` treats the end boundary as exclusive so the only slot is exactly 03:00.
+- Weekly long-form rendering moved to Friday 18:00 IST so Saturday's 03:00 publication date is preserved.
+- Added regression tests at `tests/test_publish_schedule.py`.
+- Updated README, setup/configuration, trend and channel reference docs.
+- Existing YouTube scheduled videos were not modified. Manual “publish now” remains an explicit override.
+- Pending: run CI/tests and verify the first real scheduled upload appears in YouTube Studio at 03:00 IST.
