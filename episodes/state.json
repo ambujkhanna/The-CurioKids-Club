@@ -107,7 +107,8 @@
         "status": "uploaded",
         "video_id": "i9iGe0oCdb8",
         "url": "https://www.youtube.com/shorts/i9iGe0oCdb8",
-        "uploaded_at": "2026-12-16T15:16:30+05:30"
+        "uploaded_at": "2026-12-16T15:16:30+05:30",
+        "thumbnail_checked": "2026-12-16T23:01+05:30 set"
       }
     },
     "ep004": {
@@ -999,7 +1000,7 @@
       "video_id": "KwfOTr0ezNY",
       "url": "https://www.youtube.com/shorts/KwfOTr0ezNY",
       "uploaded_at": "2026-12-16T09:46:28+05:30",
-      "thumbnail_checked": "2026-12-16T15:16+05:30 set"
+      "thumbnail_checked": "2026-12-16T23:01+05:30 set"
     },
     "ep077": {
       "voices": "chatterbox",
