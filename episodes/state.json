@@ -58,7 +58,7 @@
         "video_id": "-_qUMzwya-0",
         "url": "https://www.youtube.com/shorts/-_qUMzwya-0",
         "uploaded_at": "2026-12-15T21:25:16+05:30",
-        "thumbnail_checked": "2026-12-16T08:13+05:30 set"
+        "thumbnail_checked": "2026-12-16T09:46+05:30 set"
       }
     },
     "ep003": {
@@ -962,7 +962,26 @@
         "url": "https://www.youtube.com/shorts/p-2hs3j48dk",
         "uploaded_at": "2026-12-04T03:11:33+05:30",
         "thumbnail_checked": "2026-12-04T23:10+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Why Does My Tummy Rumble? \ud83c\udf7d\ufe0f Fun Facts for Kids",
+      "rendered_at": "2026-12-16T09:44:23+05:30",
+      "duration_s": 72.06,
+      "publish_at_ist": "2026-12-16T19:50+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 4377337292400105), cover set",
+      "instagram": "posted (reel 18123428461992281), designed cover",
+      "status": "uploaded",
+      "video_id": "KwfOTr0ezNY",
+      "url": "https://www.youtube.com/shorts/KwfOTr0ezNY",
+      "uploaded_at": "2026-12-16T09:46:28+05:30"
     },
     "ep077": {
       "voices": "chatterbox",
@@ -1222,7 +1241,7 @@
         "video_id": "IpNMzukS18w",
         "url": "https://www.youtube.com/shorts/IpNMzukS18w",
         "uploaded_at": "2026-12-14T15:23:13+05:30",
-        "thumbnail_checked": "2026-12-16T08:14+05:30 set"
+        "thumbnail_checked": "2026-12-16T09:47+05:30 set"
       }
     }
   }
