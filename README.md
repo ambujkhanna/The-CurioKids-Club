@@ -25,7 +25,7 @@ Hashtag: **#TheCurioKidsClub**
 
 ```text
 GitHub Actions, twice a day (14:10 and 21:10 IST, automatic mode), or Actions → "Daily Curio Kids Short" → Run workflow
-  → decide what's due: alternate days, Hindi Short (publishes 09:00–11:00 IST) / English Short (17:00–20:00 IST)
+  → decide what's due: alternate Hindi/English days; every CurioKids language and format publishes at 03:00 IST
   → pick the next ready episode in episodes/   (skips ones already uploaded; Hindi and English tracked separately)
   → voices: Chatterbox (expressive, Mia/Leo/Dad cloned) + Chatterbox-Turbo for real laughs; Kokoro as automatic backup
   → frames (skia) → MP4 with captions, opening hook, end card + an original music track per episode (FFmpeg)
