@@ -37,7 +37,7 @@ GitHub Actions, twice a day (14:10 and 21:10 IST, automatic mode), or Actions �
   → save the results in episodes/state.json, keep the MP4 as a run artifact for 14 days
 ```
 
-Also: **category videos** on demand (comedy, quiz, … in `library/`, English or Hindi), **your own scripts** (`scripts/`, see `scripts/README.md`), and a **weekly long video** (16:9, Saturday 10:00 IST, from `long/`). All options are listed in `docs/CHANNELS_REFERENCE.md`.
+Also: **category videos** on demand (comedy, quiz, … in `library/`, English or Hindi), **your own scripts** (`scripts/`, see `scripts/README.md`), and a **weekly long video** (16:9, renders Friday 18:00 IST and publishes Saturday 03:00 IST, from `long/`). All options are listed in `docs/CHANNELS_REFERENCE.md`.
 
 If any step fails, nothing is uploaded. Setup instructions are in **`docs/SETUP.md`**.
 
