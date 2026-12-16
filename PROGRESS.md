@@ -209,3 +209,16 @@
 - [ ] Verify live bulk reports in the next successful workflow artifact; initial job creation is not evidence that data has arrived.
 - [ ] Shorts viewed-vs-swiped-away, audience-online heatmap, and new/casual/regular viewer segments still require Studio exports; do not infer these from other metrics.
 - Guardrails: read-only; no publishing, schedule, upload or AInation changes.
+
+
+### 2026-12-16 — Studio export importer and live run #123 review
+
+- [x] Inspected run #123 logs: all 23 tests passed; live collector returned 75 video rows for 2026-11-16 through 2026-12-13; growth brief reported 98.7% metadata mapping coverage.
+- [x] Confirmed both Reporting API jobs exist, but run #123 had **0 reach report files / 0 reach rows and 0 demographic report files / 0 demographic rows**. No impression, CTR or demographic values are yet validated.
+- [x] Added a local CSV/JSON importer for Shorts viewed-vs-swiped, new/casual/regular viewer segments and audience-online heatmap exports; preserves source labels, records warnings and does not infer missing values.
+- [x] Integrated optional \`STUDIO_EXPORT_DIR\` into the standard collector and added importer regression tests.
+- [ ] Run CI on these latest importer commits and verify the new tests.
+- [ ] Inspect downloaded artifact #123 contents when data-analysis capability is available; logs show successful artifact creation and report-generation counts, but no detailed row-by-row artifact review is recorded.
+- [ ] Obtain actual Studio exports from the channel owner; import and validate them. Heatmap needs structured tabular data or JSON if Studio does not offer a downloadable table.
+- [ ] Recheck Reporting API output after the first daily report generation window; current run only proves job availability, not report data availability.
+- Read-only guardrail remains: no uploads, publishing, schedule changes, or AInation work.
