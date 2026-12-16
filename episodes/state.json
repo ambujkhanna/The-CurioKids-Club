@@ -108,7 +108,7 @@
         "video_id": "i9iGe0oCdb8",
         "url": "https://www.youtube.com/shorts/i9iGe0oCdb8",
         "uploaded_at": "2026-12-16T15:16:30+05:30",
-        "thumbnail_checked": "2026-12-16T23:01+05:30 set"
+        "thumbnail_checked": "2026-12-17T00:52+05:30 set"
       }
     },
     "ep004": {
@@ -960,7 +960,24 @@
       "video_id": "JIyXOGqjiZU",
       "url": "https://www.youtube.com/shorts/JIyXOGqjiZU",
       "uploaded_at": "2026-12-14T05:49:39+05:30",
-      "thumbnail_checked": "2026-12-15T21:26+05:30 set"
+      "thumbnail_checked": "2026-12-15T21:26+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u092a\u093e\u0928\u0940 \u092e\u0947\u0902 \u0938\u094d\u091f\u094d\u0930\u0949 \u091f\u0947\u0922\u093c\u0940 \u0915\u094d\u092f\u094b\u0902 \u0926\u093f\u0916\u0924\u0940 \u0939\u0948? | Why Does a Straw Look Bent in Water? \ud83e\udd64",
+        "rendered_at": "2026-12-17T00:45:13+05:30",
+        "duration_s": 102.46,
+        "publish_at_ist": "2026-12-17T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 29626533390289509), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "QlsogC9xBdk",
+        "url": "https://www.youtube.com/shorts/QlsogC9xBdk",
+        "uploaded_at": "2026-12-17T00:52:37+05:30"
+      }
     },
     "ep082": {
       "es": {
@@ -1000,7 +1017,7 @@
       "video_id": "KwfOTr0ezNY",
       "url": "https://www.youtube.com/shorts/KwfOTr0ezNY",
       "uploaded_at": "2026-12-16T09:46:28+05:30",
-      "thumbnail_checked": "2026-12-16T23:01+05:30 set"
+      "thumbnail_checked": "2026-12-17T00:53+05:30 set"
     },
     "ep077": {
       "voices": "chatterbox",
