@@ -3,9 +3,9 @@ name: Daily Curio Kids Short
 on:
   schedule:
     - cron: "40 8 * * *"     # 08:40 UTC = 14:10 IST } scheduled runs use --auto: alternate days, the English video
-    - cron: "11 6 * * *"     # 06:11 UTC = 11:41 IST: the automatic TREND Short (own queue, posts 12:00-14:00 IST; TREND_SHORTS, default on)
-    - cron: "40 15 * * *"    # 15:40 UTC = 21:10 IST }   posts 17:00-20:00 IST, the Hindi video 09:00-11:00 IST
-    - cron: "41 21 * * *"    # 21:41 UTC = 03:11 IST: the daily SPANISH Short, posts 05:30-07:30 IST (18:00-20:00 Mexico City)
+    - cron: "11 6 * * *"     # 06:11 UTC = 11:41 IST: prepares the automatic TREND Short for 03:00 IST
+    - cron: "40 15 * * *"    # 15:40 UTC = 21:10 IST: prepares the next English/Hindi upload for 03:00 IST
+    - cron: "41 21 * * *"    # 21:41 UTC = 03:11 IST: schedules the next Spanish Short for 03:00 IST
   workflow_dispatch:
     inputs:
       action:
