@@ -57,7 +57,8 @@
         "status": "uploaded",
         "video_id": "-_qUMzwya-0",
         "url": "https://www.youtube.com/shorts/-_qUMzwya-0",
-        "uploaded_at": "2026-12-15T21:25:16+05:30"
+        "uploaded_at": "2026-12-15T21:25:16+05:30",
+        "thumbnail_checked": "2026-12-16T08:13+05:30 set"
       }
     },
     "ep003": {
@@ -1221,7 +1222,7 @@
         "video_id": "IpNMzukS18w",
         "url": "https://www.youtube.com/shorts/IpNMzukS18w",
         "uploaded_at": "2026-12-14T15:23:13+05:30",
-        "thumbnail_checked": "2026-12-15T21:25+05:30 set"
+        "thumbnail_checked": "2026-12-16T08:14+05:30 set"
       }
     }
   }
