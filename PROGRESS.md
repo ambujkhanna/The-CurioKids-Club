@@ -227,3 +227,6 @@
 - [x] Studio importer unit tests passed in Actions run #124: 26 tests total, including CSV alias handling, viewer segments, heatmap rows and missing-folder behavior.
 - [x] Added a collector-level regression test for passing \`--studio-export-dir\` through to the importer.
 - [ ] Confirm the final Actions run for the integrated collector and collector-level test; the prior #124 run checked out the test/module commit before the integration commit.
+
+- [x] Integrated collector run #125 completed successfully on commit \`83554b0\`; its test step passed (26 tests), live collection returned 75 video rows, and growth brief built. Reporting API still returned 0 reach and 0 demographic rows.
+- [ ] Final run #126 includes the additional collector-level Studio import test; queued behind #125 at last check.
