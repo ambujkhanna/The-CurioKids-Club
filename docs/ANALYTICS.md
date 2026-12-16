@@ -59,3 +59,25 @@ This workflow is read-only: it does not upload, edit, schedule or publish videos
 
 Every analytics run also asks YouTube where the views come from (`dimensions=country`), for the whole channel and for each language version (English/main, Hindi, Spanish, trend Shorts). The result (`audience_countries.md/.json`) is added to the growth brief, so it shows in every daily run's summary. Use it to decide whether a language version is worth keeping or adding (owner, 2026-11-23: "is the audience really coming from these locations?").
 Also fixed the same day: Spanish versions (`es`) and script/trend Shorts (`custom/`) are now matched to their episodes (they were "unknown" before).
+
+
+## Detailed channel diagnostics (expanded 2026-12-16)
+
+Every scheduled or manually dispatched collection now also attempts to generate:
+
+- `detailed_analytics.json`: machine-readable report payloads and per-report error messages.
+- `detailed_analytics.md`: daily trends, YouTube content-type comparisons, subscribed vs. unsubscribed viewing, and audience-retention curves.
+- Retention curves are requested for the top 20 videos by views (configurable with `ANALYTICS_RETENTION_VIDEO_LIMIT`). The retention API requires one video ID per request, so this is deliberately bounded to avoid unbounded daily API calls.
+- A failed optional breakdown is recorded as unavailable and does not discard the core per-video CSV, SQLite snapshot, country report, or growth brief.
+
+The workflow artifact contains all generated files and remains available for 90 days. The Actions cache remains best-effort; it is not a permanent analytics warehouse. Download and retain artifacts or configure a durable external store before relying on multi-year trend history.
+
+### Metrics the targeted Analytics API does not provide in this report
+
+Do not infer these from views or other metrics:
+
+- Thumbnail impressions and thumbnail CTR: require a supported YouTube Reporting API bulk report or a Studio export.
+- Shorts-feed viewed-vs-swiped-away: not exposed by the targeted reports implemented here.
+- New vs. returning viewers and the audience-online heatmap: not equivalent to subscribed vs. unsubscribed status. Use YouTube Studio exports for these metrics.
+
+Retention data can be unavailable for individual videos because of eligibility, privacy thresholds, or reporting latency. The report records the reason when the API returns an error. A missing value is not zero.
