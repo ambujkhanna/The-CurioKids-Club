@@ -479,6 +479,13 @@ def fetch_bulk_reports(start: str, end: str, output_dir: Path) -> dict[str, Any]
             rows: list[dict[str, Any]] = []
             raw_files = []
             for report in listing.get("reports", []) or []:
+                # Reporting API daily periods use Pacific Time; filter by the report's
+                # actual start date so the UTC query window cannot leak an adjacent day.
+                from zoneinfo import ZoneInfo
+                report_start = dt.datetime.fromisoformat(str(report.get("startTime", "")).replace("Z", "+00:00"))
+                report_day = report_start.astimezone(ZoneInfo("America/Los_Angeles")).date()
+                if report_day < dt.date.fromisoformat(start) or report_day > dt.date.fromisoformat(end):
+                    continue
                 url = report.get("downloadUrl")
                 if not url:
                     continue
