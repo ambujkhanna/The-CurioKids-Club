@@ -22,7 +22,7 @@ This is the quick reference for both channels: links, schedules, workflow option
 |---|---|---|
 | **Daily Shorts workflow** | *Daily Curio Kids Short*: runs 14:10 and 21:10 daily (automatic mode) | *Daily AInation Short*: runs 14:45 daily |
 | **Short publish time** | **03:00 IST daily** (English/Hindi alternate days; Spanish and trend Shorts use separate queues) | 17:00–20:00 every day |
-| **Weekly long video (16:9)** | *Weekly Curio Kids Long Video*: Saturday 10:00; publishes at **03:00 IST** on its scheduled date | *Weekly AInation Long Video*: Sunday 10:00 |
+| **Weekly long video (16:9)** | *Weekly Curio Kids Long Video*: renders Friday 18:00; publishes Saturday **03:00 IST** | *Weekly AInation Long Video*: Sunday 10:00 |
 | **Voice Lab** | *Voice Lab (Chatterbox / Turbo voice samples)*: manual only | – |
 | **Topic radar** | *Weekly topic radar*: Mondays 08:47 → GitHub issue with topics + viewers' requests | same |
 | **Opening hook** | The episode's question in big yellow letters for the first 2.3 s; curtains start half open (optional `"hook"` field in episode.json overrides the text) | Same (no curtains) |
