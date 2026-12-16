@@ -169,3 +169,13 @@ The importer writes \`studio_exports.json\` and \`studio_exports.md\`, preserves
 Workflow #123 completed successfully, all 23 tests present at that revision passed, and the collector returned 75 per-video rows for 2026-11-16 through 2026-12-13 with 98.7% metadata coverage. Both Reporting API jobs were found, but **zero daily reach reports and zero demographic reports were available** in that run. Job existence is not data validation; check a later artifact after YouTube has generated the first daily files. This confirms the importer/job plumbing ran, not that impressions, CTR or demographics are populated.
 
 The Studio export importer and its regression tests were added after run #123. They require a new Actions run for CI confirmation.
+
+
+### Latest validation — run #126 (2026-12-16)
+
+- GitHub Actions: [run #126](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453) succeeded.
+- All 27 tests passed, including the new optional Studio export collector integration test.
+- Live YouTube collection returned 75 per-video rows for 2026-11-16 through 2026-12-13; the growth brief reported 98.7% metadata mapping coverage.
+- Artifact: [youtube-analytics-126](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453/artifacts/17028510971).
+- The Reporting API jobs exist, but this run still returned no daily reach or demographics reports (0 files/rows for each). This is not a zero-value metric; it means the asynchronous reports are not available yet.
+- No Studio exports were provided to this run. The importer is implemented and tested, but the actual Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer values remain unpopulated until channel exports are supplied.
