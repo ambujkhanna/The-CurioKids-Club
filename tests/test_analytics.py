@@ -66,5 +66,56 @@ class AnalyticsTests(unittest.TestCase):
                 db.close()
 
 
+    def test_retention_query_is_scoped_to_one_video(self):
+        class Request:
+            def __init__(self, kwargs): self.kwargs = kwargs
+            def execute(self):
+                return {"columnHeaders":[{"name":"elapsedVideoTimeRatio"},{"name":"audienceWatchRatio"}],
+                        "rows":[[0.0,1.0],[0.5,0.62]]}
+        class Reports:
+            def query(self, **kwargs):
+                self.kwargs = kwargs
+                return Request(kwargs)
+        class Service:
+            def __init__(self): self._reports = Reports()
+            def reports(self): return self._reports
+        service = Service()
+        rows = analytics.fetch_retention(service, "2026-10-01", "2026-10-28",
+                                         [{"video_id":"abc123","views":100}], limit=1)
+        self.assertEqual(len(rows["abc123"]), 2)
+        self.assertEqual(service._reports.kwargs["filters"], "video==abc123")
+        self.assertEqual(service._reports.kwargs["dimensions"], "elapsedVideoTimeRatio")
+
+    def test_detailed_reports_write_machine_and_human_readable_files(self):
+        import tempfile
+        from pathlib import Path
+        class Request:
+            def __init__(self, kwargs): self.kwargs = kwargs
+            def execute(self):
+                dims = self.kwargs["dimensions"].split(",")
+                headers = [{"name": d} for d in dims] + [{"name":"views"},{"name":"engagedViews"},
+                    {"name":"estimatedMinutesWatched"},{"name":"averageViewDuration"},
+                    {"name":"averageViewPercentage"},{"name":"likes"},{"name":"comments"},
+                    {"name":"shares"},{"name":"subscribersGained"},{"name":"subscribersLost"},
+                    {"name":"uniques"},{"name":"audienceWatchRatio"},{"name":"relativeRetentionPerformance"},
+                    {"name":"startedWatching"},{"name":"stoppedWatching"},{"name":"totalSegmentImpressions"}]
+                row = ["2026-10-01" if d == "day" else ("SHORTS" if d == "creatorContentType" else
+                       ("SUBSCRIBED" if d == "subscribedStatus" else 0.0)) for d in dims]
+                row += [100,70,12.5,7.5,62.0,8,1,2,1,0,80,1.0,0.7,1,0,100]
+                return {"columnHeaders":headers,"rows":[row]}
+        class Reports:
+            def query(self, **kwargs): return Request(kwargs)
+        class Service:
+            def reports(self): return Reports()
+        with tempfile.TemporaryDirectory() as folder:
+            paths = analytics.write_detailed_reports(Service(), "2026-10-01", "2026-10-28",
+                [{"video_id":"abc123","title":"Test Short","views":100}], Path(folder), retention_limit=1)
+            self.assertTrue(all(p.exists() for p in paths))
+            report = Path(folder, "detailed_analytics.md").read_text(encoding="utf-8")
+            self.assertIn("Daily channel trends", report)
+            self.assertIn("Audience-retention curves", report)
+            self.assertIn("Shorts feed 'viewed vs. swiped away'", report)
+
+
 if __name__ == "__main__":
     unittest.main()
