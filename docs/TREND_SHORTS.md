@@ -38,7 +38,7 @@ Actions → daily Short workflow → Run workflow → action:
 |---|---|---|
 | `TREND_SHORTS` | kids `on`, AInation `off` | the daily automatic trend Short |
 | `TREND_MODEL` | `qwen2.5:7b` | any Ollama model (e.g. `qwen2.5:14b`: better writing, ~3× slower) |
-| `PUBLISH_WINDOW_TREND` | `12:00-14:00` | IST window for trend Shorts |
+| `PUBLISH_WINDOW_TREND` | `03:00-03:05` | Fixed 03:00 IST publish slot for CurioKids trend Shorts |
 
 ## YouTube API allowance (important)
 
