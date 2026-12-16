@@ -222,3 +222,8 @@
 - [ ] Obtain actual Studio exports from the channel owner; import and validate them. Heatmap needs structured tabular data or JSON if Studio does not offer a downloadable table.
 - [ ] Recheck Reporting API output after the first daily report generation window; current run only proves job availability, not report data availability.
 - Read-only guardrail remains: no uploads, publishing, schedule changes, or AInation work.
+
+
+- [x] Studio importer unit tests passed in Actions run #124: 26 tests total, including CSV alias handling, viewer segments, heatmap rows and missing-folder behavior.
+- [x] Added a collector-level regression test for passing \`--studio-export-dir\` through to the importer.
+- [ ] Confirm the final Actions run for the integrated collector and collector-level test; the prior #124 run checked out the test/module commit before the integration commit.
