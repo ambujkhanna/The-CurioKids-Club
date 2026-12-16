@@ -139,3 +139,15 @@
 - Added deterministic topic-aware scene selection to custom-script conversion; manual hints retain priority.
 - Initial scene families: road/traffic and driving hazards, water cycle, plant growth, tokenization, input-process-output flows; conservative picture fallback otherwise.
 - Rules-based first version; pending syntax/episode validation and representative planner tests. No render is claimed yet.
+
+
+## 2026-12-16 — Unified CurioKids publishing time
+
+- [x] Changed future CurioKids YouTube Shorts and weekly long-form uploads to schedule for **03:00 IST (UTC+5:30)**.
+- [x] Applied the same fixed slot to English, Hindi, Spanish and automatic trend Shorts.
+- [x] Updated workflow environment configuration and scheduler defaults. The five-minute window `03:00-03:05` is treated as a single fixed 03:00 slot.
+- [x] Moved the weekly long-video render to Friday 18:00 IST so its Saturday publication remains at 03:00 IST.
+- [x] Updated README, setup, configuration, trend and channel-reference documentation.
+- [x] Added regression tests in `tests/test_publish_schedule.py` for language consistency, exact 03:00 scheduling and next-day rollover.
+- [ ] CI/test workflow execution and first scheduled upload verification remain pending.
+- Existing YouTube scheduled videos are unchanged. Manual “publish now” remains an explicit override.
