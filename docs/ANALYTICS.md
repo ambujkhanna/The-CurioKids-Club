@@ -81,3 +81,27 @@ Do not infer these from views or other metrics:
 - New vs. returning viewers and the audience-online heatmap: not equivalent to subscribed vs. unsubscribed status. Use YouTube Studio exports for these metrics.
 
 Retention data can be unavailable for individual videos because of eligibility, privacy thresholds, or reporting latency. The report records the reason when the API returns an error. A missing value is not zero.
+
+
+## Detailed analytics report contents (verified 2026-12-16)
+
+The collector now invokes the detailed-report writer as part of every successful collection. The report attempts these independent datasets:
+
+- Daily channel trends: views, engaged views, watch time, average view duration/percentage, likes, comments, shares, subscriber gains/losses and unique viewers where the API supports the combination.
+- YouTube content type by day (Shorts, on-demand video, live, etc.) using playback metrics.
+- Subscribed vs. unsubscribed viewing. This is **not** a new-vs-returning viewer report.
+- Traffic-source type and playback device type.
+- Audience-retention curves for the top N videos by views. The API requires a separate query for each video; the configured limit defaults to 20. Retention uses the documented `audienceWatchRatio` and `relativeRetentionPerformance` metrics with `elapsedVideoTimeRatio`.
+- Per-language country breakdowns and the channel-wide country breakdown.
+
+The detailed Markdown report starts with a dataset-availability table. It distinguishes an API error from a successful query that returned no rows. Per-video retention errors are recorded against the affected video. Optional report failures do not invalidate the core per-video CSV/SQLite collection.
+
+Country headings now state whether the query was channel-wide or filtered to a specific number of metadata video IDs. The count is a filter scope, **not** a count of videos with views in the period; do not compare it directly with the number of per-video result rows.
+
+The collector deliberately does not fabricate CTR, Shorts-feed viewed-vs-swiped-away, new-vs-returning viewers, or audience-online heatmap values. Use the appropriate YouTube Studio export or supported bulk report for those measures. API support varies by report/metric combination and YouTube may suppress low-volume rows.
+
+Official references:
+- https://developers.google.com/youtube/analytics/channel_reports
+- https://developers.google.com/youtube/analytics/metrics
+- https://developers.google.com/youtube/analytics/sample-requests
+- https://developers.google.com/youtube/reporting/
