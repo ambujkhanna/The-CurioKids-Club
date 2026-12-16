@@ -44,3 +44,6 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 
 
 | 2026-12-16 | Curio | Added optional YouTube Reporting API bulk reach and demographics jobs to analytics collector. Jobs provision/reuse channel reach basic (thumbnail impressions/CTR) and channel demographics reports; daily CSVs are retained and normalized JSON is written. Reporting API is asynchronous: initial run may only create jobs; verify later artifacts after up to 24h. Remaining Studio-only/manual export metrics: Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer segments. Commit c183d4c includes Pacific-time report-day filtering. |
+
+
+| 2026-12-16 | Curio | Reviewed Analytics workflow #123 logs: all 23 tests passed, 75 video rows collected for 2026-11-16..2026-12-13 and growth metadata coverage was 98.7%. Reach and demographics Reporting API jobs exist but returned no daily files/rows yet. Added local Studio CSV/JSON importer for Shorts viewed-vs-swiped, viewer segments and audience-online heatmap, integrated via optional \`STUDIO_EXPORT_DIR\`, with regression tests. Latest importer commits still need CI. Actual Studio exports still need to be supplied; raw audience exports should remain local/private. Artifact #123 ZIP was downloaded but detailed content inspection remains pending. No publishing/schedule changes. |
