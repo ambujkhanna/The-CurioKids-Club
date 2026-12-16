@@ -1,4 +1,4 @@
-"""Daily run: pick the next ready episode -> voices -> frames -> MP4 -> QC -> upload (publishes inside PUBLISH_WINDOW, IST).
+"""Daily run: pick the next ready episode -> voices -> frames -> MP4 -> QC -> upload (scheduled for 03:00 IST).
 
     python pipeline/daily.py              # normal run (uploads only if YouTube secrets are set)
     python pipeline/daily.py --dry-run    # render + QC only
@@ -8,7 +8,7 @@
     python pipeline/daily.py --ig-test         # post a short test clip to Instagram only (diagnoses Instagram problems)
     python pipeline/daily.py --ig-test --episode ep004   # render ep004 and test versions of it on Instagram WITHOUT posting
     python pipeline/daily.py --lang hi         # Hindi version (episodes/<id>/hi.json): Hindi voices, English captions
-    python pipeline/daily.py --auto            # scheduled runs: alternate days, Hindi 09-11 IST / English 17-20 IST
+    python pipeline/daily.py --auto            # scheduled runs: alternate days, both languages publish at 03:00 IST
     python pipeline/daily.py --social-backfill 3   # post up to 3 already-uploaded YouTube videos to Facebook/Instagram
     python pipeline/daily.py --fix-existing    # add already-uploaded videos to the playlist + apply MADE_FOR_KIDS
     python pipeline/daily.py --category quiz   # next episode of a category from library/<category>/<id>/episode.json
@@ -106,7 +106,7 @@ def pick(state, forced=None):
 
 
 def plan_auto(state, now=None):
-    """Scheduled runs: which video is due next? Alternate days (Hindi 09-11, English 17-20 IST).
+    """Scheduled runs: alternate Hindi/English days, with every language publishing at 03:00 IST.
     Returns (lang, day) for the earliest unfilled slot that starts within 20 h and can still be scheduled, else None."""
     now = now or dt.datetime.now(IST)
     filled = set()
@@ -127,7 +127,7 @@ def plan_auto(state, now=None):
 
 
 def next_slot(now=None, window=None, day=None):
-    """Random 5-minute slot inside the publish window (IST); today if possible, else tomorrow (or only `day`)."""
+    """Select a 5-minute publish slot (03:00 IST); today if possible, else tomorrow (or only `day`)."""
     window = window or os.environ.get("PUBLISH_WINDOW") or "03:00-03:05"
     a, b = window.split("-")
     (ah, am), (bh, bm) = (map(int, a.split(":")), map(int, b.split(":")))
