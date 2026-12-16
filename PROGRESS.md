@@ -197,3 +197,15 @@
 - [x] Detailed JSON and Markdown were written and included in artifact `youtube-analytics-120` (artifact ID `17024692698`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649/artifacts/17024692698
 - [ ] Inspect the contents of artifact #120 to confirm daily playback, subscriber and unique-viewer datasets are populated and check report-level availability. The first artifact #118 had all 20 requested retention curves, plus traffic source/device/subscribed-status/content-type reports; its combined daily query failed and was split in this follow-up.
 - Data analysis is currently unavailable, so a deeper numerical interpretation of the latest ZIP is not complete yet. Do not claim the #120 report contents were inspected until that review is performed.
+
+
+## 2026-12-16 — Remaining analytics coverage: Reporting API bulk reports
+
+- [x] Added optional YouTube Reporting API client using the existing least-privilege `yt-analytics.readonly` scope.
+- [x] Added persistent job provisioning/reuse for `channel_reach_basic_a1` (per-video/day thumbnail impressions + CTR) and `channel_demographics_a1` (age/gender distribution).
+- [x] Added daily report retrieval, raw CSV retention and normalized JSON output in `reporting_bulk_analytics.json`.
+- [x] Added Pacific Time report-day filtering because Reporting API daily periods are Pacific-time based.
+- [ ] Enable YouTube Reporting API in the Google Cloud project if it is not already enabled; first report can take up to 24 hours after job creation.
+- [ ] Verify live bulk reports in the next successful workflow artifact; initial job creation is not evidence that data has arrived.
+- [ ] Shorts viewed-vs-swiped-away, audience-online heatmap, and new/casual/regular viewer segments still require Studio exports; do not infer these from other metrics.
+- Guardrails: read-only; no publishing, schedule, upload or AInation changes.
