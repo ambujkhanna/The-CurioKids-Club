@@ -230,3 +230,14 @@
 
 - [x] Integrated collector run #125 completed successfully on commit \`83554b0\`; its test step passed (26 tests), live collection returned 75 video rows, and growth brief built. Reporting API still returned 0 reach and 0 demographic rows.
 - [ ] Final run #126 includes the additional collector-level Studio import test; queued behind #125 at last check.
+
+
+### Final validation — 2026-12-16
+
+- [x] Latest Actions run #126 succeeded: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453
+- [x] All 27 tests passed, including the end-to-end optional Studio export import path.
+- [x] Live collection completed for 2026-11-16 through 2026-12-13: 75 per-video rows; growth brief generated with 98.7% metadata coverage.
+- [x] Artifact #126 uploaded (ID \`17028510971\`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453/artifacts/17028510971
+- [ ] Reporting API reach and demographics jobs are provisioned but still returned 0 daily reports/rows in run #126. Wait for YouTube's report generation and check later scheduled runs.
+- [ ] Actual Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer values require the channel owner's Studio exports. The importer is implemented and tested; no real Studio export files were supplied in this run.
+- [ ] Detailed ZIP contents for artifact #126 still need a separate content-level review. Workflow logs validate successful collection and file upload, not every report value.
