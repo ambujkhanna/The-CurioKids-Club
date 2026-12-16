@@ -35,3 +35,5 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Updated README, setup/configuration, trend and channel reference docs.
 - Existing YouTube scheduled videos were not modified. Manual “publish now” remains an explicit override.
 - Pending: run CI/tests and verify the first real scheduled upload appears in YouTube Studio at 03:00 IST.
+
+- CI verification: [publish schedule tests run #1](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49842424719) completed successfully; syntax check and all schedule regression tests passed. The first real scheduled upload remains the final operational check.
