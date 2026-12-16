@@ -137,6 +137,25 @@ class AnalyticsTests(unittest.TestCase):
             self.assertIn("Shorts feed 'viewed vs. swiped away'", report)
 
 
+    def test_main_imports_studio_exports_when_directory_is_configured(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(analytics, "analytics_service", return_value=object()), \
+                 patch.object(analytics, "fetch_video_report", return_value=[]), \
+                 patch.object(analytics, "metadata_from_state", return_value={}), \
+                 patch.object(analytics, "audience_report", return_value=Path(folder, "audience.md")), \
+                 patch.object(analytics, "write_detailed_reports", return_value=[]), \
+                 patch("studio_exports.import_studio_exports", return_value={"files":["shorts.csv"],"warnings":[]}) as importer:
+                result = analytics.main([
+                    "--start-date", "2026-10-01", "--end-date", "2026-10-28",
+                    "--output-dir", folder, "--studio-export-dir", folder,
+                ])
+            self.assertEqual(result, 0)
+            importer.assert_called_once_with(Path(folder), Path(folder))
+
+
     def test_main_invokes_detailed_reports_and_honours_retention_limit(self):
         import tempfile
         from pathlib import Path
