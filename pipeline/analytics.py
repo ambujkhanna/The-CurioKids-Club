@@ -473,7 +473,7 @@ def fetch_bulk_reports(start: str, end: str, output_dir: Path) -> dict[str, Any]
             listing = service.jobs().reports().list(
                 jobId=job_id,
                 startTimeAtOrAfter=start + "T00:00:00Z",
-                endTimeBefore=(dt.date.fromisoformat(end) + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
+                startTimeBefore=(dt.date.fromisoformat(end) + dt.timedelta(days=2)).isoformat() + "T00:00:00Z",
                 pageSize=200,
             ).execute()
             rows: list[dict[str, Any]] = []
