@@ -249,7 +249,7 @@ def fetch_subscribed_status(service, start: str, end: str) -> list[dict[str, Any
 
 def fetch_content_type(service, start: str, end: str) -> list[dict[str, Any]]:
     """Compare YouTube-native content formats where the API exposes creatorContentType."""
-    return query_rows(service, start, end, "creatorContentType", DETAIL_METRICS)
+    return query_rows(service, start, end, "day,creatorContentType", DETAIL_METRICS)
 
 
 def fetch_retention(service, start: str, end: str, videos: list[dict[str, Any]],
@@ -306,11 +306,11 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
             likes=r.get("likes",0), comments=r.get("comments",0), shares=r.get("shares",0),
             subscribersGained=r.get("subscribersGained",0), subscribersLost=r.get("subscribersLost",0)))
     lines += ["", "## Content type comparison", "",
-              "| YouTube content type | Views | Engaged views | Watch minutes | Avg viewed | Subscribers + |",
-              "|---|---:|---:|---:|---:|---:|"]
+              "| Day | YouTube content type | Views | Engaged views | Watch minutes | Avg viewed | Subscribers + |",
+              "|---|---|---:|---:|---:|---:|---:|"]
     for r in datasets["content_type"]:
-        lines.append("| {creatorContentType} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% | {subscribersGained} |".format(
-            creatorContentType=r.get("creatorContentType",""), views=r.get("views",0),
+        lines.append("| {day} | {creatorContentType} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% | {subscribersGained} |".format(
+            day=r.get("day",""), creatorContentType=r.get("creatorContentType",""), views=r.get("views",0),
             engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0),
             averageViewPercentage=r.get("averageViewPercentage",0), subscribersGained=r.get("subscribersGained",0)))
     lines += ["", "## Subscribed vs. unsubscribed viewers", "",
