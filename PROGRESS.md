@@ -187,3 +187,13 @@
 - [x] Split daily playback, subscriber changes and unique-viewer metrics into separate API requests; this isolates unsupported metric combinations instead of losing all daily data.
 - [x] Added a regression test for the split requests and enriched retention rows with episode metadata titles when available.
 - [ ] Follow-up workflow run triggered by the latest code/test push; verify daily datasets and inspect the next artifact before marking daily trends validated.
+
+
+### 2026-12-16 — Follow-up live validation completed
+
+- [x] Analytics workflow run #120 succeeded: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649
+- [x] All 23 repository tests passed, including the new daily-metric split test and main-flow integration test.
+- [x] Live collection succeeded for 2026-11-16 through 2026-12-13: 75 per-video rows; growth brief built with 98.7% metadata mapping coverage.
+- [x] Detailed JSON and Markdown were written and included in artifact `youtube-analytics-120` (artifact ID `17024692698`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649/artifacts/17024692698
+- [ ] Inspect the contents of artifact #120 to confirm daily playback, subscriber and unique-viewer datasets are populated and check report-level availability. The first artifact #118 had all 20 requested retention curves, plus traffic source/device/subscribed-status/content-type reports; its combined daily query failed and was split in this follow-up.
+- Data analysis is currently unavailable, so a deeper numerical interpretation of the latest ZIP is not complete yet. Do not claim the #120 report contents were inspected until that review is performed.
