@@ -237,8 +237,19 @@ DETAIL_METRICS = "views,engagedViews,estimatedMinutesWatched,averageViewDuration
 
 
 def fetch_daily_trends(service, start: str, end: str) -> list[dict[str, Any]]:
-    """Daily channel totals; useful for trend and publishing-window comparisons."""
-    return query_rows(service, start, end, "day", DETAIL_METRICS + ",uniques")
+    """Daily playback metrics. Kept separate from subscription/unique metrics to avoid API cross-metric rejection."""
+    metrics = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares"
+    return query_rows(service, start, end, "day", metrics)
+
+
+def fetch_daily_subscriptions(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Daily subscriber gains/losses, isolated from playback metrics."""
+    return query_rows(service, start, end, "day", "subscribersGained,subscribersLost")
+
+
+def fetch_daily_unique_viewers(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Daily unique viewers, isolated because some API combinations reject this metric."""
+    return query_rows(service, start, end, "day", "uniques")
 
 
 def fetch_subscribed_status(service, start: str, end: str) -> list[dict[str, Any]]:
@@ -291,6 +302,8 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
     errors: dict[str, str] = {}
     for name, fn in (
         ("daily_trends", fetch_daily_trends),
+        ("daily_subscriptions", fetch_daily_subscriptions),
+        ("daily_unique_viewers", fetch_daily_unique_viewers),
         ("subscribed_status", fetch_subscribed_status),
         ("content_type", fetch_content_type),
         ("traffic_sources", fetch_traffic_sources),
@@ -331,6 +344,19 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
             estimatedMinutesWatched=r.get("estimatedMinutesWatched",0), averageViewPercentage=r.get("averageViewPercentage",0),
             likes=r.get("likes",0), comments=r.get("comments",0), shares=r.get("shares",0),
             subscribersGained=r.get("subscribersGained",0), subscribersLost=r.get("subscribersLost",0)))
+    lines += ["", "## Daily subscriber changes", "",
+              "| Day | Subscribers gained | Subscribers lost |",
+              "|---|---:|---:|"]
+    for r in datasets["daily_subscriptions"]:
+        lines.append("| {day} | {subscribersGained} | {subscribersLost} |".format(
+            day=r.get("day",""), subscribersGained=r.get("subscribersGained",0),
+            subscribersLost=r.get("subscribersLost",0)))
+    lines += ["", "## Daily unique viewers", "",
+              "| Day | Unique viewers |",
+              "|---|---:|"]
+    for r in datasets["daily_unique_viewers"]:
+        lines.append("| {day} | {uniques} |".format(
+            day=r.get("day",""), uniques=r.get("uniques",0)))
     lines += ["", "## Content type comparison", "",
               "| Day | YouTube content type | Views | Engaged views | Watch minutes | Avg viewed |",
               "|---|---|---:|---:|---:|---:|---:|"]
@@ -420,7 +446,8 @@ def main(argv=None) -> int:
         except Exception as exc:
             print(f"note: audience by country skipped: {exc}", file=sys.stderr)
         try:
-            detail_paths = write_detailed_reports(service, start, end, rows, out,
+            detail_rows = [{**row, **meta.get(str(row.get("video_id") or ""), {})} for row in rows]
+            detail_paths = write_detailed_reports(service, start, end, detail_rows, out,
                                                    retention_limit=max(0, args.retention_limit))
             print("Detailed reports:", ", ".join(str(p) for p in detail_paths))
         except Exception as exc:
