@@ -85,6 +85,7 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(len(rows["abc123"]), 2)
         self.assertEqual(service._reports.kwargs["filters"], "video==abc123")
         self.assertEqual(service._reports.kwargs["dimensions"], "elapsedVideoTimeRatio")
+        self.assertEqual(service._reports.kwargs["metrics"], "audienceWatchRatio,relativeRetentionPerformance")
 
     def test_detailed_reports_write_machine_and_human_readable_files(self):
         import tempfile
@@ -115,6 +116,31 @@ class AnalyticsTests(unittest.TestCase):
             self.assertIn("Daily channel trends", report)
             self.assertIn("Audience-retention curves", report)
             self.assertIn("Shorts feed 'viewed vs. swiped away'", report)
+
+
+    def test_main_invokes_detailed_reports_and_honours_retention_limit(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        row = {
+            "video_id": "video123", "views": 100, "engaged_views": 70,
+            "estimated_minutes_watched": 12.5, "average_view_duration": 7.5,
+            "average_view_percentage": 62.0, "likes": 8, "comments": 1,
+            "shares": 2, "subscribers_gained": 1, "subscribers_lost": 0,
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(analytics, "analytics_service", return_value=object()), \
+                 patch.object(analytics, "fetch_video_report", return_value=[row]), \
+                 patch.object(analytics, "audience_report", return_value=Path(folder, "audience_countries.md")), \
+                 patch.object(analytics, "write_detailed_reports", return_value=[Path(folder, "detailed_analytics.md")]) as detailed:
+                result = analytics.main([
+                    "--start-date", "2026-10-01", "--end-date", "2026-10-28",
+                    "--output-dir", folder, "--retention-limit", "3",
+                ])
+            self.assertEqual(result, 0)
+            detailed.assert_called_once()
+            self.assertEqual(detailed.call_args.kwargs["retention_limit"], 3)
 
 
 if __name__ == "__main__":
