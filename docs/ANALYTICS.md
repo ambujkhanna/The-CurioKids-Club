@@ -135,3 +135,37 @@ Official bulk-report documentation:
 - [Channel reports (reach and demographics)](https://developers.google.com/youtube/reporting/v1/reports/channel_reports)
 - [Reporting API jobs.create](https://developers.google.com/youtube/reporting/v1/reference/rest/v1/jobs/create)
 - [Reporting API jobs.reports.list](https://developers.google.com/youtube/reporting/v1/reference/rest/v1/jobs.reports/list)
+
+
+## Studio export import (added 2026-12-16)
+
+A local/manual importer now accepts Studio CSV or JSON exports without committing channel analytics to the repository. Place exports in a local folder, then run:
+
+\`\`\`bash
+python pipeline/studio_exports.py --input-dir /path/to/youtube-studio-exports --output-dir out/analytics
+\`\`\`
+
+Or include them in the normal collector run:
+
+\`\`\`bash
+STUDIO_EXPORT_DIR=/path/to/youtube-studio-exports python pipeline/analytics.py
+\`\`\`
+
+Recognized datasets:
+- Shorts viewed-vs-swiped: filename containing \`short\` or headers such as \`Shown in feed\`, \`Chose to view\`, \`Swiped away\`, or \`Stayed to watch\`.
+- Viewer segments: filename containing \`audience\` or columns for \`New viewers\`, \`Casual viewers\`, \`Regular viewers\` (and returning viewers when present).
+- Audience-online heatmap: filename containing \`heatmap\`, or tabular columns for day-of-week and hour. If Studio only presents the heatmap as a visual rather than an exportable table, it must be supplied as structured JSON; the importer does not use OCR or invent hourly values.
+
+For a JSON heatmap, use an object such as:
+
+\`\`\`json
+{"dataset":"audience_online_heatmap","rows":[{"day_of_week":"Monday","hour":8,"activity_score":0.8}]}
+\`\`\`
+
+The importer writes \`studio_exports.json\` and \`studio_exports.md\`, preserves original column labels alongside normalized fields, records source filenames and warnings, and never calculates missing values. CSV exports can differ by Studio language/version; unrecognized files are reported rather than silently treated as valid data. Keep exports in a private local folder; do not commit raw audience data to the repository.
+
+### Live status after workflow #123
+
+Workflow #123 completed successfully, all 23 tests present at that revision passed, and the collector returned 75 per-video rows for 2026-11-16 through 2026-12-13 with 98.7% metadata coverage. Both Reporting API jobs were found, but **zero daily reach reports and zero demographic reports were available** in that run. Job existence is not data validation; check a later artifact after YouTube has generated the first daily files. This confirms the importer/job plumbing ran, not that impressions, CTR or demographics are populated.
+
+The Studio export importer and its regression tests were added after run #123. They require a new Actions run for CI confirmation.
