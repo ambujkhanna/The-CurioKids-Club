@@ -14,8 +14,7 @@
     python pipeline/daily.py --category quiz   # next episode of a category from library/<category>/<id>/episode.json
                                                  (comedy, quiz, knowledge, science, abc, counting, rhymes)
 
-Publish time: a random 5-minute slot inside PUBLISH_WINDOW (IST, default "16:00-19:00"), today if there is still
-time left in the window, otherwise tomorrow. Change the window via the repo variable PUBLISH_WINDOW.
+Publish time: 03:00 IST for every language and format. The five-minute window (03:00-03:05) is treated as a single fixed 03:00 slot.
 
 State lives in episodes/state.json (committed back by the workflow). Fail-closed: any failed step
 or QC check stops the run and nothing is uploaded.
@@ -45,9 +44,8 @@ def hindi_day(d):
 
 
 def window(lang):
-    if lang == "es":  # Latin America's evening: 18:00-20:00 Mexico City = 05:30-07:30 IST (next day)
-        return os.environ.get("PUBLISH_WINDOW_ES") or "05:30-07:30"
-    return os.environ.get("PUBLISH_WINDOW_HI" if lang == "hi" else "PUBLISH_WINDOW") or ("09:00-11:00" if lang == "hi" else "17:00-20:00")
+    # All CurioKids formats/languages now share one fixed IST publishing time.
+    return "03:00-03:05"
 
 
 def plan_es(state, now=None):
@@ -130,7 +128,7 @@ def plan_auto(state, now=None):
 
 def next_slot(now=None, window=None, day=None):
     """Random 5-minute slot inside the publish window (IST); today if possible, else tomorrow (or only `day`)."""
-    window = window or os.environ.get("PUBLISH_WINDOW") or "17:00-20:00"
+    window = window or os.environ.get("PUBLISH_WINDOW") or "03:00-03:05"
     a, b = window.split("-")
     (ah, am), (bh, bm) = (map(int, a.split(":")), map(int, b.split(":")))
     now = now or dt.datetime.now(IST)
@@ -141,7 +139,8 @@ def next_slot(now=None, window=None, day=None):
         end = dt.datetime(day_.year, day_.month, day_.day, bh, bm, tzinfo=IST)
         lo = max(start, earliest)
         if lo <= end - dt.timedelta(minutes=5):
-            steps = int((end - lo).total_seconds() // 300)
+            # Treat the end as exclusive: a 03:00-03:05 window has exactly one slot, 03:00.
+            steps = max(0, int(((end - lo).total_seconds() - 1) // 300))
             slot = lo + dt.timedelta(minutes=5 * random.randint(0, steps))
             return slot.replace(minute=slot.minute - slot.minute % 5, second=0, microsecond=0) if slot.minute % 5 else slot.replace(second=0, microsecond=0)
     if day:  # the planned day's window has passed (e.g. a delayed run): use the next possible window
