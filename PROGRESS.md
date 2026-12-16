@@ -152,3 +152,14 @@
 - [x] CI passed: [publish schedule tests run #1](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49842424719) — scheduler syntax check and all fixed-03:00 regression tests succeeded.
 - [ ] First real scheduled upload verification remains pending.
 - Existing YouTube scheduled videos are unchanged. Manual “publish now” remains an explicit override.
+
+
+## 2026-12-16 — Expanded CurioKids analytics diagnostics
+
+- [x] Extended the existing read-only YouTube Analytics collector rather than creating a second pipeline.
+- [x] Added daily channel trend report, YouTube creator-content-type comparison, subscribed vs. unsubscribed viewer breakdown and per-video audience-retention curves.
+- [x] Retention queries are bounded to the top 20 videos by views by default (ANALYTICS_RETENTION_VIDEO_LIMIT), because the API requires one video per retention request.
+- [x] Added detailed_analytics.json and detailed_analytics.md; the Markdown growth brief now includes country and detailed diagnostics when present.
+- [x] Documented API/reporting limitations: thumbnail impressions/CTR, Shorts viewed-vs-swiped-away, new-vs-returning viewers and audience-online heatmap are not represented as if they were available from these targeted API calls.
+- [ ] Validate the expanded workflow run after the latest commits; inspect report outputs and confirm optional report errors are handled without breaking core collection.
+- [ ] If long-term history is required, replace best-effort Actions cache with durable storage or retain downloaded artifacts outside the 90-day GitHub Actions retention window.
