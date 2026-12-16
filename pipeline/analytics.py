@@ -332,13 +332,13 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
             likes=r.get("likes",0), comments=r.get("comments",0), shares=r.get("shares",0),
             subscribersGained=r.get("subscribersGained",0), subscribersLost=r.get("subscribersLost",0)))
     lines += ["", "## Content type comparison", "",
-              "| Day | YouTube content type | Views | Engaged views | Watch minutes | Avg viewed | Subscribers + |",
+              "| Day | YouTube content type | Views | Engaged views | Watch minutes | Avg viewed |",
               "|---|---|---:|---:|---:|---:|---:|"]
     for r in datasets["content_type"]:
-        lines.append("| {day} | {creatorContentType} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% | {subscribersGained} |".format(
+        lines.append("| {day} | {creatorContentType} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% |".format(
             day=r.get("day",""), creatorContentType=r.get("creatorContentType",""), views=r.get("views",0),
             engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0),
-            averageViewPercentage=r.get("averageViewPercentage",0), subscribersGained=r.get("subscribersGained",0)))
+            averageViewPercentage=r.get("averageViewPercentage",0)))
     lines += ["", "## Traffic sources", "",
               "| Source type | Views | Engaged views | Watch minutes |",
               "|---|---:|---:|---:|"]
@@ -376,7 +376,7 @@ def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, A
                   "| Elapsed video ratio | Audience watch ratio | Relative retention |",
                   "|---:|---:|---:|"]
         for point in points:
-            lines.append("| {elapsedVideoTimeRatio} | {audienceWatchRatio} | {relativeRetentionPerformance} | {startedWatching} | {stoppedWatching} | {totalSegmentImpressions} |".format(
+            lines.append("| {elapsedVideoTimeRatio} | {audienceWatchRatio} | {relativeRetentionPerformance} |".format(
                 elapsedVideoTimeRatio=point.get("elapsedVideoTimeRatio",""),
                 audienceWatchRatio=point.get("audienceWatchRatio",""),
                 relativeRetentionPerformance=point.get("relativeRetentionPerformance","")))
