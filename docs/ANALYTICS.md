@@ -44,7 +44,7 @@ This workflow is read-only: it does not upload, edit, schedule or publish videos
 
 - Review **engaged views** and average view percentage alongside public views for Shorts.
 - Compare videos at similar ages and formats; don't compare a new upload with a 28-day-old upload.
-- This targeted report does not include thumbnail impressions or CTR.
+- Thumbnail impressions and CTR are now collected separately through the asynchronous YouTube Reporting API bulk reach job; check `reporting_bulk_analytics.json` and its report availability notes.
 - Analytics reporting has a processing delay; recent dates can be incomplete.
 - Correlation is not proof of causation. Treat topic, hook, format and thumbnail changes as experiments.
 
@@ -76,7 +76,7 @@ The workflow artifact contains all generated files and remains available for 90 
 
 Do not infer these from views or other metrics:
 
-- Thumbnail impressions and thumbnail CTR: require a supported YouTube Reporting API bulk report or a Studio export.
+- Thumbnail impressions and thumbnail CTR: now requested via the YouTube Reporting API bulk reach report; first data may take 24 hours after job provisioning.
 - Shorts-feed viewed-vs-swiped-away: not exposed by the targeted reports implemented here.
 - New vs. returning viewers and the audience-online heatmap: not equivalent to subscribed vs. unsubscribed status. Use YouTube Studio exports for these metrics.
 
@@ -110,3 +110,28 @@ Official references:
 ### Daily report compatibility adjustment (2026-12-16)
 
 The first live detailed-report run exposed one unsupported combined daily-metrics request (HTTP 400). The daily report is now split into three independent queries: playback metrics, subscriber gains/losses, and unique viewers. This keeps one rejected metric combination from suppressing the other daily datasets. Retention report titles are now enriched from episode metadata where a mapping exists.
+
+
+## Bulk reach and audience reports (added 2026-12-16)
+
+The collector now also provisions and reads two YouTube Reporting API daily bulk jobs using the existing `yt-analytics.readonly` OAuth grant:
+
+- `channel_reach_basic_a1`: per-video/day thumbnail impressions and impressions click-through rate.
+- `channel_demographics_a1`: age-group/gender view-percentage distribution.
+
+Outputs are written to `reporting_bulk_analytics.json` and the raw daily CSVs under `reporting_bulk/`. The first run creates the jobs; YouTube says the first daily report may take up to 24 hours to become available. Later scheduled runs retrieve the reports for the requested date range. Bulk report periods are based on Pacific Time, so the importer filters the report start date in `America/Los_Angeles` before accepting a daily file. The Reporting API is asynchronous; an empty report list immediately after job creation is expected and is not a zero-value result.
+
+Enable **YouTube Reporting API** in the same Google Cloud project as YouTube Analytics API. This is optional: if the service is disabled or the account cannot access a report, the core Analytics collection still succeeds and the reason is logged. Bulk reports are retained by YouTube for a limited period; the workflow artifact retains downloaded copies for 90 days.
+
+Still requiring a YouTube Studio Advanced Mode export (not fabricated by the pipeline):
+- Shorts feed **shown in feed / viewed vs. swiped away** (Studio labels may vary, e.g. “How many chose to view” / “Stayed to watch”).
+- Audience-online heatmap (“When your viewers are on YouTube”).
+- New, casual and regular viewer counts/segments where Studio presents them.
+
+Use Studio → Analytics/Insights → the relevant Shorts or Audience report → Advanced Mode/See more → Export current view. Keep the export date range and selected metrics with the file. The official Studio export flow is documented in [Advanced Mode help](https://support.google.com/youtube/answer/9717005).
+
+Official bulk-report documentation:
+- [YouTube Reporting API overview](https://developers.google.com/youtube/reporting)
+- [Channel reports (reach and demographics)](https://developers.google.com/youtube/reporting/v1/reports/channel_reports)
+- [Reporting API jobs.create](https://developers.google.com/youtube/reporting/v1/reference/rest/v1/jobs/create)
+- [Reporting API jobs.reports.list](https://developers.google.com/youtube/reporting/v1/reference/rest/v1/jobs.reports/list)
