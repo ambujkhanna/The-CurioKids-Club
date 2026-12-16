@@ -519,6 +519,7 @@ def main(argv=None) -> int:
     parser.add_argument("--channel-key", default=os.environ.get("ANALYTICS_CHANNEL_KEY") or ROOT.name)
     parser.add_argument("--retention-limit", type=int,
                         default=int(os.environ.get("ANALYTICS_RETENTION_VIDEO_LIMIT", "20")))
+    parser.add_argument("--studio-export-dir", default=os.environ.get("STUDIO_EXPORT_DIR"))
     args = parser.parse_args(argv)
     ds, de = default_period()
     start, end = args.start_date or ds.isoformat(), args.end_date or de.isoformat()
@@ -553,6 +554,13 @@ def main(argv=None) -> int:
             print("Bulk Reporting API:", bulk.get("report_metadata", {}), "; ".join(bulk.get("notes", [])))
         except Exception as exc:
             print(f"note: bulk Reporting API skipped: {exc}", file=sys.stderr)
+        if args.studio_export_dir:
+            try:
+                from studio_exports import import_studio_exports
+                imported = import_studio_exports(Path(args.studio_export_dir), out)
+                print(f"Studio exports: {len(imported.get('files', []))} file(s); {len(imported.get('warnings', []))} warning(s).")
+            except Exception as exc:
+                print(f"note: Studio export import skipped: {exc}", file=sys.stderr)
     except Exception as exc:
         print(f"Analytics collection failed: {exc}", file=sys.stderr); return 1
     print(f"Collected {len(rows)} video rows for {args.channel_key} ({start} to {end}) at {stamp}.")
