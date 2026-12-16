@@ -178,3 +178,12 @@
 - [ ] GitHub Actions validation pending: analytics workflow run #118 (run ID `49850823947`) was created by the code push. Inspect test and collection results before declaring the fix validated.
 - [ ] After successful collection, inspect the new artifact to confirm `detailed_analytics.json` and `detailed_analytics.md` contain live API results and record any unavailable report combinations. Do not infer CTR, Shorts viewed-vs-swiped, new-vs-returning or audience-online data.
 - Guardrails: read-only analytics only; no uploads, schedules, publishing behaviour, episode state or AInation changes.
+
+
+### 2026-12-16 follow-up — live API compatibility finding
+
+- [x] Inspected the first live detailed artifact (#118). The collector now produced JSON/Markdown, and live traffic-source, device, subscribed-status, content-type and all 20 requested retention curves were returned.
+- [x] Found one remaining issue from live data: the combined daily trend query was rejected by YouTube Analytics with HTTP 400, while other independent reports succeeded.
+- [x] Split daily playback, subscriber changes and unique-viewer metrics into separate API requests; this isolates unsupported metric combinations instead of losing all daily data.
+- [x] Added a regression test for the split requests and enriched retention rows with episode metadata titles when available.
+- [ ] Follow-up workflow run triggered by the latest code/test push; verify daily datasets and inspect the next artifact before marking daily trends validated.
