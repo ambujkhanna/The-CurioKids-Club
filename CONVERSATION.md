@@ -261,3 +261,6 @@ AInation PR #21 was merged to main (squash commit 54da7dd52707683f3c8c37a80a6f6b
 
 ## 2026-12-04 — Automatic visual planner
 User approved moving beyond episode-specific scene additions to automatic visual planning for both channels. Created `feature/automatic-visual-planner` in CurioKids. Converter uses a deterministic planner when no manual hint exists; channel renderer and kids art style remain distinct. Validation and tests are required before merge.
+
+
+- 2026-12-16: Owner requested all future CurioKids Shorts/videos be scheduled for **03:00 IST** and asked for direct commits to `main`. Updated the scheduler, Short and long workflow environments, English/Hindi/Spanish/trend slots, weekly long render timing, documentation and regression tests. Existing scheduled videos were not edited. CI and first-upload verification remain pending.
