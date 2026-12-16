@@ -2,7 +2,7 @@ name: Weekly Curio Kids Long Video
 
 on:
   schedule:
-    - cron: "30 4 * * 6"    # 04:30 UTC Saturday = 10:00 IST; publishes inside PUBLISH_WINDOW
+    - cron: "30 12 * * 5"   # 12:30 UTC Friday = 18:00 IST; render ahead of Saturday 03:00 IST publish
   workflow_dispatch:
     inputs:
       action:
