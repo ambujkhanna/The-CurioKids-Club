@@ -58,7 +58,7 @@
         "video_id": "-_qUMzwya-0",
         "url": "https://www.youtube.com/shorts/-_qUMzwya-0",
         "uploaded_at": "2026-12-15T21:25:16+05:30",
-        "thumbnail_checked": "2026-12-16T09:46+05:30 set"
+        "thumbnail_checked": "2026-12-16T15:17+05:30 set"
       }
     },
     "ep003": {
@@ -91,6 +91,23 @@
         "url": "https://www.youtube.com/shorts/F9q2n1zZqtM",
         "uploaded_at": "2026-11-08T21:32:17+05:30",
         "facebook_cover": "cover set"
+      },
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo bombea la sangre tu coraz\u00f3n? | How Does Your Heart Pump Blood? \u2764\ufe0f",
+        "rendered_at": "2026-12-16T15:14:36+05:30",
+        "duration_s": 81.96,
+        "publish_at_ist": "2026-12-17T06:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1169650562479828), cover set",
+        "instagram": "posted (reel 18456117538131771), designed cover",
+        "status": "uploaded",
+        "video_id": "i9iGe0oCdb8",
+        "url": "https://www.youtube.com/shorts/i9iGe0oCdb8",
+        "uploaded_at": "2026-12-16T15:16:30+05:30"
       }
     },
     "ep004": {
@@ -981,7 +998,8 @@
       "status": "uploaded",
       "video_id": "KwfOTr0ezNY",
       "url": "https://www.youtube.com/shorts/KwfOTr0ezNY",
-      "uploaded_at": "2026-12-16T09:46:28+05:30"
+      "uploaded_at": "2026-12-16T09:46:28+05:30",
+      "thumbnail_checked": "2026-12-16T15:16+05:30 set"
     },
     "ep077": {
       "voices": "chatterbox",
