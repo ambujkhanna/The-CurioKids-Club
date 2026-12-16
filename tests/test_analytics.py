@@ -87,6 +87,25 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(service._reports.kwargs["dimensions"], "elapsedVideoTimeRatio")
         self.assertEqual(service._reports.kwargs["metrics"], "audienceWatchRatio,relativeRetentionPerformance")
 
+
+    def test_daily_reports_split_playback_subscribers_and_uniques(self):
+        from unittest.mock import patch
+        calls = []
+        def fake_query(service, start, end, dimensions, metrics, **kwargs):
+            calls.append(metrics)
+            return [{"day": "2026-10-01", metrics.split(",")[0]: 7}]
+        with patch.object(analytics, "query_rows", side_effect=fake_query):
+            playback = analytics.fetch_daily_trends(object(), "2026-10-01", "2026-10-28")
+            subs = analytics.fetch_daily_subscriptions(object(), "2026-10-01", "2026-10-28")
+            uniques = analytics.fetch_daily_unique_viewers(object(), "2026-10-01", "2026-10-28")
+        self.assertEqual(len(playback), 1)
+        self.assertEqual(subs[0]["subscribersGained"], 7)
+        self.assertEqual(uniques[0]["uniques"], 7)
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("uniques", calls[0])
+        self.assertNotIn("subscribersGained", calls[0])
+
+
     def test_detailed_reports_write_machine_and_human_readable_files(self):
         import tempfile
         from pathlib import Path
@@ -132,6 +151,7 @@ class AnalyticsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             with patch.object(analytics, "analytics_service", return_value=object()), \
                  patch.object(analytics, "fetch_video_report", return_value=[row]), \
+                 patch.object(analytics, "metadata_from_state", return_value={"video123": {"title": "Mapped test title", "language": "es"}}), \
                  patch.object(analytics, "audience_report", return_value=Path(folder, "audience_countries.md")), \
                  patch.object(analytics, "write_detailed_reports", return_value=[Path(folder, "detailed_analytics.md")]) as detailed:
                 result = analytics.main([
@@ -141,6 +161,8 @@ class AnalyticsTests(unittest.TestCase):
             self.assertEqual(result, 0)
             detailed.assert_called_once()
             self.assertEqual(detailed.call_args.kwargs["retention_limit"], 3)
+            self.assertEqual(detailed.call_args.args[3][0]["title"], "Mapped test title")
+            self.assertEqual(detailed.call_args.args[3][0]["language"], "es")
 
 
 if __name__ == "__main__":
