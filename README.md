@@ -32,7 +32,7 @@ GitHub Actions, twice a day (14:10 and 21:10 IST, automatic mode), or Actions �
   → designed 3D thumbnail (HINDI tag on Hindi videos)
   → QC (1080×1920, 20–180 s, audio level, captions, title/description)
   → upload to YouTube ("not made for kids" by owner decision, category Education, AI-content flag on), set the thumbnail
-  → scheduled in a random 5-minute slot inside the day's window (repo variables PUBLISH_WINDOW / PUBLISH_WINDOW_HI)
+  → scheduled for 03:00 IST (UTC+5:30) for every CurioKids language and video format
   → post to the Facebook Page + Instagram as a Reel (designed cover, channel hashtag)
   → save the results in episodes/state.json, keep the MP4 as a run artifact for 14 days
 ```
