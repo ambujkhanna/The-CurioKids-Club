@@ -192,7 +192,8 @@
         "status": "uploaded",
         "video_id": "N_BTPYsDV7Q",
         "url": "https://www.youtube.com/shorts/N_BTPYsDV7Q",
-        "uploaded_at": "2026-12-17T07:37:01+05:30"
+        "uploaded_at": "2026-12-17T07:37:01+05:30",
+        "thumbnail_checked": "2026-12-17T21:11+05:30 set"
       }
     },
     "ep006": {
@@ -994,7 +995,7 @@
         "video_id": "QlsogC9xBdk",
         "url": "https://www.youtube.com/shorts/QlsogC9xBdk",
         "uploaded_at": "2026-12-17T00:52:37+05:30",
-        "thumbnail_checked": "2026-12-17T07:37+05:30 set"
+        "thumbnail_checked": "2026-12-17T21:11+05:30 set"
       }
     },
     "ep082": {
@@ -1096,7 +1097,26 @@
         "url": "https://www.youtube.com/shorts/H5E7F2SQ0zM",
         "uploaded_at": "2026-12-04T16:28:46+05:30",
         "thumbnail_checked": "2026-12-05T08:51+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "What Makes Waves in the Sea? \ud83c\udf0a Fun Facts for Kids",
+      "rendered_at": "2026-12-17T21:07:10+05:30",
+      "duration_s": 67.01,
+      "publish_at_ist": "2026-12-18T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1167611506139833), cover set",
+      "instagram": "posted (reel 18093285902298027) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "cEOmtFSIT4M",
+      "url": "https://www.youtube.com/shorts/cEOmtFSIT4M",
+      "uploaded_at": "2026-12-17T21:10:39+05:30"
     },
     "ep093": {
       "es": {
