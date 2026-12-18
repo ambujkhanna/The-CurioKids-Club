@@ -245,7 +245,8 @@
         "status": "uploaded",
         "video_id": "OaypwxwLBfo",
         "url": "https://www.youtube.com/shorts/OaypwxwLBfo",
-        "uploaded_at": "2026-12-18T06:39:40+05:30"
+        "uploaded_at": "2026-12-18T06:39:40+05:30",
+        "thumbnail_checked": "2026-12-18T21:07+05:30 set"
       }
     },
     "ep007": {
@@ -1053,7 +1054,24 @@
       "video_id": "KwfOTr0ezNY",
       "url": "https://www.youtube.com/shorts/KwfOTr0ezNY",
       "uploaded_at": "2026-12-16T09:46:28+05:30",
-      "thumbnail_checked": "2026-12-17T00:53+05:30 set"
+      "thumbnail_checked": "2026-12-17T00:53+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u092a\u0947\u091f \u092e\u0947\u0902 \u0917\u0941\u0921\u093c\u0917\u0941\u0921\u093c \u0915\u094d\u092f\u094b\u0902 \u0939\u094b\u0924\u0940 \u0939\u0948? | Why Does My Tummy Rumble? \ud83c\udf7d\ufe0f",
+        "rendered_at": "2026-12-18T20:57:38+05:30",
+        "duration_s": 109.4,
+        "publish_at_ist": "2026-12-19T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1224673023217449), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "-lYcFxZCpjE",
+        "url": "https://www.youtube.com/shorts/-lYcFxZCpjE",
+        "uploaded_at": "2026-12-18T21:06:36+05:30"
+      }
     },
     "ep077": {
       "voices": "chatterbox",
@@ -1134,7 +1152,7 @@
       "video_id": "cEOmtFSIT4M",
       "url": "https://www.youtube.com/shorts/cEOmtFSIT4M",
       "uploaded_at": "2026-12-17T21:10:39+05:30",
-      "thumbnail_checked": "2026-12-18T06:40+05:30 set"
+      "thumbnail_checked": "2026-12-18T21:07+05:30 set"
     },
     "ep093": {
       "es": {
