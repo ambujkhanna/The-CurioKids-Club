@@ -300,7 +300,8 @@
         "status": "uploaded",
         "video_id": "BMgQkcJWOhU",
         "url": "https://www.youtube.com/shorts/BMgQkcJWOhU",
-        "uploaded_at": "2026-12-19T06:32:51+05:30"
+        "uploaded_at": "2026-12-19T06:32:51+05:30",
+        "thumbnail_checked": "2026-12-19T20:27+05:30 set"
       }
     },
     "ep008": {
@@ -1088,7 +1089,7 @@
         "video_id": "-lYcFxZCpjE",
         "url": "https://www.youtube.com/shorts/-lYcFxZCpjE",
         "uploaded_at": "2026-12-18T21:06:36+05:30",
-        "thumbnail_checked": "2026-12-19T06:33+05:30 set"
+        "thumbnail_checked": "2026-12-19T20:28+05:30 set"
       }
     },
     "ep077": {
@@ -1371,6 +1372,27 @@
         "uploaded_at": "2026-12-14T15:23:13+05:30",
         "thumbnail_checked": "2026-12-16T09:47+05:30 set"
       }
+    },
+    "ep078": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.961,
+        "ok": true
+      },
+      "title": "Why Is the K in \"Knife\" Silent? \ud83e\udd2b Fun Facts for Kids",
+      "rendered_at": "2026-12-19T20:22:12+05:30",
+      "duration_s": 67.92,
+      "publish_at_ist": "2026-12-20T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: hi",
+      "facebook": "posted (reel 1766640165081155), cover set",
+      "instagram": "posted (reel 18035775665919243) with the 2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "GIPARGAA5gY",
+      "url": "https://www.youtube.com/shorts/GIPARGAA5gY",
+      "uploaded_at": "2026-12-19T20:27:04+05:30"
     }
   }
 }
