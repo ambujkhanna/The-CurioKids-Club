@@ -301,7 +301,7 @@
         "video_id": "BMgQkcJWOhU",
         "url": "https://www.youtube.com/shorts/BMgQkcJWOhU",
         "uploaded_at": "2026-12-19T06:32:51+05:30",
-        "thumbnail_checked": "2026-12-19T20:27+05:30 set"
+        "thumbnail_checked": "2026-12-20T05:43+05:30 set"
       }
     },
     "ep008": {
@@ -338,6 +338,23 @@
         "uploaded_at": "2026-11-20T22:57:45+05:30",
         "thumbnail_checked": "2026-11-21T22:09+05:30 set",
         "facebook_cover": "cover set"
+      },
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 las cebras tienen rayas? | Why Do Zebras Have Stripes? \ud83e\udd93",
+        "rendered_at": "2026-12-20T05:39:58+05:30",
+        "duration_s": 79.23,
+        "publish_at_ist": "2026-12-21T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1906470953855280), cover set",
+        "instagram": "posted (reel 18653711014017305), designed cover",
+        "status": "uploaded",
+        "video_id": "8F4ASrV_FTs",
+        "url": "https://www.youtube.com/shorts/8F4ASrV_FTs",
+        "uploaded_at": "2026-12-20T05:42:26+05:30"
       }
     },
     "ep009": {
@@ -1392,7 +1409,8 @@
       "status": "uploaded",
       "video_id": "GIPARGAA5gY",
       "url": "https://www.youtube.com/shorts/GIPARGAA5gY",
-      "uploaded_at": "2026-12-19T20:27:04+05:30"
+      "uploaded_at": "2026-12-19T20:27:04+05:30",
+      "thumbnail_checked": "2026-12-20T05:42+05:30 set"
     }
   }
 }
