@@ -390,7 +390,8 @@
         "status": "uploaded",
         "video_id": "qAwlSwj9aQI",
         "url": "https://www.youtube.com/shorts/qAwlSwj9aQI",
-        "uploaded_at": "2026-12-21T06:20:47+05:30"
+        "uploaded_at": "2026-12-21T06:20:47+05:30",
+        "thumbnail_checked": "2026-12-22T00:05+05:30 set"
       }
     },
     "ep010": {
@@ -1223,7 +1224,7 @@
         "video_id": "tfXaoWGqLWQ",
         "url": "https://www.youtube.com/shorts/tfXaoWGqLWQ",
         "uploaded_at": "2026-12-20T20:36:05+05:30",
-        "thumbnail_checked": "2026-12-21T06:21+05:30 set"
+        "thumbnail_checked": "2026-12-22T00:06+05:30 set"
       }
     },
     "ep093": {
@@ -1244,7 +1245,26 @@
         "url": "https://www.youtube.com/shorts/xVxyFVyNWKA",
         "uploaded_at": "2026-12-05T08:50:15+05:30",
         "thumbnail_checked": "2026-12-06T08:23+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.99,
+        "ok": true
+      },
+      "title": "Why Do Apples Turn Brown? \ud83c\udf4e Fun Facts for Kids",
+      "rendered_at": "2026-12-21T23:57:34+05:30",
+      "duration_s": 66.69,
+      "publish_at_ist": "2026-12-22T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 29915532871418695), cover set",
+      "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "W_chGjJYO_M",
+      "url": "https://www.youtube.com/shorts/W_chGjJYO_M",
+      "uploaded_at": "2026-12-22T00:05:15+05:30"
     },
     "ep097": {
       "es": {
