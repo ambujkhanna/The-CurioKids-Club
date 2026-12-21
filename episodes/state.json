@@ -355,7 +355,7 @@
         "video_id": "8F4ASrV_FTs",
         "url": "https://www.youtube.com/shorts/8F4ASrV_FTs",
         "uploaded_at": "2026-12-20T05:42:26+05:30",
-        "thumbnail_checked": "2026-12-20T20:36+05:30 set"
+        "thumbnail_checked": "2026-12-21T06:21+05:30 set"
       }
     },
     "ep009": {
@@ -374,7 +374,24 @@
       "url": "https://www.youtube.com/shorts/NM2z0rwRbN8",
       "uploaded_at": "2026-11-14T10:18:12+05:30",
       "thumbnail_checked": "2026-11-14T21:04+05:30 set",
-      "facebook_cover": "cover set"
+      "facebook_cover": "cover set",
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 necesitamos dormir? | Why Do We Need Sleep? \ud83d\ude34",
+        "rendered_at": "2026-12-21T06:18:59+05:30",
+        "duration_s": 79.0,
+        "publish_at_ist": "2026-12-22T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 2042333053393075), cover set",
+        "instagram": "posted (reel 17881540023582718), designed cover",
+        "status": "uploaded",
+        "video_id": "qAwlSwj9aQI",
+        "url": "https://www.youtube.com/shorts/qAwlSwj9aQI",
+        "uploaded_at": "2026-12-21T06:20:47+05:30"
+      }
     },
     "ep010": {
       "voices": "chatterbox",
@@ -1205,7 +1222,8 @@
         "status": "uploaded",
         "video_id": "tfXaoWGqLWQ",
         "url": "https://www.youtube.com/shorts/tfXaoWGqLWQ",
-        "uploaded_at": "2026-12-20T20:36:05+05:30"
+        "uploaded_at": "2026-12-20T20:36:05+05:30",
+        "thumbnail_checked": "2026-12-21T06:21+05:30 set"
       }
     },
     "ep093": {
