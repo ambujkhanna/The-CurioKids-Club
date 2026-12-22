@@ -426,7 +426,8 @@
         "status": "uploaded",
         "video_id": "5EColD4__Qs",
         "url": "https://www.youtube.com/shorts/5EColD4__Qs",
-        "uploaded_at": "2026-12-22T08:32:23+05:30"
+        "uploaded_at": "2026-12-22T08:32:23+05:30",
+        "thumbnail_checked": "2026-12-22T21:51+05:30 set"
       }
     },
     "ep011": {
@@ -1282,7 +1283,7 @@
       "video_id": "W_chGjJYO_M",
       "url": "https://www.youtube.com/shorts/W_chGjJYO_M",
       "uploaded_at": "2026-12-22T00:05:15+05:30",
-      "thumbnail_checked": "2026-12-22T08:32+05:30 set"
+      "thumbnail_checked": "2026-12-22T21:52+05:30 set"
     },
     "ep097": {
       "es": {
@@ -1484,7 +1485,24 @@
       "video_id": "GIPARGAA5gY",
       "url": "https://www.youtube.com/shorts/GIPARGAA5gY",
       "uploaded_at": "2026-12-19T20:27:04+05:30",
-      "thumbnail_checked": "2026-12-20T20:37+05:30 set"
+      "thumbnail_checked": "2026-12-20T20:37+05:30 set",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\"\u0928\u093e\u0907\u092b\u093c\" \u092e\u0947\u0902 \u0915\u0947 \u091a\u0941\u092a \u0915\u094d\u092f\u094b\u0902 \u0930\u0939\u0924\u093e \u0939\u0948? | Why Is the K in \"Knife\" Silent? \ud83e\udd2b",
+        "rendered_at": "2026-12-22T21:44:26+05:30",
+        "duration_s": 88.06,
+        "publish_at_ist": "2026-12-23T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 3114495995562439), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "MFXNks1F380",
+        "url": "https://www.youtube.com/shorts/MFXNks1F380",
+        "uploaded_at": "2026-12-22T21:51:33+05:30"
+      }
     }
   }
 }
