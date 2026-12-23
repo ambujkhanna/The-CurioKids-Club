@@ -480,7 +480,8 @@
         "status": "uploaded",
         "video_id": "trQooGDSzLQ",
         "url": "https://www.youtube.com/shorts/trQooGDSzLQ",
-        "uploaded_at": "2026-12-23T07:27:11+05:30"
+        "uploaded_at": "2026-12-23T07:27:11+05:30",
+        "thumbnail_checked": "2026-12-23T21:56+05:30 set"
       }
     },
     "ep081": {
@@ -1320,7 +1321,26 @@
         "url": "https://www.youtube.com/shorts/2xm3-dl2Ub8",
         "uploaded_at": "2026-12-06T08:22:51+05:30",
         "thumbnail_checked": "2026-12-07T08:35+05:30 set"
-      }
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Why Don't We Feel the Earth Spinning? \ud83c\udf0d Fun Facts for Kids",
+      "rendered_at": "2026-12-23T21:47:50+05:30",
+      "duration_s": 74.67,
+      "publish_at_ist": "2026-12-24T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1162788923061677), cover set",
+      "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "NHKQ_LyrCcA",
+      "url": "https://www.youtube.com/shorts/NHKQ_LyrCcA",
+      "uploaded_at": "2026-12-23T21:55:47+05:30"
     },
     "ep090": {
       "es": {
@@ -1519,7 +1539,7 @@
         "video_id": "MFXNks1F380",
         "url": "https://www.youtube.com/shorts/MFXNks1F380",
         "uploaded_at": "2026-12-22T21:51:33+05:30",
-        "thumbnail_checked": "2026-12-23T07:27+05:30 set"
+        "thumbnail_checked": "2026-12-23T21:56+05:30 set"
       }
     }
   }
