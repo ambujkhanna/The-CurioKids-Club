@@ -427,7 +427,7 @@
         "video_id": "5EColD4__Qs",
         "url": "https://www.youtube.com/shorts/5EColD4__Qs",
         "uploaded_at": "2026-12-22T08:32:23+05:30",
-        "thumbnail_checked": "2026-12-22T21:51+05:30 set"
+        "thumbnail_checked": "2026-12-23T07:28+05:30 set"
       }
     },
     "ep011": {
@@ -464,7 +464,24 @@
       "url": "https://www.youtube.com/shorts/dcNLkD2l3p8",
       "uploaded_at": "2026-11-19T23:29:29+05:30",
       "thumbnail_checked": "2026-11-21T13:21+05:30 set",
-      "facebook_cover": "cover set"
+      "facebook_cover": "cover set",
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfDe d\u00f3nde viene la lluvia? | Where Does Rain Come From? \ud83c\udf27\ufe0f",
+        "rendered_at": "2026-12-23T07:24:18+05:30",
+        "duration_s": 82.03,
+        "publish_at_ist": "2026-12-24T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1745060430370680), cover set",
+        "instagram": "posted (reel 17970907542228452), designed cover",
+        "status": "uploaded",
+        "video_id": "trQooGDSzLQ",
+        "url": "https://www.youtube.com/shorts/trQooGDSzLQ",
+        "uploaded_at": "2026-12-23T07:27:11+05:30"
+      }
     },
     "ep081": {
       "voices": "chatterbox",
@@ -1501,7 +1518,8 @@
         "status": "uploaded",
         "video_id": "MFXNks1F380",
         "url": "https://www.youtube.com/shorts/MFXNks1F380",
-        "uploaded_at": "2026-12-22T21:51:33+05:30"
+        "uploaded_at": "2026-12-22T21:51:33+05:30",
+        "thumbnail_checked": "2026-12-23T07:27+05:30 set"
       }
     }
   }
