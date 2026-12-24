@@ -284,9 +284,21 @@ Owner approved fixing the existing CurioKids analytics pipeline and generating f
 Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
 
 
-## 2026-12-24T17:51:06+05:30 — Phase 1 Task 1.1 baseline PR scope correction
+## 2026-12-24T17:34:00+05:30 — Phase 1 Task 1.1 branch synchronization
 
-- Created a clean baseline-only branch from current `main`; this PR is limited to the five-episode selection, evidence inventory and timestamped tracking updates.
-- The previous PR #58 also contained the separate experimental modern visual-engine/Blender work (renderer, assets, workflow and EP070 changes). That work is not included in this baseline-only change and must be reviewed independently; no changes were merged or discarded from its source branch.
-- Matching MP4 artifacts, immutable workflow references and frame captures for EP012, EP027, EP050, EP066 and EP070 remain outstanding. Task 1.1 is not complete.
-- No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
+PR #58's feature branch was 92 commits behind current `main`. The baseline documentation changes were reapplied on top of the current main tree, retaining the main-branch documentation history and the Task 1.1 baseline selection. Matching MP4 artifacts, immutable workflow references and frame captures remain outstanding, so the task is not complete. No production/publishing behavior changed and PR #58 remains unmerged.
+
+
+## 2026-12-24T17:54:21+05:30 — Phase 1 Task 1.1 render acquisition
+
+
+
+## Render artifact audit — 2026-12-24T17:54:21+05:30
+
+- Rechecked all five selected episode manifests on `main`: EP012, EP027, EP050, EP066 and EP070 are present and `status=ready`.
+- Inspected downloaded CurioKids workflow ZIP contents and media metadata. Artifact 17726814431 (run 51485932994) contains EP013 Spanish video (82.709 s, 1080×1920) and an EP012 Spanish thumbnail only; artifact 17751938203 (run 51546590841) contains EP113 (60.821 s, 1080×1920); artifact 17760026834 (run 51564049543) contains EP105 (74.154 s, 1080×1920); artifact 17763780179 (run 51571253419) contains EP049 (77.909 s, 1080×1920). None is a matching render for the five selected baseline episodes.
+- CurioKids language-badge CI run 51581465576 completed successfully. This validates that workflow only; it is not a baseline-video render.
+- Safe render path: use Actions → **Daily Curio Kids Short** → Run workflow, select branch `work/phase1-baseline-render-only`, action **Dry run (render only, nothing uploaded)**, and supply one episode ID per run: `ep012`, `ep027`, `ep050`, `ep066`, `ep070`. This scratch branch was created from current `main`; the workflow's state-save step writes only to that scratch branch. Do not select `main`. The renderer's `--dry-run` path returns before upload; no publish action is intended.
+- The connected GitHub actions integration does not expose workflow dispatch, so these five manual dispatches must be started by the repository owner. No render was dispatched from this session.
+- PR #58 remains the canonical baseline PR. Its current comparison against `main` is 2 commits ahead / 0 behind and three documentation files. Duplicate PR #60 was closed without merging.
+- Task 1.1 remains open until matching MP4s, artifact-to-manifest identity and frame captures are verified.
