@@ -720,11 +720,11 @@
       },
       "voices": "chatterbox",
       "selfcheck": {
-        "heard": 0.995,
+        "heard": 0.985,
         "ok": true
       },
       "title": "Which Plants Like Which Soil? \ud83c\udf35 Fun Facts (Part 2)",
-      "rendered_at": "2026-11-29T22:55:44+05:30",
+      "rendered_at": "2026-12-24T16:03:26+05:30",
       "duration_s": 74.15,
       "publish_at_ist": "2026-11-30T18:20+05:30",
       "thumbnail": "set (re-applied after posting: set)",
@@ -733,7 +733,7 @@
       "subtitles": "en; titles: es, hi",
       "facebook": "posted (reel 3576893025826466), cover set",
       "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
-      "status": "uploaded",
+      "status": "rendered",
       "video_id": "esNB_2smW4I",
       "url": "https://www.youtube.com/shorts/esNB_2smW4I",
       "uploaded_at": "2026-11-29T23:03:22+05:30",
@@ -755,7 +755,8 @@
         "url": "https://www.youtube.com/shorts/1jt4Sk68_Uc",
         "uploaded_at": "2026-12-01T03:23:13+05:30",
         "thumbnail_checked": "2026-12-02T11:55+05:30 set"
-      }
+      },
+      "note": "dry run"
     },
     "ep079": {
       "es": {
