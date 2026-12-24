@@ -141,7 +141,7 @@
       "text": "Today, an LED bulb makes light using much less electricity than an old-style bulb.",
       "board": {
         "type": "big",
-        "icon": "w_led_bulb",
+        "icon": "img:Custom/CurioKids/led-bulb",
         "text": "LED light",
         "cue": "LED"
       }
@@ -159,12 +159,12 @@
           },
           {
             "text": "Filament",
-            "icon": "w_carbon_filament",
+            "icon": "img:Custom/CurioKids/carbon-filament",
             "cue": "bulbs"
           },
           {
             "text": "LEDs",
-            "icon": "w_led_bulb",
+            "icon": "img:Custom/CurioKids/led-bulb",
             "cue": "LEDs"
           }
         ]
