@@ -56,29 +56,8 @@
       "sub_cue": "bebé"
     },
     "3": {
-      "type": "checklist",
-      "title": "Una semilla necesita",
-      "icon": "🌰",
-      "items": [
-        {
-          "icon": "💧",
-          "text": "Agua",
-          "cue": "agua",
-          "ok": true
-        },
-        {
-          "icon": "☀️",
-          "text": "Calorcito",
-          "cue": "calorcito",
-          "ok": true
-        },
-        {
-          "icon": "💨",
-          "text": "Aire",
-          "cue": "aire",
-          "ok": true
-        }
-      ]
+      "type": "blender",
+      "asset": "01_seed_wakes.png"
     },
     "5": {
       "type": "blender",
