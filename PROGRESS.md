@@ -276,3 +276,13 @@
 - [x] Earlier tested implementation commit passed the episode validator, publishing schedule tests, visual scene checks, automatic visual planner checks and growth tests. The latest UTF-8 hardening commits still need fresh CI confirmation.
 - [ ] Safe render-only dry run and visual/audio review remain pending; CI does not prove final emoji glyph rendering or spoken-audio quality.
 - [ ] New episodes currently have English JSON only; add `hi.json` and `es.json` before they can enter Hindi/Spanish release queues.
+
+
+## 2026-12-24 — Invention episode visual corrections
+
+- [x] Added pinned Wikimedia Commons historical portraits to ep113 (Franklin, Volta, Faraday) and ep114 (Swan, Edison, Latimer), with per-image source, creator and public-domain metadata in the episode JSON.
+- [x] Changed `pipeline/stock.py` so `STOCK=off` still permits only explicitly pinned `photo` boards; unpinned/general photo search remains off. A failed pinned portrait does not silently substitute a different search result.
+- [x] Added explicit WANTED prompts for a recognisable LED bulb and an incandescent carbon-filament cutaway in `pipeline/art_queue.py`.
+- [ ] Portrait source downloads, visual rendering and metadata credits still require a fresh render-only run.
+- [ ] The custom LED/filament assets still require the weekly Kaggle art generation/install step; until then the `w_led_bulb` reference falls back to the renderer's normal missing-icon behaviour.
+- [ ] No upload, publish, merge or production workflow was triggered.
