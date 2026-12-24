@@ -237,3 +237,14 @@
 - Preserve Leo/Mia as 2D characters. The 3D plant/soil action is the educational hero. Use a tight, dimensional, phone-readable composition with real geometry, depth, materials, lighting and contact shadows; no decorative green-field focus, clipped parts, huge empty space, or text baked into render.
 - Added a detailed Claude handoff in plan.md, including current files/architecture, proposed Blender object/curve animation, RGBA sequence compositing, CI constraints and acceptance criteria.
 - No animation implementation, merge or publication is claimed by this documentation update.
+
+
+## Documentation and implementation workflow (2026-12-24T18:18:00+05:30)
+
+- Keep the canonical project plan, progress log and handoff documentation on `main` as the single source of truth. Do not maintain competing copies of these tracking documents on feature branches or in parallel PRs.
+- Whenever work progresses (task start, investigation finding, implementation milestone, validation result, blocker, decision or handoff), update the relevant documentation immediately; do not wait for the owner to request a documentation refresh.
+- Make documentation-only updates directly on `main`. Keep code, tests, workflow changes and other implementation work on a dedicated task/feature branch and its PR. Do not mix implementation changes into the documentation commit.
+- Before every documentation write, fetch the latest `main` version and its current file SHA. Append a clearly timestamped entry using full ISO 8601 with timezone (IST, `+05:30`; include UTC when useful). Preserve historical entries; do not replace them with stale local copies.
+- Update the plan/task status, progress log and handoff together when a milestone changes shared project state. Include task ID, timestamp, implementation branch/PR, relevant commit SHA, CI/workflow run and artifact links, validation performed, outstanding checks and next action as applicable.
+- If a concurrent PR or main-branch update changes a document, refetch the latest content and reapply the new timestamped entry; never force-push or overwrite another update to resolve a documentation conflict.
+- A feature PR may link to the canonical docs on `main`, but should not carry a competing edited copy of those tracking documents. Update documentation on `main` independently of whether the implementation PR is merged; clearly mark implementation as pending/unmerged until verified.
