@@ -75,3 +75,9 @@ Branch: `feature/kids-inventions-mixed-queue`
 
 
 - [x] Policy added consistently to `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` (2026-12-24T14:13:28+05:30).
+## D. More expressive on-screen transcript styling (shared, 2026-12-05)
+Reference: owner-provided Un invest Instagram Reel screenshots.
+- [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
+- [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
+- [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
+- [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
