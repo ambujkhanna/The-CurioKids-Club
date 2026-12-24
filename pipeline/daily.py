@@ -20,6 +20,7 @@ State lives in episodes/state.json (committed back by the workflow). Fail-closed
 or QC check stops the run and nothing is uploaded.
 """
 import datetime as dt, glob, json, os, random, re, subprocess, sys
+from episode_queue import sort_episodes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIPE = os.path.join(ROOT, "pipeline")
@@ -87,9 +88,8 @@ def pick(state, forced=None):
     for f in sorted(glob.glob(os.path.join(EPDIR, "*", "episode.json"))):
         ep = json.load(open(f)); ep["_file"] = f
         eps.append(ep)
-    # a series can jump the queue: episodes with an "order" number come first (in that order), then the rest
-    # in folder order as before (owner, 2026-11-21: new fun-facts series first, current queue after it)
-    eps.sort(key=lambda e: (0, float(e["order"])) if isinstance(e.get("order"), (int, float)) else (1, 0.0))
+    # Main Shorts use the stable mixed queue; category/long queues retain their own legacy order.
+    sort_episodes(eps, ROOT, EPDIR)
     if forced:
         return next(e for e in eps if e["id"] == forced)
     for ep in eps:

@@ -1,6 +1,6 @@
 # The CurioKids Club: episodes
 
-One folder per episode: `episodes/<id>-<slug>/episode.json`. Each day the automation publishes the next folder, in id order, that has `"status": "ready"` and isn't already listed in `state.json`. The topic plan is in `TOPICS.md`.
+One folder per episode: `episodes/<id>-<slug>/episode.json`. Each day the automation publishes the next ready episode not yet uploaded, using the stable mixed order in `queue_order.json`. The same order is used by the weekly art planner. The topic plan is in `TOPICS.md` and the live pending list is in `QUEUE.md`.
 
 Before you push new episodes, check them:
 
@@ -98,9 +98,9 @@ The camera automatically stays on the stage while a diagram is showing. Use at m
 
 **Whenever a line explains change, a process, a journey or a cycle, use an animated scene** (`lifecycle`, `transform`, `flow`, `water_cycle`, `plant_growth`) instead of a static list. Static boards are for facts, tips and rules. Aim for 1–3 scenes per Short, with short labels and plenty of space. Examples and rules: `docs/ANIMATED_SCENES.md`. Every icon is drawn as a 3D icon automatically.
 
-## Posting order: series first (since 2026-11-21)
+## Posting order: mixed, deterministic queue (2026-12-24)
 
-Episodes are normally posted in folder order (ep002, ep003, …). An episode with an `"order"` number jumps the queue: all numbered episodes go first, lowest number first, and the rest follow in folder order. This holds separately for English and Hindi days. Use it for a series that should start now, e.g. the fun-facts series ep076+ (`"order": 1`, `2`, … ; a Part 2 can use `1.5`). Remove the field, or give it a larger number, to move an episode back.
+The main English/Hindi/Spanish Shorts queue uses `pipeline/episode_queue.py` and the seed in `episodes/queue_order.json`. Episodes are ordered by a stable SHA-256 rank of `seed:id`, so the sequence is shuffled but reproducible. Existing and new topics are mixed rather than released in ID blocks. Newly added ready episodes automatically receive a position in the same sequence without changing the seed. The weekly art planner imports the same sorter, so it prepares pictures for the actual upcoming queue. Uploaded status is still tracked independently in `state.json` for each language. Legacy per-episode `order` values no longer override the main queue when the seed file exists; category and long-form queues keep their existing order. To deliberately reshuffle, run `python pipeline/shuffle_episode_queue.py --seed NEW_SEED` and review the updated `QUEUE.md` before committing.
 
 ## Ask for the next topic (since 2026-11-21)
 
