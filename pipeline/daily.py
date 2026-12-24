@@ -20,7 +20,10 @@ State lives in episodes/state.json (committed back by the workflow). Fail-closed
 or QC check stops the run and nothing is uploaded.
 """
 import datetime as dt, glob, json, os, random, re, subprocess, sys
-from episode_queue import sort_episodes
+try:
+    from .episode_queue import sort_episodes
+except ImportError:  # direct script execution from pipeline/daily.py
+    from episode_queue import sort_episodes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIPE = os.path.join(ROOT, "pipeline")
