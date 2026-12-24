@@ -296,3 +296,18 @@
 - [ ] Current Actions run #51546590841 is still in progress. Its job is `render-and-upload` and its step is explicitly “Render, QC, upload”; it is not safe to describe it as render-only. Inspect the workflow inputs and final logs/outcome before deciding whether another run is needed.
 - [ ] Inspect actual MP4s and thumbnails to confirm the portraits and SVG artwork rendered, and verify attribution in the generated description.
 - No merge was performed in this documentation refresh. Do not trigger another render/upload until run #51546590841 is understood.
+
+### Documentation timestamp and conflict-prevention policy — 2026-12-24T14:13:28+05:30
+
+## Documentation update policy (adopted 2026-12-24T14:13:28+05:30)
+
+- Every documentation/progress/handoff change must carry an explicit timestamp in ISO 8601 format with timezone (use India Standard Time, `+05:30`, for this project).
+- Use the full timestamp format `YYYY-MM-DDTHH:mm:ss+05:30`; do not use a date-only label when recording a work event or status change.
+- Treat progress and handoff history as append-only: add a new timestamped entry instead of silently rewriting or deleting earlier history. Correct an earlier entry only when necessary, and record the correction in a new timestamped note.
+- For task lists, update the relevant checkbox/status and add a timestamped change note in the same commit. Keep one canonical status per task and link back to the dated history when details are extensive.
+- Before editing, fetch the latest branch version and its file SHA. Commit documentation updates against that latest version; if the branch advances or a SHA conflict occurs, refetch and reapply rather than overwriting another update.
+- Keep `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` aligned in the same change: same timestamp, branch/PR, completed work, outstanding verification and publish/merge safety status.
+
+
+- [x] Added the timestamped documentation policy to all three project tracking documents.
+- [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.
