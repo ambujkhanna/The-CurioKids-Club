@@ -1,7 +1,7 @@
-""""Inline EN/HI/ES language badges for CurioKids thumbnails."""
+"""Inline EN/HI/ES language badges for CurioKids thumbnails."""
 import os
 
-LABELS = {"en": "ENGLISH", "hi": "\\u0939\\u093f\\u0928\\u094d\\u0926\\u0940", "es": "ESPAÑOL"}
+LABELS = {"en": "ENGLISH", "hi": "हिन्दी", "es": "ESPAÑOL"}
 COLORS = {"en": "#1769AA", "hi": "#E87516", "es": "#16865A"}
 
 def label_for(lang=None):
