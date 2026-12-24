@@ -282,3 +282,8 @@ Owner approved fixing the existing CurioKids analytics pipeline and generating f
 
 
 Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
+
+
+## 2026-12-24T16:25:00+05:30 — Phase 1 Task 1.1: representative visual-QC dataset
+
+Selected five episode manifests for the first visual-QC baseline in each channel. AInation: EP004, EP035, EP049, EP069 and EP089. CurioKids: EP012, EP027, EP050, EP066 and EP070. Selection rationale, source paths, coverage gaps and media-evidence status are recorded in `docs/visual-qc/BASELINE_DATASET.md` in this repository. This is a manifest-level selection only: the matching five MP4s, immutable workflow/artifact references and frame captures have not yet been collected or reviewed. Task 1.1 remains open pending that evidence. No production/publishing behavior was changed.

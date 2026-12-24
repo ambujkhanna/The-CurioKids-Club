@@ -1,4 +1,4 @@
-# The CurioKids Club — Progress
+# The CurioKids Club — Progress\n\n**Last updated:** 2026-12-24T16:25:00+05:30
 
 
 ## 2026-11-18T22:04:00+05:30 — Analytics-led growth loop status
@@ -491,3 +491,11 @@
 
 - [x] Added the timestamped documentation policy to all three project tracking documents.
 - [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.
+
+
+## 2026-12-24T16:25:00+05:30 — Phase 1 Task 1.1 baseline selection
+
+- [x] Selected five representative native CurioKids episodes and recorded their source manifest paths in [docs/visual-qc/BASELINE_DATASET.md](docs/visual-qc/BASELINE_DATASET.md).
+- [x] Documented educational visual archetypes and known coverage gaps.
+- [ ] Matching MP4 artifacts, immutable run/ref metadata, frame captures and baseline observations remain outstanding; Task 1.1 is not complete until evidence is collected.
+- The existing EP002 sample video is not a substitute for the five selected episodes. No production renderer, publishing workflow, queue, credentials, or episode state was changed.
