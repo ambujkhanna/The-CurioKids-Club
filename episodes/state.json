@@ -1561,6 +1561,18 @@
         "url": "https://www.youtube.com/shorts/XBI-Pj8jd-Y",
         "uploaded_at": "2026-12-24T07:30:21+05:30"
       }
+    },
+    "ep113": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.993,
+        "ok": true
+      },
+      "title": "Who Discovered Electricity? \u26a1 Fun Facts for Kids",
+      "rendered_at": "2026-12-24T10:15:28+05:30",
+      "duration_s": 56.19,
+      "status": "rendered",
+      "note": "dry run"
     }
   }
 }
