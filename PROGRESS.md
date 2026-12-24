@@ -491,3 +491,11 @@
 
 - [x] Added the timestamped documentation policy to all three project tracking documents.
 - [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.
+
+
+## 2026-12-24T17:51:06+05:30 — Phase 1 Task 1.1 baseline PR scope correction
+
+- Created a clean baseline-only branch from current `main`; this PR is limited to the five-episode selection, evidence inventory and timestamped tracking updates.
+- The previous PR #58 also contained the separate experimental modern visual-engine/Blender work (renderer, assets, workflow and EP070 changes). That work is not included in this baseline-only change and must be reviewed independently; no changes were merged or discarded from its source branch.
+- Matching MP4 artifacts, immutable workflow references and frame captures for EP012, EP027, EP050, EP066 and EP070 remain outstanding. Task 1.1 is not complete.
+- No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
