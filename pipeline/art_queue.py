@@ -19,8 +19,6 @@ KIDS = os.path.isdir(os.path.join(ROOT, "library"))
 # icons we know we want, even if no episode uses them yet (key -> what to draw)
 WANTED = {
     "w_grass": "a small tuft of fresh green grass blades growing from a little clump of soil",
-    "w_led_bulb": "a clearly recognizable modern LED light bulb with a white plastic heat-sink base and a frosted diffuser dome, three-quarter view, not an incandescent glass bulb, isolated object",
-    "w_carbon_filament": "a close-up educational cutaway of an early incandescent lamp showing a thin glowing carbon filament held by support wires inside a clear glass bulb",
 } if KIDS else {}
 
 ICON_STYLE = ("photorealistic 3D product render, highly detailed realistic materials and textures, soft studio lighting, "
