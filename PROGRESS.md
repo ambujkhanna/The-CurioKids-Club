@@ -506,3 +506,13 @@
 - Candidate CurioKids manifests remain ready; the inspected artifact ZIPs do not contain any of the five selected baseline videos.
 - Documented the verified preview workflow and the exact owner-only manual dispatch inputs because the connected GitHub integration cannot dispatch Actions workflows.
 - No publishing workflow, live channel state, credentials or main-branch episode state changed. No merge performed.
+
+
+## 2026-12-24T18:15:28+05:30 — Current merge-readiness checkpoint (PR #60)
+
+- PR state: open; GitHub currently reports `mergeable=true`; branch is 0 commits behind `main`.
+- CI: Language badge checks run 51585049753 passed; job test passed.
+- Overall initiative status: **not complete / not yet approved for merge as a completed baseline**. The five selected episode MP4s per channel, artifact-to-manifest verification, frame/contact-sheet extraction and documented visual observations are still outstanding.
+- Remaining merge gates: (1) obtain the ten isolated preview renders using the documented safe workflow inputs; (2) verify all ten artifacts match the intended episode and current source revisions; (3) extract and review representative frames for relevance, scene variety, text legibility, character/person presence, transitions and narration alignment; (4) record findings and any required fixes in this repository's docs with a fresh timestamp; (5) run required CI and review the final PR diff.
+- Estimate: after the ten renders are available, allow approximately 1–2 working days for artifact inspection, frame review, fixes and regression checks. If a substantive renderer defect is found, add time based on its scope. No fixed calendar merge date is promised before render evidence exists.
+- No merge, production publish, live-channel change or credential change has been performed. Owner approval remains required.
