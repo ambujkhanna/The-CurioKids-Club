@@ -68,29 +68,8 @@
       "who": "MIA",
       "text": "Water, warmth and air! In damp, warm soil, the seed soaks up water and splits open.",
       "board": {
-        "type": "checklist",
-        "title": "A seed needs",
-        "icon": "🌰",
-        "items": [
-          {
-            "icon": "💧",
-            "text": "Water",
-            "cue": "water",
-            "ok": true
-          },
-          {
-            "icon": "☀️",
-            "text": "Warmth",
-            "cue": "warmth",
-            "ok": true
-          },
-          {
-            "icon": "💨",
-            "text": "Air",
-            "cue": "air",
-            "ok": true
-          }
-        ]
+        "type": "blender",
+        "asset": "01_seed_wakes.png"
       }
     },
     {
@@ -101,24 +80,15 @@
       "who": "MIA",
       "text": "First a root grows down to drink water. Then a little shoot pushes up toward the light.",
       "board": {
-        "type": "plant_growth",
-        "title": "Sprouting",
-        "items": [
+        "type": "blender",
+        "assets": [
           {
-            "label": "Seed",
-            "cue": "first"
-          },
-          {
-            "label": "Root grows down",
+            "file": "02_roots_grow.png",
             "cue": "root"
           },
           {
-            "label": "Shoot pushes up",
+            "file": "03_shoot_reaches.png",
             "cue": "shoot"
-          },
-          {
-            "label": "Toward the light",
-            "cue": "light"
           }
         ]
       }
@@ -147,18 +117,8 @@
       "who": "MIA",
       "text": "Bit by bit, year after year! The stem gets thick and woody and becomes a trunk.",
       "board": {
-        "type": "transform",
-        "title": "Year after year",
-        "from": {
-          "icon": "🌱",
-          "label": "A little stem",
-          "cue": "stem"
-        },
-        "to": {
-          "icon": "🪵",
-          "label": "A woody trunk",
-          "cue": "trunk"
-        }
+        "type": "blender",
+        "asset": "04_growth_stages.png"
       }
     },
     {
@@ -212,5 +172,12 @@
       "who": "MIA",
       "text": "You got it! Ask a grown-up to subscribe to The Curio Kids Club for more wonders, and share this with a friend! And next time someone asks... how does a tiny seed grow into a tree?"
     }
-  ]
+  ],
+  "visual": {
+    "style": "garden",
+    "environment": "layered_meadow",
+    "depth": true,
+    "motion": "gentle",
+    "description": "Sunlit garden diorama with rolling hills, shaded trees, soil cross-section and visible roots; preserve the established 2D characters."
+  }
 }
