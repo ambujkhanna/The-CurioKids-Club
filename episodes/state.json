@@ -481,7 +481,7 @@
         "video_id": "trQooGDSzLQ",
         "url": "https://www.youtube.com/shorts/trQooGDSzLQ",
         "uploaded_at": "2026-12-23T07:27:11+05:30",
-        "thumbnail_checked": "2026-12-23T21:56+05:30 set"
+        "thumbnail_checked": "2026-12-24T07:31+05:30 set"
       }
     },
     "ep081": {
@@ -1340,7 +1340,8 @@
       "status": "uploaded",
       "video_id": "NHKQ_LyrCcA",
       "url": "https://www.youtube.com/shorts/NHKQ_LyrCcA",
-      "uploaded_at": "2026-12-23T21:55:47+05:30"
+      "uploaded_at": "2026-12-23T21:55:47+05:30",
+      "thumbnail_checked": "2026-12-24T07:30+05:30 set"
     },
     "ep090": {
       "es": {
@@ -1540,6 +1541,25 @@
         "url": "https://www.youtube.com/shorts/MFXNks1F380",
         "uploaded_at": "2026-12-22T21:51:33+05:30",
         "thumbnail_checked": "2026-12-23T21:56+05:30 set"
+      }
+    },
+    "ep013": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo respiran los peces bajo el agua? | How Do Fish Breathe Underwater? \ud83d\udc1f",
+        "rendered_at": "2026-12-24T07:28:27+05:30",
+        "duration_s": 82.71,
+        "publish_at_ist": "2026-12-25T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1925670525105238), cover set",
+        "instagram": "posted (reel 17927535177530692), designed cover",
+        "status": "uploaded",
+        "video_id": "XBI-Pj8jd-Y",
+        "url": "https://www.youtube.com/shorts/XBI-Pj8jd-Y",
+        "uploaded_at": "2026-12-24T07:30:21+05:30"
       }
     }
   }
