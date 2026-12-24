@@ -61,3 +61,17 @@ Branch: `feature/kids-inventions-mixed-queue`
 - [ ] Confirm all six portrait downloads and licence/source metadata in a fresh render.
 - [ ] Verify the committed LED and carbon-filament SVG illustrations in a fresh rendered MP4.
 - [ ] Re-render ep113 and ep114 in dry-run mode, inspect full videos and thumbnails, then decide whether PR #54 is ready.
+
+## G. Documentation timestamps and conflict prevention — 2026-12-24T14:13:28+05:30
+
+## Documentation update policy (adopted 2026-12-24T14:13:28+05:30)
+
+- Every documentation/progress/handoff change must carry an explicit timestamp in ISO 8601 format with timezone (use India Standard Time, `+05:30`, for this project).
+- Use the full timestamp format `YYYY-MM-DDTHH:mm:ss+05:30`; do not use a date-only label when recording a work event or status change.
+- Treat progress and handoff history as append-only: add a new timestamped entry instead of silently rewriting or deleting earlier history. Correct an earlier entry only when necessary, and record the correction in a new timestamped note.
+- For task lists, update the relevant checkbox/status and add a timestamped change note in the same commit. Keep one canonical status per task and link back to the dated history when details are extensive.
+- Before editing, fetch the latest branch version and its file SHA. Commit documentation updates against that latest version; if the branch advances or a SHA conflict occurs, refetch and reapply rather than overwriting another update.
+- Keep `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` aligned in the same change: same timestamp, branch/PR, completed work, outstanding verification and publish/merge safety status.
+
+
+- [x] Policy added consistently to `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` (2026-12-24T14:13:28+05:30).
