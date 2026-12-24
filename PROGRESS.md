@@ -266,3 +266,13 @@
 - [x] Verified the 121-entry queue snapshot matches the FNV-1a sorter and the live catalogue; 93 episodes remain pending (71 existing + 22 new).
 - [ ] Safe render-only dry run for a new episode and human review remain pending. No video was rendered or uploaded by this task.
 - Draft PR #54 remains open and unmerged: https://github.com/ambujkhanna/The-CurioKids-Club/pull/54
+
+
+## 2026-12-24 — Folder, queue and UTF-8 safety audit
+
+- [x] Audited branch tree: all 121 episode JSON files are exactly under `episodes/epNNN-slug/episode.json`; no misplaced files or duplicate IDs.
+- [x] Verified `queue_order.json` contains all 121 catalogue IDs exactly once and matches the deterministic FNV-1a sort; 28 current-catalogue episodes are uploaded and 93 remain pending. `ep001` is a stale uploaded state record without a current episode folder and is excluded from the queue.
+- [x] Hardened `pipeline/episode_engine.py` and `pipeline/tts.py` to open episode JSON with explicit UTF-8 encoding.
+- [x] Earlier tested implementation commit passed the episode validator, publishing schedule tests, visual scene checks, automatic visual planner checks and growth tests. The latest UTF-8 hardening commits still need fresh CI confirmation.
+- [ ] Safe render-only dry run and visual/audio review remain pending; CI does not prove final emoji glyph rendering or spoken-audio quality.
+- [ ] New episodes currently have English JSON only; add `hi.json` and `es.json` before they can enter Hindi/Spanish release queues.
