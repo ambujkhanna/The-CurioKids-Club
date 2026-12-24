@@ -200,17 +200,40 @@ THUMB = os.path.join(PIPE, "build", "thumbnail.jpg")
 
 
 def remake_thumb(eid, epf, lang="en"):
-    """Render a fresh thumbnail for one uploaded language variant."""
-    if os.path.exists(THUMB): os.remove(THUMB)
-    sh([sys.executable, os.path.join(PIPE, "tts.py")],
-       {"EPISODE": epf, "TTS_ENGINE": "kokoro", "TTS_LANG": lang})
-    sh([sys.executable, os.path.join(PIPE, "episode_engine.py"), "x"],
-       {"EPISODE": epf, "BG": "kids", "DOODLE": "chars",
-        "FORMAT": "long" if LONG else "short", "THUMB_ONLY": "1", "THUMB_LANG": lang}, cwd=PIPE)
-    if not os.path.exists(THUMB): return None
+    """Make one video's designed thumbnail on its own (fresh file every time - never reuse an older one).
+    Returns the JPG path, or None if it could not be made."""
+    if os.path.exists(THUMB):
+        os.remove(THUMB)
+
+    sh(
+        [sys.executable, os.path.join(PIPE, "tts.py")],
+        {"EPISODE": epf, "TTS_ENGINE": "kokoro", "TTS_LANG": lang}
+    )
+
+    sh(
+        [sys.executable, os.path.join(PIPE, "episode_engine.py"), "x"],
+        {
+            "EPISODE": epf,
+            "BG": "kids",
+            "DOODLE": "chars",
+            "FORMAT": "long" if LONG else "short",
+            "THUMB_ONLY": "1",
+            "THUMB_LANG": lang
+        },
+        cwd=PIPE
+    )
+
+    if not os.path.exists(THUMB):
+        return None
+
     os.makedirs(OUT, exist_ok=True)
     import shutil
-    dst = os.path.join(OUT, f"{eid}{'_' + lang if lang != 'en' else ''}_thumbnail.jpg")
+
+    dst = os.path.join(
+        OUT,
+        f"{eid}{'_' + lang if lang != 'en' else ''}_thumbnail.jpg"
+    )
+
     shutil.copy(THUMB, dst)
     return dst
 
@@ -218,7 +241,11 @@ def remake_thumb(eid, epf, lang="en"):
 def _uploaded(state):
     """Yield every uploaded language variant (English, Hindi and Spanish)."""
     for eid, rec in state["episodes"].items():
-        for lang, r in (("en", rec), ("hi", rec.get("hi") or {}), ("es", rec.get("es") or {})):
+        for lang, r in (
+            ("en", rec),
+            ("hi", rec.get("hi") or {}),
+            ("es", rec.get("es") or {})
+        ):
             if r.get("status") == "uploaded" and r.get("video_id"):
                 yield eid, lang, r
 
@@ -305,7 +332,7 @@ def refresh_thumbnails(only=None):
                     rec["facebook_cover"] = meta_post.fb_set_thumbnail(m.group(1), dst)
             except Exception as e:
                 rec["thumbnail"] = f"refresh failed: {e}"[:200]
-            label = eid + " (" + lang.upper() + ")"
+            label = eid + (f" ({lang.upper()})" if lang != "en" else "")
             done.append(f"- {label}: YouTube {rec['thumbnail']}" + (f" | Facebook {rec['facebook_cover']}" if rec.get("facebook_cover") else ""))
             print(label, rec["thumbnail"], flush=True)
         json.dump(state, open(sf, "w"), indent=2)
