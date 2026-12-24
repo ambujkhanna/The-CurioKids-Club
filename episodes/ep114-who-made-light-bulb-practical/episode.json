@@ -63,32 +63,70 @@
     },
     {
       "who": "MIA",
-      "text": "Joseph Swan and Thomas Edison developed practical bulbs; Lewis Latimer improved carbon filaments and helped bulbs last longer.",
+      "text": "Joseph Swan developed a practical bulb too. Here is his portrait.",
       "board": {
-        "type": "steps",
-        "title": "How it works",
-        "items": [
-          {
-            "icon": "🧪",
-            "label": "Early tests",
-            "cue": "Swan"
-          },
-          {
-            "icon": "💡",
-            "label": "Bulbs",
-            "cue": "bulbs"
-          },
-          {
-            "icon": "✨",
-            "label": "Better light",
-            "cue": "Latimer"
-          }
-        ]
+        "type": "photo",
+        "query": "Joseph Swan historical portrait",
+        "caption": "Joseph Swan",
+        "cue": "Joseph",
+        "source": "openverse",
+        "icon": "💡",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/WP%20Joseph%20Wilson%20Swan.jpg",
+          "title": "Joseph Swan portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Oxford Science Archive / Heritage Images",
+          "licence": "Public domain",
+          "landing": "https://commons.wikimedia.org/wiki/File:WP_Joseph_Wilson_Swan.jpg",
+          "credit": "Wikimedia Commons / Public domain"
+        }
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Thomas Edison also developed practical bulbs. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Thomas Edison historical portrait",
+        "caption": "Thomas Edison",
+        "cue": "Thomas",
+        "source": "openverse",
+        "icon": "💡",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Thomas%20A.%20Edison.jpg",
+          "title": "Thomas Edison portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Arthur Radclyffe Dugmore",
+          "licence": "Public domain (US)",
+          "landing": "https://commons.wikimedia.org/wiki/File:Portrait_of_Thomas_A._Edison.jpg",
+          "credit": "Wikimedia Commons / Public domain (US)"
+        }
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Lewis Latimer improved carbon filaments, helping bulbs last longer. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Lewis Latimer historical portrait",
+        "caption": "Lewis Latimer",
+        "cue": "Lewis",
+        "source": "openverse",
+        "icon": "💡",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lewis%20latimer.jpg",
+          "title": "Lewis Latimer portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Unknown; historical portrait, circa 1882",
+          "licence": "Public domain (US)",
+          "landing": "https://commons.wikimedia.org/wiki/File:Lewis_latimer.jpg",
+          "credit": "Wikimedia Commons / Public domain (US)"
+        }
       }
     },
     {
       "who": "LEO",
-      "text": "Why did that make a difference?"
+      "text": "Why did their work make a difference?"
     },
     {
       "who": "MIA",
@@ -103,7 +141,7 @@
       "text": "Today, an LED bulb makes light using much less electricity than an old-style bulb.",
       "board": {
         "type": "big",
-        "icon": "💡",
+        "icon": "w_led_bulb",
         "text": "LED light",
         "cue": "LED"
       }
