@@ -286,3 +286,13 @@
 - [ ] Portrait source downloads, visual rendering and metadata credits still require a fresh render-only run.
 - [ ] Confirm the new SVG illustrations render correctly through Skia in a fresh dry-run MP4.
 - [ ] No upload, publish, merge or production workflow was triggered.
+
+
+## 2026-12-24 — Documentation and visual verification status refresh
+
+- [x] Rechecked ep113 and ep114 episode JSON on `feature/kids-inventions-mixed-queue`: six portrait boards include pinned source URLs, creator, licence, landing page and captions; cue checks passed.
+- [x] Rechecked the original LED-bulb and carbon-filament SVG files and the `assets/IMAGE_INDEX.txt` entries; ep114 references both illustrations.
+- [x] Confirmed PR #54 remains open and unmerged at `934855ff69888c588b4d6859906c68e683eb4deb`.
+- [ ] Current Actions run #51546590841 is still in progress. Its job is `render-and-upload` and its step is explicitly “Render, QC, upload”; it is not safe to describe it as render-only. Inspect the workflow inputs and final logs/outcome before deciding whether another run is needed.
+- [ ] Inspect actual MP4s and thumbnails to confirm the portraits and SVG artwork rendered, and verify attribution in the generated description.
+- No merge was performed in this documentation refresh. Do not trigger another render/upload until run #51546590841 is understood.
