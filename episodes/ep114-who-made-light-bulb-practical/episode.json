@@ -72,13 +72,13 @@
         "source": "openverse",
         "icon": "💡",
         "pin": {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/WP%20Joseph%20Wilson%20Swan.jpg",
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20Portrait%20of%20Joseph%20Swan%20(9672405418).jpg",
           "title": "Joseph Swan portrait",
           "source": "Wikimedia Commons",
-          "creator": "Oxford Science Archive / Heritage Images",
-          "licence": "Public domain",
-          "landing": "https://commons.wikimedia.org/wiki/File:WP_Joseph_Wilson_Swan.jpg",
-          "credit": "Wikimedia Commons / Public domain"
+          "creator": "Tyne & Wear Archives & Museums",
+          "licence": "No known copyright restrictions; cite Tyne & Wear Archives & Museums",
+          "landing": "https://commons.wikimedia.org/wiki/File:A_Portrait_of_Joseph_Swan_(9672405418).jpg",
+          "credit": "Tyne & Wear Archives & Museums"
         }
       }
     },
@@ -114,13 +114,13 @@
         "source": "openverse",
         "icon": "💡",
         "pin": {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lewis%20latimer.jpg",
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Lewis%20H.%20Latimer%2C%20%2270%20years%20young.%22%20(15c3faa218974bf2a9925a6a82daa182).jpg",
           "title": "Lewis Latimer portrait",
           "source": "Wikimedia Commons",
-          "creator": "Unknown; historical portrait, circa 1882",
+          "creator": "Unknown photographer; U.S. National Park Service",
           "licence": "Public domain (US)",
-          "landing": "https://commons.wikimedia.org/wiki/File:Lewis_latimer.jpg",
-          "credit": "Wikimedia Commons / Public domain (US)"
+          "landing": "https://commons.wikimedia.org/wiki/File:Portrait_of_Lewis_H._Latimer,_%2270_years_young.%22_(15c3faa218974bf2a9925a6a82daa182).jpg",
+          "credit": "U.S. National Park Service / Public domain (US)"
         }
       }
     },
@@ -158,14 +158,14 @@
             "cue": "inventors"
           },
           {
-            "text": "Bulbs",
-            "icon": "💡",
+            "text": "Filament",
+            "icon": "w_carbon_filament",
             "cue": "bulbs"
           },
           {
-            "text": "Light",
-            "icon": "✨",
-            "cue": "light"
+            "text": "LEDs",
+            "icon": "w_led_bulb",
+            "cue": "LEDs"
           }
         ]
       }
