@@ -152,3 +152,11 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
 - [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
 - [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
+
+
+## Phase 1 Task 1.1 — render acquisition (2026-12-24T17:54:21+05:30)
+
+- [ ] Owner-trigger isolated render previews using the exact workflow inputs documented in `docs/visual-qc/BASELINE_DATASET.md`.
+- [ ] Verify each artifact belongs to the selected episode and content/renderer refs; record duration, resolution and language.
+- [ ] Extract consistent frames/contact sheets and record baseline visual observations.
+- No publishing or merge; keep the task open until evidence is reviewed.
