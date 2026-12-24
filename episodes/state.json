@@ -1342,7 +1342,7 @@
       "video_id": "NHKQ_LyrCcA",
       "url": "https://www.youtube.com/shorts/NHKQ_LyrCcA",
       "uploaded_at": "2026-12-23T21:55:47+05:30",
-      "thumbnail_checked": "2026-12-24T07:30+05:30 set"
+      "thumbnail_checked": "2026-12-24T21:42+05:30 set"
     },
     "ep090": {
       "es": {
@@ -1560,7 +1560,8 @@
         "status": "uploaded",
         "video_id": "XBI-Pj8jd-Y",
         "url": "https://www.youtube.com/shorts/XBI-Pj8jd-Y",
-        "uploaded_at": "2026-12-24T07:30:21+05:30"
+        "uploaded_at": "2026-12-24T07:30:21+05:30",
+        "thumbnail_checked": "2026-12-24T21:42+05:30 set"
       }
     },
     "ep113": {
@@ -1597,7 +1598,24 @@
       "rendered_at": "2026-12-24T16:49:58+05:30",
       "duration_s": 77.91,
       "status": "rendered",
-      "note": "dry run"
+      "note": "dry run",
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u092e\u0947\u0930\u0947 \u091a\u093e\u0930\u094b\u0902 \u0913\u0930 \u0906\u0915\u093e\u0930 | Shapes All Around Me \ud83d\udd3a A Rhyme for Kids",
+        "rendered_at": "2026-12-24T21:33:59+05:30",
+        "duration_s": 109.1,
+        "publish_at_ist": "2026-12-25T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 4811995182370070), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "avwQNjk5MBc",
+        "url": "https://www.youtube.com/shorts/avwQNjk5MBc",
+        "uploaded_at": "2026-12-24T21:41:47+05:30"
+      }
     }
   }
 }
