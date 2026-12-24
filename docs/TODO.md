@@ -40,3 +40,15 @@ Branch: `feature/kids-inventions-mixed-queue`
 - [x] Confirm CI and run the episode validator across all episode JSON files (all checks passed on latest tested head).
 - [ ] Trigger a safe render-only dry run and inspect a new invention episode before merge.
 - [ ] Review queue order and merge only after validation; no production publishing was triggered by this branch.
+
+
+## E. Invention episode visual corrections (2026-12-24)
+
+Branch: `feature/kids-inventions-mixed-queue`
+- [x] Add pinned historical portrait boards for Benjamin Franklin, Alessandro Volta and Michael Faraday in ep113.
+- [x] Add pinned historical portrait boards for Joseph Swan, Thomas Edison and Lewis Latimer in ep114.
+- [x] Permit only explicitly pinned portrait photos when `STOCK=off`; general stock-photo search remains disabled.
+- [x] Queue dedicated LED bulb and carbon-filament 3D icon assets with accurate prompts.
+- [ ] Confirm all six portrait downloads and licence/source metadata in a fresh render.
+- [ ] Generate and install `w_led_bulb` / `w_carbon_filament` through the weekly art workflow; verify the resulting assets visually.
+- [ ] Re-render ep113 and ep114 in dry-run mode, inspect full videos and thumbnails, then decide whether PR #54 is ready.
