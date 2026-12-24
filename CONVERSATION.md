@@ -282,3 +282,11 @@ Owner approved fixing the existing CurioKids analytics pipeline and generating f
 
 
 Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
+
+
+## 2026-12-24T17:51:06+05:30 — Phase 1 Task 1.1 baseline PR scope correction
+
+- Created a clean baseline-only branch from current `main`; this PR is limited to the five-episode selection, evidence inventory and timestamped tracking updates.
+- The previous PR #58 also contained the separate experimental modern visual-engine/Blender work (renderer, assets, workflow and EP070 changes). That work is not included in this baseline-only change and must be reviewed independently; no changes were merged or discarded from its source branch.
+- Matching MP4 artifacts, immutable workflow references and frame captures for EP012, EP027, EP050, EP066 and EP070 remain outstanding. Task 1.1 is not complete.
+- No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
