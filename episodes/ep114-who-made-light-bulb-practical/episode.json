@@ -148,7 +148,7 @@
     },
     {
       "who": "LEO",
-      "text": "Many inventors tested ideas; better bulbs made homes brighter; LEDs use electricity to make light.",
+      "text": "Inventors improved bulbs; carbon filaments lasted longer; LEDs use less electricity.",
       "board": {
         "type": "summary",
         "rows": [
@@ -160,7 +160,7 @@
           {
             "text": "Filament",
             "icon": "img:Custom/CurioKids/carbon-filament",
-            "cue": "bulbs"
+            "cue": "filaments"
           },
           {
             "text": "LEDs",
