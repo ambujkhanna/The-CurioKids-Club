@@ -42,6 +42,15 @@ Branch: `feature/kids-inventions-mixed-queue`
 - [ ] Review queue order and merge only after validation; no production publishing was triggered by this branch.
 
 
+## F. Visual asset verification update (2026-12-24)
+
+Branch: `feature/kids-inventions-mixed-queue` · PR #54 remains open/unmerged.
+- [x] Rechecked both episode JSON files: six portrait boards have pinned URLs, creator/source/licence/landing metadata and matching narration cues.
+- [x] Rechecked the two original SVG assets and their image-index entries; ep114 references the LED bulb and carbon-filament artwork.
+- [ ] Verify the actual downloaded portraits, credits and SVG artwork in the newly rendered MP4s and thumbnails.
+- [ ] Confirm the current GitHub Actions run #51546590841 outcome before any further run. Its job is named `render-and-upload` and the combined “Render, QC, upload” step is still running; do not assume this is render-only or trigger another run until its inputs/logs and outcome are checked.
+- [ ] After verification, update the visual checklist and decide whether PR #54 is ready. No merge performed by this documentation update.
+
 ## E. Invention episode visual corrections (2026-12-24)
 
 Branch: `feature/kids-inventions-mixed-queue`
