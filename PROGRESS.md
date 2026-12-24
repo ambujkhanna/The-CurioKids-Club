@@ -241,3 +241,15 @@
 - [ ] Reporting API reach and demographics jobs are provisioned but still returned 0 daily reports/rows in run #126. Wait for YouTube's report generation and check later scheduled runs.
 - [ ] Actual Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer values require the channel owner's Studio exports. The importer is implemented and tested; no real Studio export files were supplied in this run.
 - [ ] Detailed ZIP contents for artifact #126 still need a separate content-level review. Workflow logs validate successful collection and file upload, not every report value.
+
+
+## 2026-12-24 — CurioKids inventions expansion and mixed release queue
+
+- [x] Audited the current catalogue and state: 99 existing episode JSON files; 28 current episode files are marked uploaded; 71 existing ready episodes remain pending. The legacy ep001 upload record has no current episode file and is not counted as a current catalogue item.
+- [x] Added 22 new ready episodes, ep113–ep134, across inventions/inventors (electricity, practical light bulb, telephone, powered airplane, Nikola Tesla, James Watt, A.P.J. Abdul Kalam, mobile phone, AI, printing press, wheel, Louis Braille, Marie Curie, traffic signals) and useful everyday topics (solar panels, bridges, clean water, seat belts, compass, recycling, GPS, password safety).
+- [x] Scripts use careful attribution: electricity is a natural phenomenon; several people contributed to practical bulbs and telephones; Watt improved steam engines; Kalam worked with teams; AI has no single inventor; printing existed earlier in Asia; the wheel's inventor is unknown.
+- [x] Added a deterministic seeded mixed order for all 121 ready episodes. Current snapshot leaves 93 pending English episodes (71 existing + 22 new) and intersperses new IDs throughout the old catalogue.
+- [x] Wired the same sorter into `pipeline/daily.py` and `pipeline/art_queue.py`; category and long-form queues retain their prior ordering. Added `pipeline/shuffle_episode_queue.py`, `episodes/QUEUE.md`, and `tests/test_episode_queue.py`.
+- [ ] CI status not yet checked after the final queue commit; run the full episode validator and tests.
+- [ ] Render-only dry run and human review of a new episode remain pending. No upload or production workflow was manually dispatched.
+- Branch: `feature/kids-inventions-mixed-queue`; latest implementation commit before this documentation update: `f77341e85af6b208b82acd2f9f68cdf4e27f7cce`.

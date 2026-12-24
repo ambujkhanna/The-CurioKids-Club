@@ -28,3 +28,15 @@ Plan: [`docs/PINTEREST_PLAN.md`](PINTEREST_PLAN.md)
 - [ ] **Owner:** daily: make API uploads public in YouTube Studio until Google approves the API audit
 - [ ] Old branch `feature/modern-visual-engine` (kids): archive tag + delete, or keep
 - [ ] Old branches still on GitHub (both repos): `feat/growth-unmapped-review`, `feat/youtube-growth-engine`, `fix/analytics-push-paths` (+ AInation `fix/episode-id-case-insensitive`): delete (all merged)
+
+
+## D. Kids invention expansion + mixed queue (2026-12-24)
+
+Branch: `feature/kids-inventions-mixed-queue`
+- [x] Add 22 new kid-friendly episodes (ep113-ep134): inventions, inventors, technology, engineering, environment, safety and everyday knowledge.
+- [x] Correct common invention-history misconceptions in scripts (electricity was not invented; bulb/telephone work had multiple contributors; Watt improved an existing steam engine; AI has no single inventor; wheel inventor unknown).
+- [x] Replace the ID-block release order with a deterministic mixed queue shared by daily publishing and weekly art planning.
+- [x] Add queue regeneration script, live pending queue report and regression tests.
+- [ ] Confirm CI and run the episode validator across all episode JSON files.
+- [ ] Trigger a safe render-only dry run and inspect a new invention episode before merge.
+- [ ] Review queue order and merge only after validation; no production publishing was triggered by this branch.
