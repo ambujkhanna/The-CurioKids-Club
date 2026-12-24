@@ -16,11 +16,11 @@ Sources (no API keys needed):
   * Openverse (api.openverse.org): openly licensed photos. Only licences that allow commercial use AND changes,
     and no share-alike (we crop and animate the photo inside a video): CC0, Public Domain Mark, CC BY.
     The credit (title, creator, licence, link) goes into the video description automatically (credits()).
-Channels (owner, 2026-11-22): AInation uses real photos (STOCK on, STOCK_STYLE plain); The CurioKids Club does NOT
-(real photos looked pasted-in next to the cartoon world): its workflows default STOCK=off, so any photo/clip board
-there becomes an icon board. Kids realism comes from our own clay-style pictures and house icons instead.
-Downloads are cached in assets/stock/<id>/ (not committed). If anything fails or STOCK=off, the board falls back to
-a big icon board with the caption, so a video never breaks. Pexels / Pixabay can be added later as more sources.
+Channels: AInation can use general photo/clip boards when STOCK=on. CurioKids keeps STOCK=off for general stock search,
+but explicitly pinned, reviewed historical portraits on photo boards are allowed. This is a narrow exception so
+children can identify real historical inventors without turning ordinary cartoon-world scenes into pasted-in stock photos.
+Pinned images are downloaded exactly as specified and credited; if a pinned image fails while STOCK=off, the board falls
+back to its caption icon rather than searching for a substitute face. Downloads are cached in assets/stock/<id>/ (not committed).
 """
 import hashlib, json, math, os, re, subprocess, urllib.error, urllib.parse, urllib.request
 import skia
@@ -140,7 +140,9 @@ def _openverse_photo(q, pick):
 # ------------------------------------------------------------------ fetch + cache
 def fetch(sc):
     """Download (once) the photo / clip for a board. Returns its cache folder with meta.json, or None."""
-    if not ON or not sc.get("query"): return None
+    pin = sc.get("pin")
+    pinned_photo = sc.get("type") == "photo" and isinstance(pin, dict) and bool(pin.get("url"))
+    if (not ON and not pinned_photo) or not sc.get("query"): return None
     k = _key(sc); d = os.path.join(CACHE, k); mf = os.path.join(d, "meta.json")
     if os.path.exists(mf): return d
     kind = sc.get("type"); pick = int(sc.get("pick", 0) or 0)
@@ -157,6 +159,7 @@ def fetch(sc):
         except Exception as e:
             print(f"note: pinned photo for '{sc.get('query')}' failed ({str(e)[:80]}); searching instead")
             import shutil; shutil.rmtree(d, ignore_errors=True)
+            if not ON: return None  # STOCK=off still permits explicitly pinned, reviewed portraits only
     for src in _order(sc):
         try:
             if kind == "clip": m = _nasa_clip(sc["query"], pick)

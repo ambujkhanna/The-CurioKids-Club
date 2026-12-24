@@ -3,9 +3,9 @@ name: Daily Curio Kids Short
 on:
   schedule:
     - cron: "40 8 * * *"     # 08:40 UTC = 14:10 IST } scheduled runs use --auto: alternate days, the English video
-    - cron: "11 6 * * *"     # 06:11 UTC = 11:41 IST: the automatic TREND Short (own queue, posts 12:00-14:00 IST; TREND_SHORTS, default on)
-    - cron: "40 15 * * *"    # 15:40 UTC = 21:10 IST }   posts 17:00-20:00 IST, the Hindi video 09:00-11:00 IST
-    - cron: "41 21 * * *"    # 21:41 UTC = 03:11 IST: the daily SPANISH Short, posts 05:30-07:30 IST (18:00-20:00 Mexico City)
+    - cron: "11 6 * * *"     # 06:11 UTC = 11:41 IST: prepares the automatic TREND Short for 03:00 IST
+    - cron: "40 15 * * *"    # 15:40 UTC = 21:10 IST: prepares the next English/Hindi upload for 03:00 IST
+    - cron: "41 21 * * *"    # 21:41 UTC = 03:11 IST: schedules the next Spanish Short for 03:00 IST
   workflow_dispatch:
     inputs:
       action:
@@ -197,8 +197,8 @@ jobs:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
-          PUBLISH_WINDOW: ${{ vars.PUBLISH_WINDOW || '17:00-20:00' }}
-          PUBLISH_WINDOW_HI: ${{ vars.PUBLISH_WINDOW_HI || '09:00-11:00' }}
+          PUBLISH_WINDOW: '03:00-03:05'
+          PUBLISH_WINDOW_HI: '03:00-03:05'
           TTS_ENGINE: ${{ vars.TTS_ENGINE || 'chatterbox' }}
           CB_PYTHON: /home/runner/cbenv/bin/python
           CB_TURBO_LAUGHS: ${{ vars.CB_TURBO_LAUGHS || '1' }}
@@ -229,7 +229,7 @@ jobs:
           TREND_SHORTS: ${{ vars.TREND_SHORTS || 'on' }}
           TREND_MODEL: ${{ vars.TREND_MODEL || 'qwen2.5:7b' }}
           TREND_CHECK_MODEL: ${{ vars.TREND_CHECK_MODEL || '' }}
-          PUBLISH_WINDOW_TREND: ${{ vars.PUBLISH_WINDOW_TREND || '12:00-14:00' }}
+          PUBLISH_WINDOW_TREND: '03:00-03:05'
           SUBS: ${{ vars.SUBS || 'on' }}
           CAM_STYLE: ${{ vars.CAM_STYLE || 'steady' }}
           BOARD_BRIDGE: ${{ vars.BOARD_BRIDGE || 'on' }}
@@ -240,7 +240,7 @@ jobs:
           HI_TTS_ENGINE: ${{ vars.HI_TTS_ENGINE || 'kokoro' }}
           HI_VOICE_CLIP: ${{ vars.HI_VOICE_CLIP || 'english' }}
           CB_CFG_HI: ${{ vars.CB_CFG_HI || '' }}
-          PUBLISH_WINDOW_ES: ${{ vars.PUBLISH_WINDOW_ES || '05:30-07:30' }}
+          PUBLISH_WINDOW_ES: '03:00-03:05'
           ES_SHORTS: ${{ vars.ES_SHORTS || 'on' }}
           CRON: ${{ github.event.schedule }}
           MADE_FOR_KIDS: ${{ vars.MADE_FOR_KIDS || 'false' }}

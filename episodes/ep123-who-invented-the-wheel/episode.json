@@ -1,0 +1,144 @@
+{
+  "id": "ep123",
+  "slug": "who-invented-the-wheel",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "river_valley",
+  "title": "Who Invented the Wheel? 🛞 Fun Facts for Kids",
+  "cover_text": "ROLLING IDEA!",
+  "description": "Mia, who invented the wheel? We do not know who invented the wheel. It was made thousands of years ago. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who invented the wheel  fun facts for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🪵",
+    "right": "🛞"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who invented the wheel?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🪵",
+          "label": "Round"
+        },
+        "right": {
+          "icon": "🛞",
+          "label": "Rolling"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "We do not know who invented the wheel. It was made thousands of years ago.",
+      "punch": "know",
+      "board": {
+        "type": "big",
+        "icon": "🛞",
+        "text": "Unknown inventor",
+        "cue": "know"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "A round wheel turns around an axle, a cart rolls more easily, and people can move heavy loads.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🛞",
+            "label": "Wheel",
+            "cue": "wheel"
+          },
+          {
+            "icon": "➰",
+            "label": "Axle",
+            "cue": "axle"
+          },
+          {
+            "icon": "🛒",
+            "label": "Cart",
+            "cue": "cart"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "The first wheel makers lived long ago, so their names were never recorded."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Wheels help bicycles, carts and buses move from place to place.",
+      "board": {
+        "type": "big",
+        "icon": "🚲",
+        "text": "Wheels move us",
+        "cue": "bicycles"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "A wheel turns; an axle holds it; carts can carry heavy things.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Wheel",
+            "icon": "🛞",
+            "cue": "wheel"
+          },
+          {
+            "text": "Axle",
+            "icon": "➰",
+            "cue": "axle"
+          },
+          {
+            "text": "Carts",
+            "icon": "🛒",
+            "cue": "carts"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who invented the wheel?"
+    }
+  ]
+}

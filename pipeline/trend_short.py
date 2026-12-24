@@ -12,7 +12,7 @@
 4. Checks: a second model pass compares the script with the facts; kid-safety block list. A topic that fails is dropped
    and the next topic is tried (max 4). Nothing is uploaded if all fail.
 5. Video: daily.py --script (own queue in custom/, separate from the daily episodes), publish window PUBLISH_WINDOW (the
-   workflow sets 12:00-14:00 IST), the record keeps "trend_topic" so a topic is never made twice.
+   workflow sets 03:00 IST), the record keeps "trend_topic" so a topic is never made twice.
 Repo variables: TREND_SHORTS=on|off, TREND_MODEL (default qwen2.5:7b). No paid API anywhere.
 """
 import datetime as dt, json, os, re, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request

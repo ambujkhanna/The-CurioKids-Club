@@ -1,0 +1,144 @@
+{
+  "id": "ep131",
+  "slug": "how-compass-points-north",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "garden",
+  "title": "How Does a Compass Point North? 🧭 For Kids",
+  "cover_text": "FIND NORTH!",
+  "description": "Mia, how does a compass know which way is north? A compass has a tiny magnet that lines up with Earth's magnetic field. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "how does a compass point north  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🧲",
+    "right": "🧭"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how does a compass know which way is north?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧲",
+          "label": "Magnet"
+        },
+        "right": {
+          "icon": "🧭",
+          "label": "North"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "A compass has a tiny magnet that lines up with Earth's magnetic field.",
+      "punch": "magnet",
+      "board": {
+        "type": "big",
+        "icon": "🧭",
+        "text": "Tiny magnet",
+        "cue": "magnet"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Earth has a magnetic field, the needle lines up with it, and its marked end points roughly north.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🌍",
+            "label": "Earth",
+            "cue": "Earth"
+          },
+          {
+            "icon": "🧭",
+            "label": "Needle",
+            "cue": "needle"
+          },
+          {
+            "icon": "⬆️",
+            "label": "North",
+            "cue": "north"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "A compass can help people find direction when they are exploring, even when there are no street signs."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Hikers and sailors can use a compass to help choose a direction.",
+      "board": {
+        "type": "big",
+        "icon": "🧭",
+        "text": "Find direction",
+        "cue": "compass"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Earth has a magnetic field; the needle lines up; it points roughly north.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Earth",
+            "icon": "🌍",
+            "cue": "Earth"
+          },
+          {
+            "text": "Needle",
+            "icon": "🧭",
+            "cue": "needle"
+          },
+          {
+            "text": "North",
+            "icon": "⬆️",
+            "cue": "north"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how does a compass know which way is north?"
+    }
+  ]
+}

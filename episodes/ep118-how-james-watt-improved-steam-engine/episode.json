@@ -1,0 +1,144 @@
+{
+  "id": "ep118",
+  "slug": "how-james-watt-improved-steam-engine",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "river_valley",
+  "title": "How Did James Watt Improve Steam Engines? 🚂 For Kids",
+  "cover_text": "STEAM POWER!",
+  "description": "Mia, what did James Watt do with steam engines? James Watt improved steam engines so they could use fuel more efficiently. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "how did james watt improve steam engines  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "💧",
+    "right": "🚂"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, what did James Watt do with steam engines?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "💧",
+          "label": "Steam"
+        },
+        "right": {
+          "icon": "🚂",
+          "label": "Engine"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "James Watt improved steam engines so they could use fuel more efficiently.",
+      "punch": "improved",
+      "board": {
+        "type": "big",
+        "icon": "🚂",
+        "text": "Improved engines",
+        "cue": "improved"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Heat turns water into steam, steam pushes a piston, and the moving parts can power machines.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "💧",
+            "label": "Water",
+            "cue": "water"
+          },
+          {
+            "icon": "☁️",
+            "label": "Steam",
+            "cue": "steam"
+          },
+          {
+            "icon": "⚙️",
+            "label": "Piston",
+            "cue": "piston"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Steam engines existed before Watt. His improvements helped factories and machines do more work."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A steam engine can turn heat energy into movement that powers a machine.",
+      "board": {
+        "type": "big",
+        "icon": "🚂",
+        "text": "Steam power",
+        "cue": "steam"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Water becomes steam; steam moves a piston; the engine can do work.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Water",
+            "icon": "💧",
+            "cue": "water"
+          },
+          {
+            "text": "Steam",
+            "icon": "☁️",
+            "cue": "steam"
+          },
+          {
+            "text": "Engine",
+            "icon": "🚂",
+            "cue": "engine"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, what did James Watt do with steam engines?"
+    }
+  ]
+}

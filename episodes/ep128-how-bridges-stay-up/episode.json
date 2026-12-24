@@ -1,0 +1,144 @@
+{
+  "id": "ep128",
+  "slug": "how-bridges-stay-up",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "river_valley",
+  "title": "How Do Bridges Stay Up? 🌉 Engineering for Kids",
+  "cover_text": "BRIDGE BUILDERS!",
+  "description": "Mia, how does a bridge stay up? Bridges stay up because their shape and strong supports carry weight safely. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "how do bridges stay up  engineering for kids",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🏞️",
+    "right": "🌉"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how does a bridge stay up?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🏞️",
+          "label": "Bridge"
+        },
+        "right": {
+          "icon": "🌉",
+          "label": "Support"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Bridges stay up because their shape and strong supports carry weight safely.",
+      "punch": "supports",
+      "board": {
+        "type": "big",
+        "icon": "🌉",
+        "text": "Strong supports",
+        "cue": "supports"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "A bridge deck carries people, beams or cables hold it up, and supports pass the weight into the ground.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🛣️",
+            "label": "Deck",
+            "cue": "deck"
+          },
+          {
+            "icon": "🪢",
+            "label": "Cables",
+            "cue": "cables"
+          },
+          {
+            "icon": "🧱",
+            "label": "Supports",
+            "cue": "supports"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Engineers choose arches, beams or cables depending on the place and the distance."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A bridge lets people cross a river, road or valley without going all the way around.",
+      "board": {
+        "type": "big",
+        "icon": "🌉",
+        "text": "Cross the gap",
+        "cue": "bridge"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "The deck carries weight; beams and cables hold it; supports meet the ground.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Deck",
+            "icon": "🛣️",
+            "cue": "deck"
+          },
+          {
+            "text": "Beams",
+            "icon": "🧱",
+            "cue": "beams"
+          },
+          {
+            "text": "Ground",
+            "icon": "🌍",
+            "cue": "ground"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how does a bridge stay up?"
+    }
+  ]
+}

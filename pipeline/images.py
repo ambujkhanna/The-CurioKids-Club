@@ -85,7 +85,10 @@ def credits(ep):
         lic = os.path.relpath(p, IMG).split(os.sep)[0]
         parts = _rel(n).split("/"); author = parts[-2] if len(parts) >= 2 else "unknown"; icon = parts[-1]
         url = AUTHOR_URL.get(author, "")
-        lines.append(f"{icon} icon by {author.replace('_', ' ')}{' ' + url if url else ''} ({LIC_TEXT[lic]}) via bioicons.com")
+        if author == "CurioKids":
+            lines.append(f"{icon} original CurioKids illustration ({LIC_TEXT[lic]})")
+        else:
+            lines.append(f"{icon} icon by {author.replace('_', ' ')}{' ' + url if url else ''} ({LIC_TEXT[lic]}) via bioicons.com")
     out = ("Illustrations: " + "; ".join(lines)) if lines else ""
     try:  # real photos / NASA footage (stock.py): title, creator, licence, link
         import stock; more = stock.credits(ep)
