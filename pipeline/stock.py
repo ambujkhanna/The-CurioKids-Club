@@ -140,7 +140,9 @@ def _openverse_photo(q, pick):
 # ------------------------------------------------------------------ fetch + cache
 def fetch(sc):
     """Download (once) the photo / clip for a board. Returns its cache folder with meta.json, or None."""
-    if not ON or not sc.get("query"): return None
+    pin = sc.get("pin")
+    pinned_photo = sc.get("type") == "photo" and isinstance(pin, dict) and bool(pin.get("url"))
+    if (not ON and not pinned_photo) or not sc.get("query"): return None
     k = _key(sc); d = os.path.join(CACHE, k); mf = os.path.join(d, "meta.json")
     if os.path.exists(mf): return d
     kind = sc.get("type"); pick = int(sc.get("pick", 0) or 0)
@@ -157,6 +159,7 @@ def fetch(sc):
         except Exception as e:
             print(f"note: pinned photo for '{sc.get('query')}' failed ({str(e)[:80]}); searching instead")
             import shutil; shutil.rmtree(d, ignore_errors=True)
+            if not ON: return None  # STOCK=off still permits explicitly pinned, reviewed portraits only
     for src in _order(sc):
         try:
             if kind == "clip": m = _nasa_clip(sc["query"], pick)
