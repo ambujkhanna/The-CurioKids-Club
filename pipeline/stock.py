@@ -16,11 +16,11 @@ Sources (no API keys needed):
   * Openverse (api.openverse.org): openly licensed photos. Only licences that allow commercial use AND changes,
     and no share-alike (we crop and animate the photo inside a video): CC0, Public Domain Mark, CC BY.
     The credit (title, creator, licence, link) goes into the video description automatically (credits()).
-Channels (owner, 2026-11-22): AInation uses real photos (STOCK on, STOCK_STYLE plain); The CurioKids Club does NOT
-(real photos looked pasted-in next to the cartoon world): its workflows default STOCK=off, so any photo/clip board
-there becomes an icon board. Kids realism comes from our own clay-style pictures and house icons instead.
-Downloads are cached in assets/stock/<id>/ (not committed). If anything fails or STOCK=off, the board falls back to
-a big icon board with the caption, so a video never breaks. Pexels / Pixabay can be added later as more sources.
+Channels: AInation can use general photo/clip boards when STOCK=on. CurioKids keeps STOCK=off for general stock search,
+but explicitly pinned, reviewed historical portraits on photo boards are allowed. This is a narrow exception so
+children can identify real historical inventors without turning ordinary cartoon-world scenes into pasted-in stock photos.
+Pinned images are downloaded exactly as specified and credited; if a pinned image fails while STOCK=off, the board falls
+back to its caption icon rather than searching for a substitute face. Downloads are cached in assets/stock/<id>/ (not committed).
 """
 import hashlib, json, math, os, re, subprocess, urllib.error, urllib.parse, urllib.request
 import skia
