@@ -255,6 +255,15 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 - 2026-11-23 09:15 IST (03:45 UTC): ▶ CURRENT STATE snapshot added at the top of this file; HOW_IT_WORKS.md refreshed.
 
 
+## 2026-11-25 — Channel-specific YouTube growth roadmap
+
+The owner approved consolidating the growth recommendations into an execution plan and starting documentation work. Created `docs/GROWTH_ROADMAP.md` separately in each channel repository.
+
+Shared plan: baseline/data quality first; investigate impressions/CTR, Shorts Stayed to watch and retention-curve availability; separate Shorts/long-form and publication-age comparisons; enrich advisory topic/hook/history reports; validate with tests and render-only dry-runs. Recommendations remain human-reviewed and cannot automatically alter scripts, titles, thumbnails, queues, schedules or published videos.
+
+CurioKids-only scope: Leo/Mia first-two-second and first-frame hooks; purposeful educational visual changes and continuous 3D process animation; family-learning topic pillars; English/Hindi/Spanish audience evidence and a feasibility review of YouTube multi-language audio; topic playlists; eligible Short-to-long Related Video links; Instagram bio/link alignment. Respect Made for Kids restrictions.
+
+This change is documentation-only on `docs/channel-growth-roadmap-2026-11`. Analytics implementation, baseline generation and dry-run validation remain pending. No publishing or production settings changed.
 ## 2026-12-04 19:10 IST (13:40 UTC) — User requested AInation visual upgrade be merged and applied to CurioKids
 AInation PR #21 was merged to main (squash commit 54da7dd52707683f3c8c37a80a6f6b5d7fa4d488) after the user reviewed the improved preview and approved proceeding. Started CurioKids branch `feature/topic-specific-visual-scenes` from current main. Added reusable `tokens` and kid-styled `road_scene` scene builders, validator registration and authoring docs. Preserve CurioKids' Leo/Mia, clay-style visual language, 3D/house icons and existing camera/spotlight approach; do not copy AInation Dad/Teen or photo styling. Validation and rendered preview are still pending; do not merge the CurioKids branch until those pass.
 

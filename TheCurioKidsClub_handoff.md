@@ -23,6 +23,7 @@
 | 2026-11-23 08:30 IST (03:00 UTC) | Curio | Owner chose option 2 (private 'core' repos + public runner repos; runs stay free) as a PLAN to execute later: docs/PRIVATE_CODE_PLAN.md. Also planned: Pinterest for kids (docs/PINTEREST_PLAN.md). Task list: docs/TODO.md. Added LICENSE (All rights reserved) + README notice. 14B trend model tested: slower (7m43s) and not better -> keep 7B (docs). |
 | 2026-11-23 09:15 IST (03:45 UTC) | Curio | Owner asked whether the MD files are up to date: added a ▶ CURRENT STATE snapshot at the top of CONVERSATION.md (old 'Open items' section marked superseded) and refreshed docs/HOW_IT_WORKS.md (art run, country data, topic ranking, spotlight) + the presentation page. |
 
+| 2026-11-25 | The CurioKids Club | Owner approved a channel-specific YouTube growth roadmap. Added `docs/GROWTH_ROADMAP.md`; linked it from `docs/GROWTH_ENGINE.md`; added shared analytics/content-intelligence tasks and channel-specific actions to `docs/TODO.md`; recorded status in `PROGRESS.md` and `CONVERSATION.md`. Documentation only on `docs/channel-growth-roadmap-2026-11`; analytics implementation and baseline validation remain pending. No workflow, publishing, schedule, credential or episode-state changes. |
 
 ## 2026-12-16 — Publishing schedule change
 

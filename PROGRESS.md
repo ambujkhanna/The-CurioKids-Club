@@ -128,6 +128,42 @@
 - [ ] Visual Engine remains feature-branch-only; no merge to `main` or production default change without owner visual approval.
 
 
+## 2026-11-25 — Channel growth roadmap approved and documented
+
+- [x] Reviewed current `main` growth-engine code and documentation before planning.
+- [x] Created channel-specific `docs/GROWTH_ROADMAP.md` with priorities, experiments, measures, acceptance gates and safety boundaries.
+- [x] Updated `docs/GROWTH_ENGINE.md` to link the roadmap and record the delivery sequence.
+- [x] Updated `docs/TODO.md` with shared implementation tasks and channel-specific owner/assistant actions.
+- [x] Recorded this decision in `CONVERSATION.md` and the channel handoff.
+- [ ] Analytics metric gap investigation and implementation (next engineering phase; not started in this documentation-only change).
+- [ ] Baseline report, sample-data tests and safe render-only dry-run validation.
+
+**Important:** this is a documentation/planning change only. No analytics code, credentials, episode state, workflow, publishing schedule, video metadata or production behaviour was changed. No video was uploaded or published. Work is on branch `docs/channel-growth-roadmap-2026-11`; owner hand-push convention remains in force.
+
+
+## 2026-11-25 — Topic relevance and language playlist decision
+
+- [x] Confirmed one YouTube video can be included in multiple playlists; topic and language organisation are complementary, not mutually exclusive.
+- [x] Updated the growth roadmap and TODO to plan topic + language playlist mapping without duplicate uploads.
+- [x] Added a strict editorial topic-fit gate: search trends are discovery signals only; reject unrelated finance/market news (including gold-price movement topics), general news, gossip and other off-pillar subjects.
+- [ ] Build the concrete playlist-to-video mapping from the current published video inventory; owner review required before creating or changing live playlists in YouTube Studio.
+- [ ] Implement and test the topic-fit gate in the topic discovery/recommendation pipeline so off-channel trends cannot enter the suggested backlog.
+- No live playlist, video metadata, episode queue, publishing schedule, credential or workflow was changed. All documentation updates are on `docs/channel-growth-roadmap-2026-11`; `main` remains untouched.
+
+
+## 2026-11-25 — Growth implementation pass
+
+- [x] Added a strict editorial channel-fit gate to the topic radar. Search suggestions, Google/YouTube trend candidates, suggested trend angles and viewer comment requests must fit the channel vocabulary; unrelated finance/market terms are explicitly blocked, including gold-price and stock-market topics.
+- [x] Added regression tests for unrelated gold/stock/crypto topics and positive channel-fit examples.
+- [x] Added `pipeline/playlist_plan.py` to create a review-only topic + language playlist mapping from published episode state. Videos can appear in both dimensions; unknown topic classifications are sent to manual review rather than guessed.
+- [x] Added playlist planner tests and expanded the growth test workflow path filters.
+- [ ] Run and inspect CI results; fix any failures before marking implementation validated.
+- [ ] Generate the actual playlist assignment report from current published episode state and reconcile gaps against YouTube Analytics inventory.
+- [ ] Continue analytics enhancements (reach metrics, audience-retention report, format/age comparisons and historical opportunity report) after confirming the exact API/report support and safe credentials.
+- No YouTube write API was called. No live playlists, video metadata, upload state, schedules, credentials or publishing workflows were changed. All changes remain on `docs/channel-growth-roadmap-2026-11`.
+
+- [x] Wired the review-only playlist planner into the read-only analytics workflow so the generated CSV/Markdown mapping is included in the analytics artifact after the next scheduled or manually approved analytics run.
+- [x] Restored the accidental default-branch workflow edits; verified the original workflow blob is back on `main`. Intended workflow integration exists only on the roadmap branch.
 ## 2026-12-04 19:10 IST (13:40 UTC) — CurioKids topic-specific visual scene upgrade
 - Started `feature/topic-specific-visual-scenes` from current `main`.
 - Ported reusable progressive token visual and topic-specific animated road scene to the CurioKids scene engine, preserving the children's visual style, Leo/Mia cast, clay backgrounds, and existing 3D/house icon rendering.
