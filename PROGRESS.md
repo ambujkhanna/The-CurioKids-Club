@@ -499,3 +499,10 @@
 - Rebased the baseline documentation contribution onto the current main tree while preserving all main-branch content and appending the Task 1.1 status.
 - Five matching MP4 artifacts, immutable run references and frame captures remain outstanding; Task 1.1 is still open.
 - No renderer, publishing workflow, queue, credentials or episode state changed. PR remains open; no merge to main was performed.
+
+
+## 2026-12-24T17:54:21+05:30 — Phase 1 Task 1.1 render acquisition status
+
+- Candidate CurioKids manifests remain ready; the inspected artifact ZIPs do not contain any of the five selected baseline videos.
+- Documented the verified preview workflow and the exact owner-only manual dispatch inputs because the connected GitHub integration cannot dispatch Actions workflows.
+- No publishing workflow, live channel state, credentials or main-branch episode state changed. No merge performed.
