@@ -46,3 +46,24 @@
 1. Run the branch validation workflow from GitHub Actions after a normal push/synchronize event.
 2. Generate and inspect actual portrait/landscape thumbnails; adjust placement if any headline collision occurs.
 3. Update this log and PR #12 with final validation evidence.
+
+
+## 2026-12-24 16:33 IST — Visual Quality Upgrade roadmap created
+
+- Owner confirmed PR #57 has been merged and requested a phased, task-by-task plan for the ep049 visual-review findings.
+- Created documentation branch: docs/curiokids-visual-quality-roadmap-2026-12-24.
+- Added phased roadmap and VQ-00 through VQ-05 task IDs to plan.md: baseline/inventory, correctness, composition/art direction, narration-synchronized animation, learning experience, and multilingual regression/rollout.
+- Baseline reference: Actions run #51571253419; artifact curio-kids-short-222; source branch modern-visual-engine-latest; source SHA 2995ab3de7d1740df3ada8a234d9a0d52e51cd62.
+- Run #51571253419 completed successfully (render/QC and artifact upload). This confirms technical completion only; visual acceptance remains separate.
+- Known defects recorded: ghost/invalid third shape card and zero-corner placeholder; empty teaching boards; repetitive presenter pose; inconsistent 3D/2D art styles; mostly static teaching graphics; recap that could animate into place; CTA competing with the final learning question.
+- No renderer, episode, publishing schedule, queue, credentials or production settings changed in this documentation-only update.
+
+### Current status
+- [x] Roadmap and phased task queue drafted.
+- [ ] Verify merged main SHA and inventory renderer/scene implementation (VQ-00.1–00.2).
+- [ ] Capture baseline/contact sheet and defect register in repository (VQ-00.3).
+- [ ] Start Phase 1 correctness fixes after inventory.
+- [ ] Visual acceptance of ep049 and EN/HI/ES regression pending.
+
+### Standing documentation rule
+Every future update to plan.md, progress.md, TheCurioKidsClub_handoff.md or related project status documents must include an explicit timestamp with timezone (IST and UTC where practical). Record commit SHA, workflow run, artifact link, validation outcome and unresolved items. This is required to prevent conflicting or stale handoffs.
