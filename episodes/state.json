@@ -1573,6 +1573,18 @@
       "duration_s": 56.19,
       "status": "rendered",
       "note": "dry run"
+    },
+    "ep114": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Who Made the Light Bulb Practical? \ud83d\udca1 Kids Facts",
+      "rendered_at": "2026-12-24T10:28:53+05:30",
+      "duration_s": 57.71,
+      "status": "rendered",
+      "note": "dry run"
     }
   }
 }
