@@ -253,3 +253,7 @@
 - [ ] CI status not yet checked after the final queue commit; run the full episode validator and tests.
 - [ ] Render-only dry run and human review of a new episode remain pending. No upload or production workflow was manually dispatched.
 - Branch: `feature/kids-inventions-mixed-queue`; latest implementation commit before this documentation update: `f77341e85af6b208b82acd2f9f68cdf4e27f7cce`.
+
+
+- [x] Added `.github/workflows/episode-validation.yml` for episode JSON validation, Python compilation and repository unit tests. Replaced joined emoji that the validator rejects, and aligned the queue regression test with the FNV-1a implementation.
+- [x] Opened draft PR #54 for review; no merge or production publish.
