@@ -1,0 +1,144 @@
+{
+  "id": "ep121",
+  "slug": "who-invented-artificial-intelligence",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "Who Invented Artificial Intelligence? 🤖 For Kids",
+  "cover_text": "WHO MADE AI?",
+  "description": "Mia, who invented artificial intelligence? AI was built by many researchers. There is no single person who invented all of AI. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who invented artificial intelligence  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🧠",
+    "right": "🤖"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who invented artificial intelligence?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧠",
+          "label": "People"
+        },
+        "right": {
+          "icon": "🤖",
+          "label": "AI"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "AI was built by many researchers. There is no single person who invented all of AI.",
+      "punch": "researchers",
+      "board": {
+        "type": "big",
+        "icon": "🤖",
+        "text": "Many researchers",
+        "cue": "researchers"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "People give a computer examples, the system finds patterns, and it uses those patterns to make a prediction.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "📚",
+            "label": "Examples",
+            "cue": "examples"
+          },
+          {
+            "icon": "🔎",
+            "label": "Patterns",
+            "cue": "patterns"
+          },
+          {
+            "icon": "💡",
+            "label": "Prediction",
+            "cue": "prediction"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "The name artificial intelligence became popular at a research meeting in 1956, after many earlier ideas."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A voice helper or picture tool can use AI to find patterns in information.",
+      "board": {
+        "type": "big",
+        "icon": "🤖",
+        "text": "AI finds patterns",
+        "cue": "patterns"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "AI learns from examples; it finds patterns; it makes a prediction.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Examples",
+            "icon": "📚",
+            "cue": "examples"
+          },
+          {
+            "text": "Patterns",
+            "icon": "🔎",
+            "cue": "patterns"
+          },
+          {
+            "text": "AI",
+            "icon": "🤖",
+            "cue": "AI"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who invented artificial intelligence?"
+    }
+  ]
+}

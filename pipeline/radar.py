@@ -46,9 +46,9 @@ mating tiktok roblox minecraft fortnite gta skibidi mrbeast batman marvel trump 
 market money crypto bitcoin juggalo goodbye rabies""".split()) if KIDS else set("porn nude sex onlyfans".split())
 NOISE = set("song lyrics meme tiktok reaction asmr prank challenge live stream download free apk mod hack crack".split())
 # Explicitly reject unrelated finance/news topics on BOTH channels, even if a trend headline contains an AI brand.
-OFF_CHANNEL = set("gold price prices pricing stock stocks market markets share shares crypto bitcoin ethereum forex currency currencies
-exchange trading trader economy economic inflation recession interest rates bond bonds commodity commodities commodities
-politics politician election celebrity celebrities gossip breaking news war conflict".split())
+OFF_CHANNEL = set("""gold price prices pricing stock stocks market markets share shares crypto bitcoin ethereum forex currency currencies
+exchange trading trader economy economic inflation recession interest rates bond bonds commodity commodities
+politics politician election celebrity celebrities gossip breaking news war conflict""".split())
 
 
 def _get(url, timeout=15):

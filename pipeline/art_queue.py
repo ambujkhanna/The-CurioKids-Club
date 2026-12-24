@@ -13,6 +13,7 @@ import argparse, glob, json, os, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+from episode_queue import sort_episodes
 KIDS = os.path.isdir(os.path.join(ROOT, "library"))
 
 # icons we know we want, even if no episode uses them yet (key -> what to draw)
@@ -37,7 +38,7 @@ def _eps(folder):
             e = json.load(open(f, encoding="utf-8")); e["_file"] = f; out.append(e)
         except Exception:
             pass
-    out.sort(key=lambda e: (0, float(e["order"])) if isinstance(e.get("order"), (int, float)) else (1, 0.0))
+    sort_episodes(out, ROOT, os.path.join(ROOT, folder))
     return out
 
 

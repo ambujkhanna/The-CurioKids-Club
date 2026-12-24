@@ -1,0 +1,182 @@
+{
+  "id": "ep114",
+  "slug": "who-made-light-bulb-practical",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "Who Made the Light Bulb Practical? 💡 Kids Facts",
+  "cover_text": "BRIGHT IDEA!",
+  "description": "Mia, who invented the light bulb? The light bulb took many bright minds and lots of experiments to become useful. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who made the light bulb practical  kids facts",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🕯️",
+    "right": "💡"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who invented the light bulb?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🕯️",
+          "label": "Candle"
+        },
+        "right": {
+          "icon": "💡",
+          "label": "Bulb"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "The light bulb took many bright minds and lots of experiments to become useful.",
+      "punch": "many",
+      "board": {
+        "type": "big",
+        "icon": "💡",
+        "text": "Many minds, one bulb",
+        "cue": "many"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Joseph Swan developed a practical bulb too. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Joseph Swan historical portrait",
+        "caption": "Joseph Swan",
+        "cue": "Joseph",
+        "source": "openverse",
+        "icon": "💡",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20Portrait%20of%20Joseph%20Swan%20(9672405418).jpg",
+          "title": "Joseph Swan portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Tyne & Wear Archives & Museums",
+          "licence": "No known copyright restrictions; cite Tyne & Wear Archives & Museums",
+          "landing": "https://commons.wikimedia.org/wiki/File:A_Portrait_of_Joseph_Swan_(9672405418).jpg",
+          "credit": "Tyne & Wear Archives & Museums"
+        }
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Thomas Edison also developed practical bulbs. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Thomas Edison historical portrait",
+        "caption": "Thomas Edison",
+        "cue": "Thomas",
+        "source": "openverse",
+        "icon": "💡",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Thomas%20A.%20Edison.jpg",
+          "title": "Thomas Edison portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Arthur Radclyffe Dugmore",
+          "licence": "Public domain (US)",
+          "landing": "https://commons.wikimedia.org/wiki/File:Portrait_of_Thomas_A._Edison.jpg",
+          "credit": "Wikimedia Commons / Public domain (US)"
+        }
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Lewis Latimer improved carbon filaments, helping bulbs last longer. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Lewis Latimer historical portrait",
+        "caption": "Lewis Latimer",
+        "cue": "Lewis",
+        "source": "openverse",
+        "icon": "💡",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Lewis%20H.%20Latimer%2C%20%2270%20years%20young.%22%20(15c3faa218974bf2a9925a6a82daa182).jpg",
+          "title": "Lewis Latimer portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Unknown photographer; U.S. National Park Service",
+          "licence": "Public domain (US)",
+          "landing": "https://commons.wikimedia.org/wiki/File:Portrait_of_Lewis_H._Latimer,_%2270_years_young.%22_(15c3faa218974bf2a9925a6a82daa182).jpg",
+          "credit": "U.S. National Park Service / Public domain (US)"
+        }
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did their work make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "So it wasn't one person's idea alone. Many inventors tested and improved electric lights."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Today, an LED bulb makes light using much less electricity than an old-style bulb.",
+      "board": {
+        "type": "big",
+        "icon": "img:Custom/CurioKids/led-bulb",
+        "text": "LED light",
+        "cue": "LED"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Inventors improved bulbs; carbon filaments lasted longer; LEDs use less electricity.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Inventors",
+            "icon": "🔬",
+            "cue": "inventors"
+          },
+          {
+            "text": "Filament",
+            "icon": "img:Custom/CurioKids/carbon-filament",
+            "cue": "filaments"
+          },
+          {
+            "text": "LEDs",
+            "icon": "img:Custom/CurioKids/led-bulb",
+            "cue": "LEDs"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who invented the light bulb?"
+    }
+  ]
+}

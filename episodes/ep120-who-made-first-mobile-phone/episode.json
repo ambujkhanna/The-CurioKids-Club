@@ -1,0 +1,144 @@
+{
+  "id": "ep120",
+  "slug": "who-made-first-mobile-phone",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "city",
+  "title": "Who Made the First Handheld Mobile Phone? 📱 Kids Facts",
+  "cover_text": "CALL ANYWHERE!",
+  "description": "Mia, who made the first handheld mobile phone? Mobile phones send signals through radio waves, so people can call without a wire. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who made the first handheld mobile phone  kids facts",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "📞",
+    "right": "📱"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who made the first handheld mobile phone?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📞",
+          "label": "Phone"
+        },
+        "right": {
+          "icon": "📱",
+          "label": "Tower"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Mobile phones send signals through radio waves, so people can call without a wire.",
+      "punch": "signals",
+      "board": {
+        "type": "big",
+        "icon": "📱",
+        "text": "Radio signals",
+        "cue": "signals"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Your voice becomes digital data, radio signals travel to a nearby tower, and networks connect the call.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🗣️",
+            "label": "Voice",
+            "cue": "voice"
+          },
+          {
+            "icon": "📡",
+            "label": "Radio",
+            "cue": "radio"
+          },
+          {
+            "icon": "📶",
+            "label": "Tower",
+            "cue": "tower"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Martin Cooper led the team that made an early handheld mobile-phone call in 1973."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Today, a mobile phone can call, send messages, take pictures and connect to the internet.",
+      "board": {
+        "type": "big",
+        "icon": "📱",
+        "text": "Mobile phones",
+        "cue": "phone"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Your voice becomes data; a tower carries signals; networks connect the call.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Voice",
+            "icon": "🗣️",
+            "cue": "voice"
+          },
+          {
+            "text": "Tower",
+            "icon": "📶",
+            "cue": "tower"
+          },
+          {
+            "text": "Call",
+            "icon": "📞",
+            "cue": "call"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who made the first handheld mobile phone?"
+    }
+  ]
+}

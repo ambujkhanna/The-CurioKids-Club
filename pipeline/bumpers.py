@@ -217,6 +217,76 @@ def topic_from(ep, hindi=False):
     return t.strip() if 3 <= len(t.strip()) <= 70 else None
 
 
+
+def _topic_banner_frame(c, W, H, topic, t, duration=5.0):
+    """Draw a readable topic banner over the real opening scene; transparent outside the banner."""
+    c.clear(skia.ColorTRANSPARENT)
+    tall = H > W
+    maxw = W - (100 if tall else 180)
+    size = 72 if tall else 58
+    txt = topic.upper() if topic.isascii() else topic
+    f = skia.Font(F_HEAD, size)
+    lines = _lines2(txt, f, maxw - 90)
+    while any(f.measureText(line) > maxw - 90 for line in lines) and size > 34:
+        size -= 2
+        f = skia.Font(F_HEAD, size)
+        lines = _lines2(txt, f, maxw - 90)
+    line_h = size * 1.16
+    pad_y = 38 if tall else 26
+    box_h = max(112 if tall else 88, line_h * len(lines) + pad_y * 2)
+    # Stay in the upper safe area without covering faces in the centre of the scene.
+    top = H * (0.105 if tall else 0.075)
+    cx = W / 2
+    enter = _back(min(1.0, max(0.0, t / 0.32)))
+    fade = min(1.0, max(0.0, (duration - t) / 0.32))
+    alpha = min(enter, fade)
+    scale = 0.94 + 0.06 * enter
+    c.save()
+    c.translate(cx, top + box_h / 2)
+    c.scale(scale, scale)
+    c.translate(-cx, -(top + box_h / 2))
+    rect = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - maxw / 2, top, maxw, box_h), 34 if tall else 24, 34 if tall else 24)
+    shadow = _p("#000000", 0.32 * alpha)
+    shadow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 18 if tall else 12))
+    c.drawRRect(rect, shadow)
+    c.drawRRect(rect, _p("#10213D", 0.94 * alpha))
+    c.drawRRect(rect, _p("#FFC93C" if not KIDS else "#FFE05A", 0.98 * alpha, 5 if tall else 3))
+    first_y = top + (box_h - line_h * (len(lines) - 1)) / 2
+    for i, line in enumerate(lines):
+        _text(c, line, cx, first_y + i * line_h, size, "#FFFFFF", F_HEAD, alpha, maxw - 76)
+    c.restore()
+
+
+def _add_topic_banner(mp4, topic, long=False, duration=5.0):
+    """Overlay the topic on the actual opening footage; do not add a separate title-card segment."""
+    if not topic or long:
+        return False
+    W, H = (1920, 1080) if long else (1080, 1920)
+    d = tempfile.mkdtemp()
+    overlay = os.path.join(d, "topic-banner.mov")
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba",
+         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "qtrle",
+         "-pix_fmt", "argb", overlay], stdin=subprocess.PIPE)
+    surf = skia.Surface(W, H)
+    for i in range(int(round(duration * FPS))):
+        c = surf.getCanvas()
+        _topic_banner_frame(c, W, H, topic, i / FPS, duration)
+        proc.stdin.write(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
+    proc.stdin.close()
+    if proc.wait():
+        raise RuntimeError("ffmpeg failed making the topic banner overlay")
+    tmp = mp4[:-4] + "_topic.mp4"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-i", overlay,
+           "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto:eof_action=pass:shortest=0[v]",
+           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+           "-movflags", "+faststart", tmp]
+    subprocess.run(cmd, check=True)
+    os.replace(tmp, mp4)
+    return True
+
+
 def _text3d(c, s, x, y, size, tf, face, side, a=1.0):
     """Punchy extruded headline (same look as the thumbnails): dark 3D depth, outline, glossy gradient face."""
     if any("ऀ" <= ch <= "ॿ" for ch in s):  # Hindi: shaped text - depth + outline + face colour
@@ -426,10 +496,13 @@ def wrap(mp4, long=False, topic=None):
     TOPIC = topic
     use_in = os.environ.get("INTRO", "on").strip().lower() not in ("off", "0", "false", "no")
     use_out = os.environ.get("OUTRO", "on").strip().lower() not in ("off", "0", "false", "no")
-    if not (use_in or use_out): return "intro/outro off"
+    use_topic = bool(topic) and not long
+    if not (use_in or use_out or use_topic): return "intro/outro off"
     if not long and _dur(mp4) + INTRO_S * use_in + OUTRO_S * use_out > 179:
         return "intro/outro skipped (the Short would go over 180 s)"
     try:
+        if use_topic:
+            _add_topic_banner(mp4, topic, long=False, duration=5.0)
         d = tempfile.mkdtemp(); parts = []
         if use_in: parts.append(make_intro(os.path.join(d, "intro.mp4"), long))
         parts.append(mp4)
@@ -445,7 +518,8 @@ def wrap(mp4, long=False, topic=None):
                 "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp]
         subprocess.run(cmd, check=True)
         os.replace(tmp, mp4)
-        return "added " + " + ".join(x for x, on in (("intro", use_in), ("outro", use_out)) if on)
+        added = [x for x, on in (("topic banner (5 s)", use_topic), ("intro", use_in), ("outro", use_out)) if on]
+        return "added " + " + ".join(added)
     except Exception as e:  # never lose the video because of the extras
         print("note: intro/outro not added:", e)
         return f"intro/outro not added: {e}"[:160]

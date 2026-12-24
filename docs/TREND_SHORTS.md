@@ -5,7 +5,7 @@
 | | Kids (The CurioKids Club) | AInation Studio |
 |---|---|---|
 | Schedule | 06:11 UTC (11:41 IST) | 06:23 UTC (11:53 IST) |
-| Publishes | 12:00–14:00 IST (`PUBLISH_WINDOW_TREND`) | 12:00–14:00 IST |
+| Publishes | 03:00 IST | 12:00–14:00 IST |
 | Switch | `TREND_SHORTS` default **on** | `TREND_SHORTS` repo variable **on** since 2026-11-23 (default in code: off) |
 | Facts from | Simple English Wikipedia, then English Wikipedia | English Wikipedia |
 | Characters | Leo asks, Mia explains | Dad asks, Teen explains |
@@ -38,7 +38,7 @@ Actions → daily Short workflow → Run workflow → action:
 |---|---|---|
 | `TREND_SHORTS` | kids `on`, AInation `off` | the daily automatic trend Short |
 | `TREND_MODEL` | `qwen2.5:7b` | any Ollama model (e.g. `qwen2.5:14b`: better writing, ~3× slower) |
-| `PUBLISH_WINDOW_TREND` | `12:00-14:00` | IST window for trend Shorts |
+| `PUBLISH_WINDOW_TREND` | `03:00-03:05` | Fixed 03:00 IST publish slot for CurioKids trend Shorts |
 
 ## YouTube API allowance (important)
 

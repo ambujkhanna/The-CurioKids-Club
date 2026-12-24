@@ -75,3 +75,29 @@ ep072 | body | How does your brain send messages to your body?
 ep073 | poem | POEM: Little Seed Poem (how a plant grows)
 ep074 | animal | How do whales breathe?
 ep075 | body | Why does everyone have different fingerprints?
+
+
+## New expansion (ep113-ep134)
+
+ep113 | invention | Who discovered electricity? (electricity is natural, not invented)
+ep114 | invention | Who made the light bulb practical? (Swan, Edison and Lewis Latimer)
+ep115 | invention | How did the telephone get invented?
+ep116 | invention | Who flew the first successful powered airplane? (the Wright brothers)
+ep117 | inventor | Who was Nikola Tesla?
+ep118 | inventor | How did James Watt improve the steam engine?
+ep119 | inventor | Who was A.P.J. Abdul Kalam?
+ep120 | invention | Who made the first handheld mobile phone?
+ep121 | technology | Who invented artificial intelligence? (many researchers, no single inventor)
+ep122 | invention | How did Gutenberg's printing press change books?
+ep123 | invention | Who invented the wheel? (the inventor is unknown)
+ep124 | inventor | Who was Louis Braille?
+ep125 | scientist | What did Marie Curie discover?
+ep126 | invention | Who improved the traffic signal? (Garrett Morgan)
+ep127 | everyday science | How do solar panels make electricity?
+ep128 | engineering | How do bridges stay up?
+ep129 | everyday knowledge | How does clean water reach our tap?
+ep130 | safety | Why do seat belts keep us safe?
+ep131 | everyday science | How does a compass point north?
+ep132 | environment | What happens to recycling?
+ep133 | technology | How does GPS know where you are?
+ep134 | digital safety | How do passwords keep accounts safe?

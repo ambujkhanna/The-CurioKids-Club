@@ -1,0 +1,144 @@
+{
+  "id": "ep126",
+  "slug": "who-improved-traffic-signal",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "city",
+  "title": "Who Improved the Traffic Signal? 🚦 For Kids",
+  "cover_text": "STOP! LOOK! GO!",
+  "description": "Mia, who helped improve the traffic signal? Garrett Morgan patented a three-position traffic signal to help manage road traffic. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who improved the traffic signal  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🚗",
+    "right": "🚦"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who helped improve the traffic signal?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🚗",
+          "label": "Road"
+        },
+        "right": {
+          "icon": "🚦",
+          "label": "Signal"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Garrett Morgan patented a three-position traffic signal to help manage road traffic.",
+      "punch": "traffic",
+      "board": {
+        "type": "big",
+        "icon": "🚦",
+        "text": "Traffic signal",
+        "cue": "traffic"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Red tells traffic to stop, yellow warns drivers, and green means go when the road is clear.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🔴",
+            "label": "Red",
+            "cue": "red"
+          },
+          {
+            "icon": "🟡",
+            "label": "Yellow",
+            "cue": "yellow"
+          },
+          {
+            "icon": "🟢",
+            "label": "Green",
+            "cue": "green"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Traffic signals had earlier versions too. Morgan's design added a useful warning position."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Traffic lights help drivers, cyclists and walkers take turns safely.",
+      "board": {
+        "type": "big",
+        "icon": "🚦",
+        "text": "Road signals",
+        "cue": "traffic"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Red means stop; yellow means prepare; green means go when safe.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Red",
+            "icon": "🔴",
+            "cue": "red"
+          },
+          {
+            "text": "Yellow",
+            "icon": "🟡",
+            "cue": "yellow"
+          },
+          {
+            "text": "Green",
+            "icon": "🟢",
+            "cue": "green"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who helped improve the traffic signal?"
+    }
+  ]
+}
