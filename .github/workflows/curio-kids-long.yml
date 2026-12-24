@@ -2,7 +2,7 @@ name: Weekly Curio Kids Long Video
 
 on:
   schedule:
-    - cron: "30 4 * * 6"    # 04:30 UTC Saturday = 10:00 IST; publishes inside PUBLISH_WINDOW
+    - cron: "30 12 * * 5"   # 12:30 UTC Friday = 18:00 IST; render ahead of Saturday 03:00 IST publish
   workflow_dispatch:
     inputs:
       action:
@@ -106,7 +106,7 @@ jobs:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
-          PUBLISH_WINDOW: ${{ vars.PUBLISH_WINDOW || '17:00-20:00' }}
+          PUBLISH_WINDOW: '03:00-03:05'
           TTS_ENGINE: ${{ vars.TTS_ENGINE || 'chatterbox' }}
           CB_PYTHON: /home/runner/cbenv/bin/python
           CB_TURBO_LAUGHS: ${{ vars.CB_TURBO_LAUGHS || '1' }}

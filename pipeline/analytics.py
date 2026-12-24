@@ -150,8 +150,16 @@ def audience_report(service, start: str, end: str, metadata: dict, out: Path) ->
             lines += [f"**{label}:** not available ({str(exc)[:80]})", ""]; continue
         data[label] = rows
         n = len(ids) if ids else len(metadata) or "all"
-        lines += [f"**{label}** ({n} videos)", "", "| Country | Views | Share of reported views | Engaged views | Engaged/views | Subs gained | Subs/1k views | Avg % viewed |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
-        lines += [f"| {COUNTRY_NAMES.get(r['country'], r['country'])} | {r['views']:,} | {r['share_pct']}% | {r['engaged_views']:,} | {r['engaged_view_rate_pct']}% | {r['subscribers_gained']} | {r['subs_per_1k_views']} | {r['avg_viewed_pct']}% |" for r in rows[:8]]
+        lines += [
+            f"**{label}** ({n} videos)",
+            "",
+            "| Country | Views | Share of reported views | Engaged views | Engaged/views | Subs gained | Subs/1k views | Avg % viewed |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|"
+        ]
+        lines += [
+            f"| {COUNTRY_NAMES.get(r['country'], r['country'])} | {r['views']:,} | {r['share_pct']}% | {r['engaged_views']:,} | {r['engaged_view_rate_pct']}% | {r['subscribers_gained']} | {r['subs_per_1k_views']} | {r['avg_viewed_pct']}% |"
+            for r in rows[:8]
+        ]
         lines += [""] if rows else ["| (no views yet) | | | |", ""]
     out.mkdir(parents=True, exist_ok=True)
     (out / "audience_countries.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -489,6 +497,295 @@ def retention_report(service, rows: list[dict[str, Any]], metadata: dict[str, di
     md_path = out / "retention_curves.md"
     md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     return md_path
+def query_rows(service, start_date: str, end_date: str, dimensions: str, metrics: str,
+               filters: str | None = None, max_results: int = 200) -> list[dict[str, Any]]:
+    """Run a bounded Analytics API report and normalize its headers."""
+    kwargs = {"ids": "channel==MINE", "startDate": start_date, "endDate": end_date,
+              "dimensions": dimensions, "metrics": metrics, "maxResults": max_results}
+    if filters:
+        kwargs["filters"] = filters
+    response = service.reports().query(**kwargs).execute()
+    headers = [item["name"] for item in response.get("columnHeaders", [])]
+    return [dict(zip(headers, row)) for row in (response.get("rows", []) or [])]
+
+
+DETAIL_METRICS = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained,subscribersLost"
+
+
+def fetch_daily_trends(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Daily playback metrics. Kept separate from subscription/unique metrics to avoid API cross-metric rejection."""
+    metrics = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares"
+    return query_rows(service, start, end, "day", metrics)
+
+
+def fetch_daily_subscriptions(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Daily subscriber gains/losses, isolated from playback metrics."""
+    return query_rows(service, start, end, "day", "subscribersGained,subscribersLost")
+
+
+def fetch_daily_unique_viewers(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Daily unique viewers, isolated because some API combinations reject this metric."""
+    return query_rows(service, start, end, "day", "uniques")
+
+
+def fetch_subscribed_status(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Compare subscribed and unsubscribed viewing; not a proxy for new/returning viewers."""
+    return query_rows(service, start, end, "subscribedStatus",
+                      "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage")
+
+
+def fetch_content_type(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Compare YouTube-native content formats using supported playback metrics."""
+    metrics = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage"
+    return query_rows(service, start, end, "day,creatorContentType", metrics)
+
+
+def fetch_traffic_sources(service, start: str, end: str) -> list[dict[str, Any]]:
+    """How viewers discovered the channel's videos."""
+    return query_rows(service, start, end, "insightTrafficSourceType",
+                      "views,engagedViews,estimatedMinutesWatched", max_results=50)
+
+
+def fetch_device_types(service, start: str, end: str) -> list[dict[str, Any]]:
+    """Playback device mix; useful for checking mobile-first viewing assumptions."""
+    return query_rows(service, start, end, "deviceType",
+                      "views,engagedViews,estimatedMinutesWatched", max_results=50)
+
+
+def fetch_retention(service, start: str, end: str, videos: list[dict[str, Any]],
+                    limit: int = 20) -> dict[str, list[dict[str, Any]]]:
+    """Fetch retention curves for the highest-view videos; retention endpoint requires one video per query."""
+    result: dict[str, list[dict[str, Any]]] = {}
+    metrics = "audienceWatchRatio,relativeRetentionPerformance"
+    for video in sorted(videos, key=lambda x: int(x.get("views", 0)), reverse=True)[:max(0, limit)]:
+        video_id = str(video.get("video_id") or "")
+        if not video_id:
+            continue
+        try:
+            result[video_id] = query_rows(service, start, end, "elapsedVideoTimeRatio", metrics,
+                                          filters="video==" + video_id, max_results=200)
+        except Exception as exc:
+            # Retention availability varies by video and API reporting eligibility.
+            result[video_id] = [{"unavailable": str(exc)[:240]}]
+    return result
+
+
+def write_detailed_reports(service, start: str, end: str, rows: list[dict[str, Any]],
+                           output_dir: Path, retention_limit: int = 20) -> list[Path]:
+    """Write machine-readable JSON and human-readable Markdown for channel-level diagnostics."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    datasets: dict[str, Any] = {}
+    errors: dict[str, str] = {}
+    for name, fn in (
+        ("daily_trends", fetch_daily_trends),
+        ("daily_subscriptions", fetch_daily_subscriptions),
+        ("daily_unique_viewers", fetch_daily_unique_viewers),
+        ("subscribed_status", fetch_subscribed_status),
+        ("content_type", fetch_content_type),
+        ("traffic_sources", fetch_traffic_sources),
+        ("device_types", fetch_device_types),
+    ):
+        try:
+            datasets[name] = fn(service, start, end)
+        except Exception as exc:
+            datasets[name] = []
+            errors[name] = str(exc)[:300]
+
+    retention = fetch_retention(service, start, end, rows, retention_limit)
+    datasets["retention_curves"] = retention
+    json_path = output_dir / "detailed_analytics.json"
+    json_path.write_text(json.dumps({"period": {"start": start, "end": end},
+        "reports": datasets, "unavailable_reports": errors,
+        "retention_video_limit": retention_limit}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    lines = [f"# Detailed channel analytics ({start} to {end})", "",
+             "> YouTube Analytics data is delayed and some reports may be withheld for privacy or eligibility reasons.", "",
+             "## Report availability", "",
+             "| Dataset | Status | Rows |",
+             "|---|---|---:|"]
+    for name, data in datasets.items():
+        if name == "retention_curves":
+            ok = sum(1 for points in data.values() if points and "unavailable" not in points[0])
+            lines.append(f"| {name} | {ok} videos returned curves; {len(data) - ok} unavailable/empty | {len(data)} videos attempted |")
+        elif name in errors:
+            lines.append(f"| {name} | unavailable: {errors[name]} | — |")
+        else:
+            lines.append(f"| {name} | {'available' if data else 'empty (API returned no rows)'} | {len(data)} |")
+    lines += ["", "## Daily channel trends", "",
+             "| Day | Views | Engaged views | Watch minutes | Avg viewed | Likes | Comments | Shares | Subs + | Subs − |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in datasets["daily_trends"]:
+        lines.append("| {day} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% | {likes} | {comments} | {shares} | {subscribersGained} | {subscribersLost} |".format(
+            day=r.get("day",""), views=r.get("views",0), engagedViews=r.get("engagedViews",0),
+            estimatedMinutesWatched=r.get("estimatedMinutesWatched",0), averageViewPercentage=r.get("averageViewPercentage",0),
+            likes=r.get("likes",0), comments=r.get("comments",0), shares=r.get("shares",0),
+            subscribersGained=r.get("subscribersGained",0), subscribersLost=r.get("subscribersLost",0)))
+    lines += ["", "## Daily subscriber changes", "",
+              "| Day | Subscribers gained | Subscribers lost |",
+              "|---|---:|---:|"]
+    for r in datasets["daily_subscriptions"]:
+        lines.append("| {day} | {subscribersGained} | {subscribersLost} |".format(
+            day=r.get("day",""), subscribersGained=r.get("subscribersGained",0),
+            subscribersLost=r.get("subscribersLost",0)))
+    lines += ["", "## Daily unique viewers", "",
+              "| Day | Unique viewers |",
+              "|---|---:|"]
+    for r in datasets["daily_unique_viewers"]:
+        lines.append("| {day} | {uniques} |".format(
+            day=r.get("day",""), uniques=r.get("uniques",0)))
+    lines += ["", "## Content type comparison", "",
+              "| Day | YouTube content type | Views | Engaged views | Watch minutes | Avg viewed |",
+              "|---|---|---:|---:|---:|---:|---:|"]
+    for r in datasets["content_type"]:
+        lines.append("| {day} | {creatorContentType} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% |".format(
+            day=r.get("day",""), creatorContentType=r.get("creatorContentType",""), views=r.get("views",0),
+            engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0),
+            averageViewPercentage=r.get("averageViewPercentage",0)))
+    lines += ["", "## Traffic sources", "",
+              "| Source type | Views | Engaged views | Watch minutes |",
+              "|---|---:|---:|---:|"]
+    for r in datasets["traffic_sources"]:
+        lines.append("| {insightTrafficSourceType} | {views} | {engagedViews} | {estimatedMinutesWatched} |".format(
+            insightTrafficSourceType=r.get("insightTrafficSourceType",""),
+            views=r.get("views",0), engagedViews=r.get("engagedViews",0),
+            estimatedMinutesWatched=r.get("estimatedMinutesWatched",0)))
+    lines += ["", "## Device types", "",
+              "| Device | Views | Engaged views | Watch minutes |",
+              "|---|---:|---:|---:|"]
+    for r in datasets["device_types"]:
+        lines.append("| {deviceType} | {views} | {engagedViews} | {estimatedMinutesWatched} |".format(
+            deviceType=r.get("deviceType",""), views=r.get("views",0),
+            engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0)))
+    lines += ["", "## Subscribed vs. unsubscribed viewers", "",
+              "| Viewer status | Views | Engaged views | Watch minutes | Avg viewed |",
+              "|---|---:|---:|---:|---:|"]
+    for r in datasets["subscribed_status"]:
+        lines.append("| {subscribedStatus} | {views} | {engagedViews} | {estimatedMinutesWatched} | {averageViewPercentage}% |".format(
+            subscribedStatus=r.get("subscribedStatus",""), views=r.get("views",0),
+            engagedViews=r.get("engagedViews",0), estimatedMinutesWatched=r.get("estimatedMinutesWatched",0),
+            averageViewPercentage=r.get("averageViewPercentage",0)))
+    lines += ["", "## Audience-retention curves", "",
+              f"Retention was requested for the top {retention_limit} videos by views. Each successful row represents an elapsed-video-time segment.", ""]
+    for video in sorted(rows, key=lambda x: int(x.get("views",0)), reverse=True)[:retention_limit]:
+        vid = str(video.get("video_id") or "")
+        points = retention.get(vid, [])
+        title = str(video.get("title") or vid).replace("|","/")
+        if not points or "unavailable" in points[0]:
+            reason = points[0].get("unavailable","No retention rows returned.") if points else "No retention rows returned."
+            lines.append(f"- **{title}** ({vid}): unavailable — {reason}")
+            continue
+        lines += [f"### {title} ({vid})", "",
+                  "| Elapsed video ratio | Audience watch ratio | Relative retention |",
+                  "|---:|---:|---:|"]
+        for point in points:
+            lines.append("| {elapsedVideoTimeRatio} | {audienceWatchRatio} | {relativeRetentionPerformance} |".format(
+                elapsedVideoTimeRatio=point.get("elapsedVideoTimeRatio",""),
+                audienceWatchRatio=point.get("audienceWatchRatio",""),
+                relativeRetentionPerformance=point.get("relativeRetentionPerformance","")))
+        lines.append("")
+    if errors:
+        lines += ["## Reports unavailable", ""] + [f"- **{name}:** {reason}" for name, reason in errors.items()]
+    lines += ["", "## Metrics not supplied by this targeted API report", "",
+              "- Thumbnail impressions and thumbnail CTR are not included in this report. They require a supported YouTube Reporting API bulk report or a Studio export; they must not be inferred from views.",
+              "- Shorts feed 'viewed vs. swiped away' is not exposed by the targeted Analytics API report used here.",
+              "- New vs. returning viewers and the audience-online heatmap are not the same as subscribed vs. unsubscribed status; use YouTube Studio exports for those measures.",
+              "- Retention reports can be unavailable for individual videos because of eligibility, privacy thresholds, or processing delays.", ""]
+    md_path = output_dir / "detailed_analytics.md"
+    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return [json_path, md_path]
+
+
+
+def reporting_service():
+    """Read-only YouTube Reporting API client; uses the same yt-analytics.readonly grant."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    client_id = os.environ.get("YT_ANALYTICS_CLIENT_ID") or os.environ.get("YT_CLIENT_ID")
+    client_secret = os.environ.get("YT_ANALYTICS_CLIENT_SECRET") or os.environ.get("YT_CLIENT_SECRET")
+    token = os.environ.get("YT_ANALYTICS_REFRESH_TOKEN")
+    if not all((client_id, client_secret, token)):
+        raise RuntimeError("YouTube Reporting API credentials are not configured")
+    creds = Credentials(None, refresh_token=token, token_uri="https://oauth2.googleapis.com/token",
+                        client_id=client_id, client_secret=client_secret, scopes=[SCOPE])
+    return build("youtubereporting", "v1", credentials=creds, cache_discovery=False), creds
+
+
+def fetch_bulk_reports(start: str, end: str, output_dir: Path) -> dict[str, Any]:
+    """Provision and retrieve asynchronous bulk reach/demographic reports when YouTube has generated them.
+
+    Jobs are persistent and produce daily reports after provisioning; the first run may only create jobs.
+    Reports are retained locally as raw CSV plus normalized rows for auditability.
+    """
+    import csv
+    from io import StringIO
+    from google.auth.transport.requests import AuthorizedSession
+
+    service, credentials = reporting_service()
+    session = AuthorizedSession(credentials)
+    report_types = {
+        "reach": "channel_reach_basic_a1",
+        "demographics": "channel_demographics_a1",
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    result: dict[str, Any] = {"jobs": {}, "reports": {}, "notes": []}
+    jobs_response = service.jobs().list().execute()
+    jobs = jobs_response.get("jobs", []) or []
+    for label, report_type in report_types.items():
+        job = next((j for j in jobs if j.get("reportTypeId") == report_type), None)
+        if job is None:
+            try:
+                job = service.jobs().create(body={
+                    "reportTypeId": report_type,
+                    "name": "CurioKids " + label + " analytics",
+                }).execute()
+                result["notes"].append(f"{label}: job created; YouTube may need up to 24 hours to generate the first report.")
+            except Exception as exc:
+                result["reports"][label] = []
+                result["notes"].append(f"{label}: job creation unavailable: {str(exc)[:240]}")
+                continue
+        job_id = job.get("id")
+        result["jobs"][label] = {"id": job_id, "report_type": report_type}
+        try:
+            listing = service.jobs().reports().list(
+                jobId=job_id,
+                startTimeAtOrAfter=start + "T00:00:00Z",
+                startTimeBefore=(dt.date.fromisoformat(end) + dt.timedelta(days=2)).isoformat() + "T00:00:00Z",
+                pageSize=200,
+            ).execute()
+            rows: list[dict[str, Any]] = []
+            raw_files = []
+            for report in listing.get("reports", []) or []:
+                # Reporting API daily periods use Pacific Time; filter by the report's
+                # actual start date so the UTC query window cannot leak an adjacent day.
+                from zoneinfo import ZoneInfo
+                report_start = dt.datetime.fromisoformat(str(report.get("startTime", "")).replace("Z", "+00:00"))
+                report_day = report_start.astimezone(ZoneInfo("America/Los_Angeles")).date()
+                if report_day < dt.date.fromisoformat(start) or report_day > dt.date.fromisoformat(end):
+                    continue
+                url = report.get("downloadUrl")
+                if not url:
+                    continue
+                response = session.get(url, timeout=90)
+                response.raise_for_status()
+                text = response.content.decode("utf-8-sig")
+                reader = csv.DictReader(StringIO(text))
+                report_rows = list(reader)
+                rows.extend(report_rows)
+                safe_start = str(report.get("startTime", "unknown")).replace(":", "-")
+                raw_path = output_dir / f"reporting_{label}_{safe_start}.csv"
+                raw_path.write_text(text, encoding="utf-8")
+                raw_files.append(str(raw_path.name))
+            result["reports"][label] = rows
+            result.setdefault("report_metadata", {})[label] = {
+                "report_count": len(raw_files), "raw_files": raw_files,
+                "row_count": len(rows),
+            }
+            if not raw_files:
+                result["notes"].append(f"{label}: job exists but no matching daily reports have been generated yet.")
+        except Exception as exc:
+            result["reports"][label] = []
+            result["notes"].append(f"{label}: report retrieval unavailable: {str(exc)[:240]}")
+    return result
 
 
 def main(argv=None) -> int:
@@ -498,6 +795,9 @@ def main(argv=None) -> int:
     parser.add_argument("--channel-key", default=os.environ.get("ANALYTICS_CHANNEL_KEY") or ROOT.name)
     parser.add_argument("--retention-top-n", type=int, default=int(os.environ.get("RETENTION_TOP_N", "10")))
     parser.add_argument("--cohort-top-n", type=int, default=int(os.environ.get("COHORT_TOP_N", "20")))
+    parser.add_argument("--retention-limit", type=int,
+                        default=int(os.environ.get("ANALYTICS_RETENTION_VIDEO_LIMIT", "20")))
+    parser.add_argument("--studio-export-dir", default=os.environ.get("STUDIO_EXPORT_DIR"))
     args = parser.parse_args(argv)
     ds, de = default_period()
     start, end = args.start_date or ds.isoformat(), args.end_date or de.isoformat()
@@ -520,13 +820,97 @@ def main(argv=None) -> int:
             if market_path: print("Primary-language market report:", market_path)
         except Exception as exc:
             print(f"note: audience by country skipped: {exc}", file=sys.stderr)
-        for label, fn, count in (("age-matched cohorts", age_cohort_report, args.cohort_top_n),
-                                 ("retention curves", retention_report, args.retention_top_n)):
+        # Feature branch: age-matched cohorts and per-video retention
+        for label, fn, count in (
+            ("age-matched cohorts", age_cohort_report, args.cohort_top_n),
+            ("retention curves", retention_report, args.retention_top_n)
+        ):
             try:
                 result = fn(service, rows, meta, start, end, out, count)
-                if result: print(f"{label.title()}: {result}")
+                if result:
+                    print(f"{label.title()}: {result}")
             except Exception as exc:
                 print(f"note: {label} skipped: {exc}", file=sys.stderr)
+
+        # Main branch: detailed channel analytics
+        try:
+            detail_rows = [
+                {
+                    **row,
+                    **meta.get(str(row.get("video_id") or ""), {})
+                }
+                for row in rows
+            ]
+
+            detail_paths = write_detailed_reports(
+                service,
+                start,
+                end,
+                detail_rows,
+                out,
+                retention_limit=max(0, args.retention_limit)
+            )
+
+            print("Detailed reports:", ", ".join(str(p) for p in detail_paths))
+
+        except Exception as exc:
+            print(
+                f"note: detailed analytics skipped: {exc}",
+                file=sys.stderr
+            )
+
+        # Main branch: YouTube Reporting API bulk reports
+        try:
+            bulk = fetch_bulk_reports(start, end, out / "reporting_bulk")
+
+            bulk_path = out / "reporting_bulk_analytics.json"
+
+            bulk_path.write_text(
+                json.dumps(
+                    {
+                        "period": {
+                            "start": start,
+                            "end": end
+                        },
+                        **bulk
+                    },
+                    indent=2
+                ) + "\n",
+                encoding="utf-8"
+            )
+
+            print(
+                "Bulk Reporting API:",
+                bulk.get("report_metadata", {}),
+                "; ".join(bulk.get("notes", []))
+            )
+
+        except Exception as exc:
+            print(
+                f"note: bulk Reporting API skipped: {exc}",
+                file=sys.stderr
+            )
+
+        # Main branch: optional Studio export import
+        if args.studio_export_dir:
+            try:
+                from studio_exports import import_studio_exports
+
+                imported = import_studio_exports(
+                    Path(args.studio_export_dir),
+                    out
+                )
+
+                print(
+                    f"Studio exports: {len(imported.get('files', []))} "
+                    f"file(s); {len(imported.get('warnings', []))} warning(s)."
+                )
+
+            except Exception as exc:
+                print(
+                    f"note: Studio export import skipped: {exc}",
+                    file=sys.stderr
+                )
     except Exception as exc:
         print(f"Analytics collection failed: {exc}", file=sys.stderr); return 1
     print(f"Collected {len(rows)} video rows for {args.channel_key} ({start} to {end}) at {stamp}.")

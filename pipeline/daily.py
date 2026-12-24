@@ -1,4 +1,4 @@
-"""Daily run: pick the next ready episode -> voices -> frames -> MP4 -> QC -> upload (publishes inside PUBLISH_WINDOW, IST).
+"""Daily run: pick the next ready episode -> voices -> frames -> MP4 -> QC -> upload (scheduled for 03:00 IST).
 
     python pipeline/daily.py              # normal run (uploads only if YouTube secrets are set)
     python pipeline/daily.py --dry-run    # render + QC only
@@ -8,19 +8,22 @@
     python pipeline/daily.py --ig-test         # post a short test clip to Instagram only (diagnoses Instagram problems)
     python pipeline/daily.py --ig-test --episode ep004   # render ep004 and test versions of it on Instagram WITHOUT posting
     python pipeline/daily.py --lang hi         # Hindi version (episodes/<id>/hi.json): Hindi voices, English captions
-    python pipeline/daily.py --auto            # scheduled runs: alternate days, Hindi 09-11 IST / English 17-20 IST
+    python pipeline/daily.py --auto            # scheduled runs: alternate days, both languages publish at 03:00 IST
     python pipeline/daily.py --social-backfill 3   # post up to 3 already-uploaded YouTube videos to Facebook/Instagram
     python pipeline/daily.py --fix-existing    # add already-uploaded videos to the playlist + apply MADE_FOR_KIDS
     python pipeline/daily.py --category quiz   # next episode of a category from library/<category>/<id>/episode.json
                                                  (comedy, quiz, knowledge, science, abc, counting, rhymes)
 
-Publish time: a random 5-minute slot inside PUBLISH_WINDOW (IST, default "16:00-19:00"), today if there is still
-time left in the window, otherwise tomorrow. Change the window via the repo variable PUBLISH_WINDOW.
+Publish time: 03:00 IST for every language and format. The five-minute window (03:00-03:05) is treated as a single fixed 03:00 slot.
 
 State lives in episodes/state.json (committed back by the workflow). Fail-closed: any failed step
 or QC check stops the run and nothing is uploaded.
 """
 import datetime as dt, glob, json, os, random, re, subprocess, sys
+try:
+    from .episode_queue import sort_episodes
+except ImportError:  # direct script execution from pipeline/daily.py
+    from episode_queue import sort_episodes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIPE = os.path.join(ROOT, "pipeline")
@@ -45,9 +48,8 @@ def hindi_day(d):
 
 
 def window(lang):
-    if lang == "es":  # Latin America's evening: 18:00-20:00 Mexico City = 05:30-07:30 IST (next day)
-        return os.environ.get("PUBLISH_WINDOW_ES") or "05:30-07:30"
-    return os.environ.get("PUBLISH_WINDOW_HI" if lang == "hi" else "PUBLISH_WINDOW") or ("09:00-11:00" if lang == "hi" else "17:00-20:00")
+    # All CurioKids formats/languages now share one fixed IST publishing time.
+    return "03:00-03:05"
 
 
 def plan_es(state, now=None):
@@ -89,9 +91,8 @@ def pick(state, forced=None):
     for f in sorted(glob.glob(os.path.join(EPDIR, "*", "episode.json"))):
         ep = json.load(open(f)); ep["_file"] = f
         eps.append(ep)
-    # a series can jump the queue: episodes with an "order" number come first (in that order), then the rest
-    # in folder order as before (owner, 2026-11-21: new fun-facts series first, current queue after it)
-    eps.sort(key=lambda e: (0, float(e["order"])) if isinstance(e.get("order"), (int, float)) else (1, 0.0))
+    # Main Shorts use the stable mixed queue; category/long queues retain their own legacy order.
+    sort_episodes(eps, ROOT, EPDIR)
     if forced:
         return next(e for e in eps if e["id"] == forced)
     for ep in eps:
@@ -108,7 +109,7 @@ def pick(state, forced=None):
 
 
 def plan_auto(state, now=None):
-    """Scheduled runs: which video is due next? Alternate days (Hindi 09-11, English 17-20 IST).
+    """Scheduled runs: alternate Hindi/English days, with every language publishing at 03:00 IST.
     Returns (lang, day) for the earliest unfilled slot that starts within 20 h and can still be scheduled, else None."""
     now = now or dt.datetime.now(IST)
     filled = set()
@@ -129,8 +130,8 @@ def plan_auto(state, now=None):
 
 
 def next_slot(now=None, window=None, day=None):
-    """Random 5-minute slot inside the publish window (IST); today if possible, else tomorrow (or only `day`)."""
-    window = window or os.environ.get("PUBLISH_WINDOW") or "17:00-20:00"
+    """Select a 5-minute publish slot (03:00 IST); today if possible, else tomorrow (or only `day`)."""
+    window = window or os.environ.get("PUBLISH_WINDOW") or "03:00-03:05"
     a, b = window.split("-")
     (ah, am), (bh, bm) = (map(int, a.split(":")), map(int, b.split(":")))
     now = now or dt.datetime.now(IST)
@@ -141,7 +142,8 @@ def next_slot(now=None, window=None, day=None):
         end = dt.datetime(day_.year, day_.month, day_.day, bh, bm, tzinfo=IST)
         lo = max(start, earliest)
         if lo <= end - dt.timedelta(minutes=5):
-            steps = int((end - lo).total_seconds() // 300)
+            # Treat the end as exclusive: a 03:00-03:05 window has exactly one slot, 03:00.
+            steps = max(0, int(((end - lo).total_seconds() - 1) // 300))
             slot = lo + dt.timedelta(minutes=5 * random.randint(0, steps))
             return slot.replace(minute=slot.minute - slot.minute % 5, second=0, microsecond=0) if slot.minute % 5 else slot.replace(second=0, microsecond=0)
     if day:  # the planned day's window has passed (e.g. a delayed run): use the next possible window
@@ -198,17 +200,40 @@ THUMB = os.path.join(PIPE, "build", "thumbnail.jpg")
 
 
 def remake_thumb(eid, epf, lang="en"):
-    """Render a fresh thumbnail for one uploaded language variant."""
-    if os.path.exists(THUMB): os.remove(THUMB)
-    sh([sys.executable, os.path.join(PIPE, "tts.py")],
-       {"EPISODE": epf, "TTS_ENGINE": "kokoro", "TTS_LANG": lang})
-    sh([sys.executable, os.path.join(PIPE, "episode_engine.py"), "x"],
-       {"EPISODE": epf, "BG": "kids", "DOODLE": "chars",
-        "FORMAT": "long" if LONG else "short", "THUMB_ONLY": "1", "THUMB_LANG": lang}, cwd=PIPE)
-    if not os.path.exists(THUMB): return None
+    """Make one video's designed thumbnail on its own (fresh file every time - never reuse an older one).
+    Returns the JPG path, or None if it could not be made."""
+    if os.path.exists(THUMB):
+        os.remove(THUMB)
+
+    sh(
+        [sys.executable, os.path.join(PIPE, "tts.py")],
+        {"EPISODE": epf, "TTS_ENGINE": "kokoro", "TTS_LANG": lang}
+    )
+
+    sh(
+        [sys.executable, os.path.join(PIPE, "episode_engine.py"), "x"],
+        {
+            "EPISODE": epf,
+            "BG": "kids",
+            "DOODLE": "chars",
+            "FORMAT": "long" if LONG else "short",
+            "THUMB_ONLY": "1",
+            "THUMB_LANG": lang
+        },
+        cwd=PIPE
+    )
+
+    if not os.path.exists(THUMB):
+        return None
+
     os.makedirs(OUT, exist_ok=True)
     import shutil
-    dst = os.path.join(OUT, f"{eid}{'_' + lang if lang != 'en' else ''}_thumbnail.jpg")
+
+    dst = os.path.join(
+        OUT,
+        f"{eid}{'_' + lang if lang != 'en' else ''}_thumbnail.jpg"
+    )
+
     shutil.copy(THUMB, dst)
     return dst
 
@@ -216,7 +241,11 @@ def remake_thumb(eid, epf, lang="en"):
 def _uploaded(state):
     """Yield every uploaded language variant (English, Hindi and Spanish)."""
     for eid, rec in state["episodes"].items():
-        for lang, r in (("en", rec), ("hi", rec.get("hi") or {}), ("es", rec.get("es") or {})):
+        for lang, r in (
+            ("en", rec),
+            ("hi", rec.get("hi") or {}),
+            ("es", rec.get("es") or {})
+        ):
             if r.get("status") == "uploaded" and r.get("video_id"):
                 yield eid, lang, r
 
@@ -303,7 +332,7 @@ def refresh_thumbnails(only=None):
                     rec["facebook_cover"] = meta_post.fb_set_thumbnail(m.group(1), dst)
             except Exception as e:
                 rec["thumbnail"] = f"refresh failed: {e}"[:200]
-            label = eid + " (" + lang.upper() + ")"
+            label = eid + (f" ({lang.upper()})" if lang != "en" else "")
             done.append(f"- {label}: YouTube {rec['thumbnail']}" + (f" | Facebook {rec['facebook_cover']}" if rec.get("facebook_cover") else ""))
             print(label, rec["thumbnail"], flush=True)
         json.dump(state, open(sf, "w"), indent=2)

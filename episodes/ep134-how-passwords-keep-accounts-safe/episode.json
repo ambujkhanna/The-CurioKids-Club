@@ -1,0 +1,144 @@
+{
+  "id": "ep134",
+  "slug": "how-passwords-keep-accounts-safe",
+  "status": "ready",
+  "topic_group": "life_skills",
+  "backdrop": "reading_nook",
+  "title": "How Do Passwords Keep Accounts Safe? 🔐 For Kids",
+  "cover_text": "KEEP IT SECRET!",
+  "description": "Mia, how do passwords keep an account safe? A strong password helps stop other people from opening your account. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#LifeSkills",
+    "#Shorts"
+  ],
+  "tags": [
+    "how do passwords keep accounts safe  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "digital safety for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🔑",
+    "right": "🔐"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how do passwords keep an account safe?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔑",
+          "label": "Secret"
+        },
+        "right": {
+          "icon": "🔐",
+          "label": "Account"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "A strong password helps stop other people from opening your account.",
+      "punch": "password",
+      "board": {
+        "type": "big",
+        "icon": "🔐",
+        "text": "Strong password",
+        "cue": "password"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Use a long passphrase, make each account's password different, and keep it private.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🔤",
+            "label": "Passphrase",
+            "cue": "passphrase"
+          },
+          {
+            "icon": "🔁",
+            "label": "Different",
+            "cue": "different"
+          },
+          {
+            "icon": "🤫",
+            "label": "Private",
+            "cue": "private"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Never share a password in a chat. Ask a trusted grown-up if a message seems suspicious."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A password manager can help grown-ups remember different passwords for different accounts.",
+      "board": {
+        "type": "big",
+        "icon": "🔐",
+        "text": "Keep it private",
+        "cue": "password"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Use a long passphrase; make passwords unique; keep them private.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Long",
+            "icon": "🔤",
+            "cue": "long"
+          },
+          {
+            "text": "Unique",
+            "icon": "🔑",
+            "cue": "unique"
+          },
+          {
+            "text": "Private",
+            "icon": "🤫",
+            "cue": "private"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how do passwords keep an account safe?"
+    }
+  ]
+}

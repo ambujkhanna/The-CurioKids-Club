@@ -5,11 +5,11 @@
 import json, os, sys
 
 TYPES = {"letter", "count", "guess", "title", "big", "steps", "compare", "checklist", "summary", "poem", "gallery", "body", "cycle", "journey", "orbit",
-         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "picture", "photo", "clip"}  # picture = HD art board (pipeline/art.py)  # animated scenes (pipeline/scenes.py)
+         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "picture", "photo", "clip"}  # picture = HD art board (pipeline/art.py)  # animated scenes (pipeline/scenes.py)
 CAST = {"MIA", "LEO", "DAD"}
 LEGACY_ICONS = {"chat", "robot", "check", "sun", "train", "doc", "lock", "target", "search", "calendar", "mail", "suitcase",
                 "warn", "x", "user", "bulb", "shield", "coin", "eye", "book", "globe", "brain", "phone"}
-LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "gallery": 6, "cycle": 6, "journey": 5, "orbit": 4}
+LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "gallery": 6, "cycle": 6, "journey": 5, "orbit": 4, "tokens": 6, "road_scene": 4}
 
 
 def cues(sc):

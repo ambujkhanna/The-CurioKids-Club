@@ -52,6 +52,7 @@ def assignments(meta: dict[str, dict[str, str]]) -> list[dict[str, str]]:
     for video_id, item in sorted(meta.items()):
         title = item.get("title", "").strip()
         matched = classify_topics(title)
+        words = set(__import__("re").findall(r"[a-z0-9]+", title.lower()))
         language = LANGUAGE.get(item.get("language", "default"))
         playlists = matched[:]
         if language:

@@ -82,7 +82,7 @@ The thumbnail JPG is also in the run's Artifacts if you want to add it by hand.
 
 ## 5. Running two channels from one GitHub account
 
-- **AInation Studio** runs at 14:45 IST and posts at 17:00–20:00. **The CurioKids Club** runs at 14:10 and 21:10 IST and posts on alternate days: Hindi 09:00–11:00, English 17:00–20:00.
+- **AInation Studio** runs at 14:45 IST and posts at 17:00–20:00. **The CurioKids Club** runs its preparation workflows at 14:10 and 21:10 IST; all CurioKids Shorts and long videos are scheduled for 03:00 IST.
 - **GitHub's free minutes:** private repos get 2,000 minutes a month in total, shared by both repos. Each run takes about 15 minutes, so two channels use about 900 minutes a month, which is fine.
 - **When episodes run out:** the run stays green and says "No ready episode left in the backlog". Add more episode files.
 
@@ -185,9 +185,9 @@ To post a video from a particular category, go to Actions → **Daily Curio Kids
 
 ## Hindi videos, alternate days (added 2026-11-08)
 
-- **Schedule:** the channel alternates every day. **Hindi** videos post **09:00–11:00 IST** (starting Monday 9 Nov 2026) and **English** videos post **17:00–20:00 IST** on the days in between.
-  - The workflow runs twice a day (14:10 and 21:10 IST) in automatic mode and makes whichever video is due next. Many runs simply say "Nothing due right now", which is normal.
-  - Change the windows with the repo variables `PUBLISH_WINDOW` (English) and `PUBLISH_WINDOW_HI` (Hindi). The alternation start date is `HINDI_START` in `pipeline/daily.py`.
+- **Schedule:** all future CurioKids YouTube uploads — English, Hindi, Spanish, trend Shorts and weekly long-form videos — are scheduled for **03:00 IST (UTC+5:30)**. The English/Hindi alternate-day queue remains unchanged; only its publication time changed.
+  - The automation selects the fixed 03:00 IST slot (represented internally by the 03:00–03:05 window). Runs that occur after the day's slot schedule the next eligible date.
+  - Existing videos already scheduled in YouTube Studio are not modified.
 - **What a Hindi video is:** the same episode, pictures and boards (in English), with **Hindi voices** and **English subtitles**, so Hindi speakers can listen and everyone else can read.
   - Title: `Hindi title | English title`. Description: Hindi first, then English. YouTube's audio language is set to Hindi.
   - The thumbnail gets an orange **HINDI** tag.

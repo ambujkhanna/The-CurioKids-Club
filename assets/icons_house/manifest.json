@@ -3473,6 +3473,16 @@
    "date": "2026-11-21",
    "picked_from": "23f3_s7.png",
    "format": "webp q88 512x512 RGBA"
+  },
+  {
+   "key": "w_grass",
+   "file": "w_grass.webp",
+   "prompt": "a small tuft of fresh green grass blades growing from a little clump of soil, photorealistic 3D product render, highly detailed realistic materials and textures, soft studio lighting, gentle reflections, crisp focus, clean and friendly, a single object centered with empty space around it, isolated on a plain solid soft pastel pink background, no text, no letters, no numbers, no logos, no watermark, no people, no hands",
+   "seed": 21,
+   "model": "black-forest-labs/FLUX.1-schnell",
+   "licence": "Apache-2.0 (FLUX.1-schnell); cut-out rembg (MIT)",
+   "date": "2026-12-04",
+   "source": "weekly art run"
   }
  ]
 }

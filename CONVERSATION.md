@@ -253,3 +253,32 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 - 2026-11-23 07:15 IST (01:45 UTC): Owner: decide more languages on data → **audience by country** added to analytics. **Weekly Kaggle art run** built (secrets added; first manual run next). Hybrid trend model option. AInation board bridge. **docs/PLATFORMS.md** for more platforms (advice: Threads → Pinterest → LinkedIn → Bluesky).
 - 2026-11-23 08:30 IST (03:00 UTC): **Plans:** make the code private but keep free runs (docs/PRIVATE_CODE_PLAN.md), Pinterest for kids (docs/PINTEREST_PLAN.md); open tasks in **docs/TODO.md**. LICENSE: All rights reserved. 14B model not better than 7B.
 - 2026-11-23 09:15 IST (03:45 UTC): ▶ CURRENT STATE snapshot added at the top of this file; HOW_IT_WORKS.md refreshed.
+
+
+## 2026-11-25 — Channel-specific YouTube growth roadmap
+
+The owner approved consolidating the growth recommendations into an execution plan and starting documentation work. Created `docs/GROWTH_ROADMAP.md` separately in each channel repository.
+
+Shared plan: baseline/data quality first; investigate impressions/CTR, Shorts Stayed to watch and retention-curve availability; separate Shorts/long-form and publication-age comparisons; enrich advisory topic/hook/history reports; validate with tests and render-only dry-runs. Recommendations remain human-reviewed and cannot automatically alter scripts, titles, thumbnails, queues, schedules or published videos.
+
+CurioKids-only scope: Leo/Mia first-two-second and first-frame hooks; purposeful educational visual changes and continuous 3D process animation; family-learning topic pillars; English/Hindi/Spanish audience evidence and a feasibility review of YouTube multi-language audio; topic playlists; eligible Short-to-long Related Video links; Instagram bio/link alignment. Respect Made for Kids restrictions.
+
+This change is documentation-only on `docs/channel-growth-roadmap-2026-11`. Analytics implementation, baseline generation and dry-run validation remain pending. No publishing or production settings changed.
+## 2026-12-04 19:10 IST (13:40 UTC) — User requested AInation visual upgrade be merged and applied to CurioKids
+AInation PR #21 was merged to main (squash commit 54da7dd52707683f3c8c37a80a6f6b5d7fa4d488) after the user reviewed the improved preview and approved proceeding. Started CurioKids branch `feature/topic-specific-visual-scenes` from current main. Added reusable `tokens` and kid-styled `road_scene` scene builders, validator registration and authoring docs. Preserve CurioKids' Leo/Mia, clay-style visual language, 3D/house icons and existing camera/spotlight approach; do not copy AInation Dad/Teen or photo styling. Validation and rendered preview are still pending; do not merge the CurioKids branch until those pass.
+
+
+## 2026-12-04 — Automatic visual planner
+User approved moving beyond episode-specific scene additions to automatic visual planning for both channels. Created `feature/automatic-visual-planner` in CurioKids. Converter uses a deterministic planner when no manual hint exists; channel renderer and kids art style remain distinct. Validation and tests are required before merge.
+
+
+- 2026-12-16: Owner requested all future CurioKids Shorts/videos be scheduled for **03:00 IST** and asked for direct commits to `main`. Updated the scheduler, Short and long workflow environments, English/Hindi/Spanish/trend slots, weekly long render timing, documentation and regression tests. Existing scheduled videos were not edited. CI and first-upload verification remain pending.
+
+- 2026-12-16: The new CurioKids publish-schedule CI passed (run #49842424719): Python syntax check and fixed 03:00 IST regression tests succeeded. First real scheduled-upload verification is still pending.
+
+
+## 2026-12-16 — Analytics detailed-report upgrade
+Owner approved fixing the existing CurioKids analytics pipeline and generating full detailed reports. Confirmed the detailed-report writer was defined but not called from `main()`; fixed the collection flow on `main`. Added traffic-source/device reports, documented retention metrics, configurable top-video retention limit, availability/empty/error distinctions, clarified country-filter scope, regression coverage and updated analytics docs. GitHub Actions analytics run #118 (49850823947) is pending; inspect the run and artifact before calling the work validated. No publishing or AInation changes.
+
+
+Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.

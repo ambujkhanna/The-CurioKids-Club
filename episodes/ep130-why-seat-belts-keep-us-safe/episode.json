@@ -1,0 +1,144 @@
+{
+  "id": "ep130",
+  "slug": "why-seat-belts-keep-us-safe",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "city",
+  "title": "Why Do Seat Belts Keep Us Safe? 🚗 For Kids",
+  "cover_text": "BUCKLE UP!",
+  "description": "Mia, why do we wear seat belts in a car? Seat belts help keep your body in your seat when a car stops suddenly. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "why do seat belts keep us safe  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🚘",
+    "right": "🪢"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, why do we wear seat belts in a car?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🚘",
+          "label": "Car"
+        },
+        "right": {
+          "icon": "🪢",
+          "label": "Seat belt"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Seat belts help keep your body in your seat when a car stops suddenly.",
+      "punch": "belts",
+      "board": {
+        "type": "big",
+        "icon": "🚗",
+        "text": "Seat belts protect",
+        "cue": "belts"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "When a car stops quickly, your body keeps moving; the belt holds you back and spreads the force.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🚗",
+            "label": "Car stops",
+            "cue": "car"
+          },
+          {
+            "icon": "🧍",
+            "label": "Body moves",
+            "cue": "body"
+          },
+          {
+            "icon": "🪢",
+            "label": "Belt holds",
+            "cue": "belt"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Always buckle up on every trip, and ask a grown-up to check that your child seat fits correctly."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A seat belt helps protect you on short trips as well as long journeys.",
+      "board": {
+        "type": "big",
+        "icon": "🪢",
+        "text": "Buckle every trip",
+        "cue": "belt"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "A car stops; your body keeps moving; the belt helps hold you safely.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Car",
+            "icon": "🚗",
+            "cue": "car"
+          },
+          {
+            "text": "Belt",
+            "icon": "🪢",
+            "cue": "belt"
+          },
+          {
+            "text": "Safety",
+            "icon": "🛡️",
+            "cue": "safely"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, why do we wear seat belts in a car?"
+    }
+  ]
+}

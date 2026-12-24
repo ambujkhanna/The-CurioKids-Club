@@ -1,0 +1,144 @@
+{
+  "id": "ep124",
+  "slug": "who-was-louis-braille",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "reading_nook",
+  "title": "Who Was Louis Braille? 👆 Reading for Kids",
+  "cover_text": "READ WITH DOTS!",
+  "description": "Mia, who created the Braille reading system? Louis Braille created a reading system made from raised dots that people can feel. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who was louis braille  reading for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🔤",
+    "right": "👆"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who created the Braille reading system?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔤",
+          "label": "Dots"
+        },
+        "right": {
+          "icon": "👆",
+          "label": "Reading"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Louis Braille created a reading system made from raised dots that people can feel.",
+      "punch": "raised",
+      "board": {
+        "type": "big",
+        "icon": "👆",
+        "text": "Raised dots",
+        "cue": "raised"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Fingers feel raised dots, each pattern stands for a letter, and readers move across the page.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "👆",
+            "label": "Fingers",
+            "cue": "fingers"
+          },
+          {
+            "icon": "⠿",
+            "label": "Dots",
+            "cue": "dots"
+          },
+          {
+            "icon": "🔤",
+            "label": "Letter",
+            "cue": "letter"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Louis Braille was a French teacher who developed the system when he was a teenager."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Braille helps people read signs, books and labels by touch.",
+      "board": {
+        "type": "big",
+        "icon": "👆",
+        "text": "Reading by touch",
+        "cue": "Braille"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Raised dots make patterns; patterns stand for letters; fingers read them.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Dots",
+            "icon": "⠿",
+            "cue": "dots"
+          },
+          {
+            "text": "Letters",
+            "icon": "🔤",
+            "cue": "letters"
+          },
+          {
+            "text": "Fingers",
+            "icon": "👆",
+            "cue": "fingers"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who created the Braille reading system?"
+    }
+  ]
+}

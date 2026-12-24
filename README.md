@@ -25,19 +25,19 @@ Hashtag: **#TheCurioKidsClub**
 
 ```text
 GitHub Actions, twice a day (14:10 and 21:10 IST, automatic mode), or Actions → "Daily Curio Kids Short" → Run workflow
-  → decide what's due: alternate days, Hindi Short (publishes 09:00–11:00 IST) / English Short (17:00–20:00 IST)
+  → decide what's due: alternate Hindi/English days; every CurioKids language and format publishes at 03:00 IST
   → pick the next ready episode in episodes/   (skips ones already uploaded; Hindi and English tracked separately)
   → voices: Chatterbox (expressive, Mia/Leo/Dad cloned) + Chatterbox-Turbo for real laughs; Kokoro as automatic backup
   → frames (skia) → MP4 with captions, opening hook, end card + an original music track per episode (FFmpeg)
   → designed 3D thumbnail (HINDI tag on Hindi videos)
   → QC (1080×1920, 20–180 s, audio level, captions, title/description)
   → upload to YouTube ("not made for kids" by owner decision, category Education, AI-content flag on), set the thumbnail
-  → scheduled in a random 5-minute slot inside the day's window (repo variables PUBLISH_WINDOW / PUBLISH_WINDOW_HI)
+  → scheduled for 03:00 IST (UTC+5:30) for every CurioKids language and video format
   → post to the Facebook Page + Instagram as a Reel (designed cover, channel hashtag)
   → save the results in episodes/state.json, keep the MP4 as a run artifact for 14 days
 ```
 
-Also: **category videos** on demand (comedy, quiz, … in `library/`, English or Hindi), **your own scripts** (`scripts/`, see `scripts/README.md`), and a **weekly long video** (16:9, Saturday 10:00 IST, from `long/`). All options are listed in `docs/CHANNELS_REFERENCE.md`.
+Also: **category videos** on demand (comedy, quiz, … in `library/`, English or Hindi), **your own scripts** (`scripts/`, see `scripts/README.md`), and a **weekly long video** (16:9, renders Friday 18:00 IST and publishes Saturday 03:00 IST, from `long/`). All options are listed in `docs/CHANNELS_REFERENCE.md`.
 
 If any step fails, nothing is uploaded. Setup instructions are in **`docs/SETUP.md`**.
 

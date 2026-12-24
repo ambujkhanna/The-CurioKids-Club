@@ -1,0 +1,35 @@
+name: CurioKids publish schedule tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/daily.py"
+      - "tests/test_publish_schedule.py"
+      - ".github/workflows/curio-kids-short.yml"
+      - ".github/workflows/curio-kids-long.yml"
+      - ".github/workflows/publish-schedule-tests.yml"
+  pull_request:
+    paths:
+      - "pipeline/daily.py"
+      - "tests/test_publish_schedule.py"
+      - ".github/workflows/curio-kids-short.yml"
+      - ".github/workflows/curio-kids-long.yml"
+      - ".github/workflows/publish-schedule-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  schedule-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check scheduler syntax
+        run: python -m py_compile pipeline/daily.py
+      - name: Test fixed 03:00 IST publishing
+        run: python -m unittest discover -s tests -p 'test_publish_schedule.py' -v

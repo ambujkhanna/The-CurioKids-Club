@@ -1,0 +1,144 @@
+{
+  "id": "ep129",
+  "slug": "how-clean-water-reaches-tap",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "kitchen",
+  "title": "How Does Clean Water Reach Our Tap? 💧 For Kids",
+  "cover_text": "FROM SOURCE TO TAP!",
+  "description": "Mia, how does clean water reach our tap? Water is treated before it travels through pipes to many homes and schools. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "how does clean water reach our tap  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🚰",
+    "right": "💧"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how does clean water reach our tap?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🚰",
+          "label": "Water"
+        },
+        "right": {
+          "icon": "💧",
+          "label": "Tap"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Water is treated before it travels through pipes to many homes and schools.",
+      "punch": "treated",
+      "board": {
+        "type": "big",
+        "icon": "💧",
+        "text": "Treated water",
+        "cue": "treated"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Screens catch big bits, filters remove tiny dirt, and disinfection helps kill germs.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🧺",
+            "label": "Screens",
+            "cue": "screens"
+          },
+          {
+            "icon": "🧽",
+            "label": "Filters",
+            "cue": "filters"
+          },
+          {
+            "icon": "🦠",
+            "label": "Disinfection",
+            "cue": "disinfection"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Different places use different water systems, but treatment helps make water safer to use."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A water treatment plant cleans water before pipes carry it to taps.",
+      "board": {
+        "type": "big",
+        "icon": "💧",
+        "text": "Clean water",
+        "cue": "plant"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Screens catch bits; filters remove dirt; treatment helps make water safer.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Screens",
+            "icon": "🧺",
+            "cue": "screens"
+          },
+          {
+            "text": "Filters",
+            "icon": "🧽",
+            "cue": "filters"
+          },
+          {
+            "text": "Water",
+            "icon": "💧",
+            "cue": "water"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how does clean water reach our tap?"
+    }
+  ]
+}

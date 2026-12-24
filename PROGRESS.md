@@ -272,3 +272,222 @@
 - [x] Added channel-specific first-frame/hook experiment plans in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md; execution remains pending owner scheduling and Studio metric capture.
 
 - [x] Re-synced latest production episode and long-video state from main into the growth feature branch via CurioKids PR #19 / AInation PR #14. Both feature branches are now 0 commits behind main (CurioKids 109 ahead; AInation 100 ahead). No growth code was merged into main.
+## 2026-11-25 — Channel growth roadmap approved and documented
+
+- [x] Reviewed current `main` growth-engine code and documentation before planning.
+- [x] Created channel-specific `docs/GROWTH_ROADMAP.md` with priorities, experiments, measures, acceptance gates and safety boundaries.
+- [x] Updated `docs/GROWTH_ENGINE.md` to link the roadmap and record the delivery sequence.
+- [x] Updated `docs/TODO.md` with shared implementation tasks and channel-specific owner/assistant actions.
+- [x] Recorded this decision in `CONVERSATION.md` and the channel handoff.
+- [ ] Analytics metric gap investigation and implementation (next engineering phase; not started in this documentation-only change).
+- [ ] Baseline report, sample-data tests and safe render-only dry-run validation.
+
+**Important:** this is a documentation/planning change only. No analytics code, credentials, episode state, workflow, publishing schedule, video metadata or production behaviour was changed. No video was uploaded or published. Work is on branch `docs/channel-growth-roadmap-2026-11`; owner hand-push convention remains in force.
+
+
+## 2026-11-25 — Topic relevance and language playlist decision
+
+- [x] Confirmed one YouTube video can be included in multiple playlists; topic and language organisation are complementary, not mutually exclusive.
+- [x] Updated the growth roadmap and TODO to plan topic + language playlist mapping without duplicate uploads.
+- [x] Added a strict editorial topic-fit gate: search trends are discovery signals only; reject unrelated finance/market news (including gold-price movement topics), general news, gossip and other off-pillar subjects.
+- [ ] Build the concrete playlist-to-video mapping from the current published video inventory; owner review required before creating or changing live playlists in YouTube Studio.
+- [ ] Implement and test the topic-fit gate in the topic discovery/recommendation pipeline so off-channel trends cannot enter the suggested backlog.
+- No live playlist, video metadata, episode queue, publishing schedule, credential or workflow was changed. All documentation updates are on `docs/channel-growth-roadmap-2026-11`; `main` remains untouched.
+
+
+## 2026-11-25 — Growth implementation pass
+
+- [x] Added a strict editorial channel-fit gate to the topic radar. Search suggestions, Google/YouTube trend candidates, suggested trend angles and viewer comment requests must fit the channel vocabulary; unrelated finance/market terms are explicitly blocked, including gold-price and stock-market topics.
+- [x] Added regression tests for unrelated gold/stock/crypto topics and positive channel-fit examples.
+- [x] Added `pipeline/playlist_plan.py` to create a review-only topic + language playlist mapping from published episode state. Videos can appear in both dimensions; unknown topic classifications are sent to manual review rather than guessed.
+- [x] Added playlist planner tests and expanded the growth test workflow path filters.
+- [ ] Run and inspect CI results; fix any failures before marking implementation validated.
+- [ ] Generate the actual playlist assignment report from current published episode state and reconcile gaps against YouTube Analytics inventory.
+- [ ] Continue analytics enhancements (reach metrics, audience-retention report, format/age comparisons and historical opportunity report) after confirming the exact API/report support and safe credentials.
+- No YouTube write API was called. No live playlists, video metadata, upload state, schedules, credentials or publishing workflows were changed. All changes remain on `docs/channel-growth-roadmap-2026-11`.
+
+- [x] Wired the review-only playlist planner into the read-only analytics workflow so the generated CSV/Markdown mapping is included in the analytics artifact after the next scheduled or manually approved analytics run.
+- [x] Restored the accidental default-branch workflow edits; verified the original workflow blob is back on `main`. Intended workflow integration exists only on the roadmap branch.
+## 2026-12-04 19:10 IST (13:40 UTC) — CurioKids topic-specific visual scene upgrade
+- Started `feature/topic-specific-visual-scenes` from current `main`.
+- Ported reusable progressive token visual and topic-specific animated road scene to the CurioKids scene engine, preserving the children's visual style, Leo/Mia cast, clay backgrounds, and existing 3D/house icon rendering.
+- Registered both scene types and item limits in the episode validator; documented usage and authoring guidance.
+- These are reusable scene types for future episodes, not an automatic semantic visual planner yet. Next: validate all episodes, render at least one CurioKids preview, inspect visuals and fix issues before opening/merging a PR.
+
+
+## 2026-12-04 — Automatic visual planner
+- Added deterministic topic-aware scene selection to custom-script conversion; manual hints retain priority.
+- Initial scene families: road/traffic and driving hazards, water cycle, plant growth, tokenization, input-process-output flows; conservative picture fallback otherwise.
+- Rules-based first version; pending syntax/episode validation and representative planner tests. No render is claimed yet.
+
+
+## 2026-12-16 — Unified CurioKids publishing time
+
+- [x] Changed future CurioKids YouTube Shorts and weekly long-form uploads to schedule for **03:00 IST (UTC+5:30)**.
+- [x] Applied the same fixed slot to English, Hindi, Spanish and automatic trend Shorts.
+- [x] Updated workflow environment configuration and scheduler defaults. The five-minute window `03:00-03:05` is treated as a single fixed 03:00 slot.
+- [x] Moved the weekly long-video render to Friday 18:00 IST so its Saturday publication remains at 03:00 IST.
+- [x] Updated README, setup, configuration, trend and channel-reference documentation.
+- [x] Added regression tests in `tests/test_publish_schedule.py` for language consistency, exact 03:00 scheduling and next-day rollover.
+- [x] CI passed: [publish schedule tests run #1](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49842424719) — scheduler syntax check and all fixed-03:00 regression tests succeeded.
+- [ ] First real scheduled upload verification remains pending.
+- Existing YouTube scheduled videos are unchanged. Manual “publish now” remains an explicit override.
+
+
+## 2026-12-16 — Expanded CurioKids analytics diagnostics
+
+- [x] Extended the existing read-only YouTube Analytics collector rather than creating a second pipeline.
+- [x] Added daily channel trend report, YouTube creator-content-type comparison, subscribed vs. unsubscribed viewer breakdown and per-video audience-retention curves.
+- [x] Retention queries are bounded to the top 20 videos by views by default (ANALYTICS_RETENTION_VIDEO_LIMIT), because the API requires one video per retention request.
+- [x] Added detailed_analytics.json and detailed_analytics.md; the Markdown growth brief now includes country and detailed diagnostics when present.
+- [x] Documented API/reporting limitations: thumbnail impressions/CTR, Shorts viewed-vs-swiped-away, new-vs-returning viewers and audience-online heatmap are not represented as if they were available from these targeted API calls.
+- [ ] Validate the expanded workflow run after the latest commits; inspect report outputs and confirm optional report errors are handled without breaking core collection.
+- [ ] If long-term history is required, replace best-effort Actions cache with durable storage or retain downloaded artifacts outside the 90-day GitHub Actions retention window.
+
+
+## 2026-12-16 — Detailed analytics pipeline wiring and report expansion
+
+- [x] Confirmed a concrete defect on `main`: detailed-report functions existed but `main()` never called `write_detailed_reports()`, so the advertised JSON/Markdown diagnostics were not included in the collection artifact.
+- [x] Wired detailed report generation into every successful core collection. Optional diagnostics remain isolated: a failure is logged and does not discard the core CSV/SQLite collection.
+- [x] Added traffic-source and device-type breakdowns; retained daily trends, content-type, subscribed-status, country/language and per-video retention reports.
+- [x] Corrected the retention query to use the documented `audienceWatchRatio` and `relativeRetentionPerformance` metrics only. The previous extra retention metric names were not part of the documented audience-retention query.
+- [x] Made the retention limit configurable through `--retention-limit` / `ANALYTICS_RETENTION_VIDEO_LIMIT` (workflow default: 20).
+- [x] Added report-availability status so a successful empty dataset is not confused with an API error. Clarified that country-report video-ID scope is not the same as per-video rows with views.
+- [x] Added tests for the actual `main()` report-generation call, retention-limit propagation and retention metric names.
+- [x] Updated `docs/ANALYTICS.md` with the report contents, scope caveats and official API references.
+- [ ] GitHub Actions validation pending: analytics workflow run #118 (run ID `49850823947`) was created by the code push. Inspect test and collection results before declaring the fix validated.
+- [ ] After successful collection, inspect the new artifact to confirm `detailed_analytics.json` and `detailed_analytics.md` contain live API results and record any unavailable report combinations. Do not infer CTR, Shorts viewed-vs-swiped, new-vs-returning or audience-online data.
+- Guardrails: read-only analytics only; no uploads, schedules, publishing behaviour, episode state or AInation changes.
+
+
+### 2026-12-16 follow-up — live API compatibility finding
+
+- [x] Inspected the first live detailed artifact (#118). The collector now produced JSON/Markdown, and live traffic-source, device, subscribed-status, content-type and all 20 requested retention curves were returned.
+- [x] Found one remaining issue from live data: the combined daily trend query was rejected by YouTube Analytics with HTTP 400, while other independent reports succeeded.
+- [x] Split daily playback, subscriber changes and unique-viewer metrics into separate API requests; this isolates unsupported metric combinations instead of losing all daily data.
+- [x] Added a regression test for the split requests and enriched retention rows with episode metadata titles when available.
+- [ ] Follow-up workflow run triggered by the latest code/test push; verify daily datasets and inspect the next artifact before marking daily trends validated.
+
+
+### 2026-12-16 — Follow-up live validation completed
+
+- [x] Analytics workflow run #120 succeeded: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649
+- [x] All 23 repository tests passed, including the new daily-metric split test and main-flow integration test.
+- [x] Live collection succeeded for 2026-11-16 through 2026-12-13: 75 per-video rows; growth brief built with 98.7% metadata mapping coverage.
+- [x] Detailed JSON and Markdown were written and included in artifact `youtube-analytics-120` (artifact ID `17024692698`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649/artifacts/17024692698
+- [ ] Inspect the contents of artifact #120 to confirm daily playback, subscriber and unique-viewer datasets are populated and check report-level availability. The first artifact #118 had all 20 requested retention curves, plus traffic source/device/subscribed-status/content-type reports; its combined daily query failed and was split in this follow-up.
+- Data analysis is currently unavailable, so a deeper numerical interpretation of the latest ZIP is not complete yet. Do not claim the #120 report contents were inspected until that review is performed.
+
+
+## 2026-12-16 — Remaining analytics coverage: Reporting API bulk reports
+
+- [x] Added optional YouTube Reporting API client using the existing least-privilege `yt-analytics.readonly` scope.
+- [x] Added persistent job provisioning/reuse for `channel_reach_basic_a1` (per-video/day thumbnail impressions + CTR) and `channel_demographics_a1` (age/gender distribution).
+- [x] Added daily report retrieval, raw CSV retention and normalized JSON output in `reporting_bulk_analytics.json`.
+- [x] Added Pacific Time report-day filtering because Reporting API daily periods are Pacific-time based.
+- [ ] Enable YouTube Reporting API in the Google Cloud project if it is not already enabled; first report can take up to 24 hours after job creation.
+- [ ] Verify live bulk reports in the next successful workflow artifact; initial job creation is not evidence that data has arrived.
+- [ ] Shorts viewed-vs-swiped-away, audience-online heatmap, and new/casual/regular viewer segments still require Studio exports; do not infer these from other metrics.
+- Guardrails: read-only; no publishing, schedule, upload or AInation changes.
+
+
+### 2026-12-16 — Studio export importer and live run #123 review
+
+- [x] Inspected run #123 logs: all 23 tests passed; live collector returned 75 video rows for 2026-11-16 through 2026-12-13; growth brief reported 98.7% metadata mapping coverage.
+- [x] Confirmed both Reporting API jobs exist, but run #123 had **0 reach report files / 0 reach rows and 0 demographic report files / 0 demographic rows**. No impression, CTR or demographic values are yet validated.
+- [x] Added a local CSV/JSON importer for Shorts viewed-vs-swiped, new/casual/regular viewer segments and audience-online heatmap exports; preserves source labels, records warnings and does not infer missing values.
+- [x] Integrated optional \`STUDIO_EXPORT_DIR\` into the standard collector and added importer regression tests.
+- [ ] Run CI on these latest importer commits and verify the new tests.
+- [ ] Inspect downloaded artifact #123 contents when data-analysis capability is available; logs show successful artifact creation and report-generation counts, but no detailed row-by-row artifact review is recorded.
+- [ ] Obtain actual Studio exports from the channel owner; import and validate them. Heatmap needs structured tabular data or JSON if Studio does not offer a downloadable table.
+- [ ] Recheck Reporting API output after the first daily report generation window; current run only proves job availability, not report data availability.
+- Read-only guardrail remains: no uploads, publishing, schedule changes, or AInation work.
+
+
+- [x] Studio importer unit tests passed in Actions run #124: 26 tests total, including CSV alias handling, viewer segments, heatmap rows and missing-folder behavior.
+- [x] Added a collector-level regression test for passing \`--studio-export-dir\` through to the importer.
+- [x] Final integrated Actions run #126 succeeded: 27 tests passed, including the collector-level Studio import test.
+
+- [x] Integrated collector run #125 completed successfully on commit \`83554b0\`; its test step passed (26 tests), live collection returned 75 video rows, and growth brief built. Reporting API still returned 0 reach and 0 demographic rows.
+- [ ] Final run #126 includes the additional collector-level Studio import test; queued behind #125 at last check.
+
+
+### Final validation — 2026-12-16
+
+- [x] Latest Actions run #126 succeeded: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453
+- [x] All 27 tests passed, including the end-to-end optional Studio export import path.
+- [x] Live collection completed for 2026-11-16 through 2026-12-13: 75 per-video rows; growth brief generated with 98.7% metadata coverage.
+- [x] Artifact #126 uploaded (ID \`17028510971\`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453/artifacts/17028510971
+- [ ] Reporting API reach and demographics jobs are provisioned but still returned 0 daily reports/rows in run #126. Wait for YouTube's report generation and check later scheduled runs.
+- [ ] Actual Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer values require the channel owner's Studio exports. The importer is implemented and tested; no real Studio export files were supplied in this run.
+- [ ] Detailed ZIP contents for artifact #126 still need a separate content-level review. Workflow logs validate successful collection and file upload, not every report value.
+
+
+## 2026-12-24 — CurioKids inventions expansion and mixed release queue
+
+- [x] Audited the current catalogue and state: 99 existing episode JSON files; 28 current episode files are marked uploaded; 71 existing ready episodes remain pending. The legacy ep001 upload record has no current episode file and is not counted as a current catalogue item.
+- [x] Added 22 new ready episodes, ep113–ep134, across inventions/inventors (electricity, practical light bulb, telephone, powered airplane, Nikola Tesla, James Watt, A.P.J. Abdul Kalam, mobile phone, AI, printing press, wheel, Louis Braille, Marie Curie, traffic signals) and useful everyday topics (solar panels, bridges, clean water, seat belts, compass, recycling, GPS, password safety).
+- [x] Scripts use careful attribution: electricity is a natural phenomenon; several people contributed to practical bulbs and telephones; Watt improved steam engines; Kalam worked with teams; AI has no single inventor; printing existed earlier in Asia; the wheel's inventor is unknown.
+- [x] Added a deterministic seeded mixed order for all 121 ready episodes. Current snapshot leaves 93 pending English episodes (71 existing + 22 new) and intersperses new IDs throughout the old catalogue.
+- [x] Wired the same sorter into `pipeline/daily.py` and `pipeline/art_queue.py`; category and long-form queues retain their prior ordering. Added `pipeline/shuffle_episode_queue.py`, `episodes/QUEUE.md`, and `tests/test_episode_queue.py`.
+- [ ] CI status not yet checked after the final queue commit; run the full episode validator and tests.
+- [ ] Render-only dry run and human review of a new episode remain pending. No upload or production workflow was manually dispatched.
+- Branch: `feature/kids-inventions-mixed-queue`; latest implementation commit before this documentation update: `f77341e85af6b208b82acd2f9f68cdf4e27f7cce`.
+
+
+- [x] Added `.github/workflows/episode-validation.yml` for episode JSON validation, Python compilation and repository unit tests. Replaced joined emoji that the validator rejects, and aligned the queue regression test with the FNV-1a implementation.
+- [x] Opened draft PR #54 for review; no merge or production publish.
+
+
+## 2026-12-24 — CI and queue validation follow-up
+
+- [x] Fixed `pipeline/daily.py` import so it works both as a package import in unit tests and as a directly executed script.
+- [x] GitHub Actions passed on PR #54 latest tested head `cfdbf5e`: publish schedule tests, episode/queue validation (all episode JSON files), Python compilation, repository unit tests, visual scene checks, automatic visual planner checks and growth tests.
+- [x] Verified the 121-entry queue snapshot matches the FNV-1a sorter and the live catalogue; 93 episodes remain pending (71 existing + 22 new).
+- [ ] Safe render-only dry run for a new episode and human review remain pending. No video was rendered or uploaded by this task.
+- Draft PR #54 remains open and unmerged: https://github.com/ambujkhanna/The-CurioKids-Club/pull/54
+
+
+## 2026-12-24 — Folder, queue and UTF-8 safety audit
+
+- [x] Audited branch tree: all 121 episode JSON files are exactly under `episodes/epNNN-slug/episode.json`; no misplaced files or duplicate IDs.
+- [x] Verified `queue_order.json` contains all 121 catalogue IDs exactly once and matches the deterministic FNV-1a sort; 28 current-catalogue episodes are uploaded and 93 remain pending. `ep001` is a stale uploaded state record without a current episode folder and is excluded from the queue.
+- [x] Hardened `pipeline/episode_engine.py` and `pipeline/tts.py` to open episode JSON with explicit UTF-8 encoding.
+- [x] Earlier tested implementation commit passed the episode validator, publishing schedule tests, visual scene checks, automatic visual planner checks and growth tests. The latest UTF-8 hardening commits still need fresh CI confirmation.
+- [ ] Safe render-only dry run and visual/audio review remain pending; CI does not prove final emoji glyph rendering or spoken-audio quality.
+- [ ] New episodes currently have English JSON only; add `hi.json` and `es.json` before they can enter Hindi/Spanish release queues.
+
+
+## 2026-12-24 — Invention episode visual corrections
+
+- [x] Added pinned Wikimedia Commons historical portraits to ep113 (Franklin, Volta, Faraday) and ep114 (Swan, Edison, Latimer), with per-image source, creator and public-domain metadata in the episode JSON.
+- [x] Changed `pipeline/stock.py` so `STOCK=off` still permits only explicitly pinned `photo` boards; unpinned/general photo search remains off. A failed pinned portrait does not silently substitute a different search result.
+- [x] Added original SVG illustrations for a recognisable LED bulb and an incandescent carbon-filament cutaway under `assets/img/cc-0/Custom/CurioKids/`; indexed them and added correct attribution handling in `pipeline/images.py`.
+- [ ] Portrait source downloads, visual rendering and metadata credits still require a fresh render-only run.
+- [ ] Confirm the new SVG illustrations render correctly through Skia in a fresh dry-run MP4.
+- [ ] No upload, publish, merge or production workflow was triggered.
+
+
+## 2026-12-24 — Documentation and visual verification status refresh
+
+- [x] Rechecked ep113 and ep114 episode JSON on `feature/kids-inventions-mixed-queue`: six portrait boards include pinned source URLs, creator, licence, landing page and captions; cue checks passed.
+- [x] Rechecked the original LED-bulb and carbon-filament SVG files and the `assets/IMAGE_INDEX.txt` entries; ep114 references both illustrations.
+- [x] Confirmed PR #54 remains open and unmerged at `934855ff69888c588b4d6859906c68e683eb4deb`.
+- [ ] Current Actions run #51546590841 is still in progress. Its job is `render-and-upload` and its step is explicitly “Render, QC, upload”; it is not safe to describe it as render-only. Inspect the workflow inputs and final logs/outcome before deciding whether another run is needed.
+- [ ] Inspect actual MP4s and thumbnails to confirm the portraits and SVG artwork rendered, and verify attribution in the generated description.
+- No merge was performed in this documentation refresh. Do not trigger another render/upload until run #51546590841 is understood.
+
+### Documentation timestamp and conflict-prevention policy — 2026-12-24T14:13:28+05:30
+
+## Documentation update policy (adopted 2026-12-24T14:13:28+05:30)
+
+- Every documentation/progress/handoff change must carry an explicit timestamp in ISO 8601 format with timezone (use India Standard Time, `+05:30`, for this project).
+- Use the full timestamp format `YYYY-MM-DDTHH:mm:ss+05:30`; do not use a date-only label when recording a work event or status change.
+- Treat progress and handoff history as append-only: add a new timestamped entry instead of silently rewriting or deleting earlier history. Correct an earlier entry only when necessary, and record the correction in a new timestamped note.
+- For task lists, update the relevant checkbox/status and add a timestamped change note in the same commit. Keep one canonical status per task and link back to the dated history when details are extensive.
+- Before editing, fetch the latest branch version and its file SHA. Commit documentation updates against that latest version; if the branch advances or a SHA conflict occurs, refetch and reapply rather than overwriting another update.
+- Keep `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` aligned in the same change: same timestamp, branch/PR, completed work, outstanding verification and publish/merge safety status.
+
+
+- [x] Added the timestamped documentation policy to all three project tracking documents.
+- [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.
