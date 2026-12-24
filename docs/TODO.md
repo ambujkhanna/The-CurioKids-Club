@@ -37,6 +37,6 @@ Branch: `feature/kids-inventions-mixed-queue`
 - [x] Correct common invention-history misconceptions in scripts (electricity was not invented; bulb/telephone work had multiple contributors; Watt improved an existing steam engine; AI has no single inventor; wheel inventor unknown).
 - [x] Replace the ID-block release order with a deterministic mixed queue shared by daily publishing and weekly art planning.
 - [x] Add queue regeneration script, live pending queue report and regression tests.
-- [ ] Confirm CI and run the episode validator across all episode JSON files.
+- [x] Confirm CI and run the episode validator across all episode JSON files (all checks passed on latest tested head).
 - [ ] Trigger a safe render-only dry run and inspect a new invention episode before merge.
 - [ ] Review queue order and merge only after validation; no production publishing was triggered by this branch.

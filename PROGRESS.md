@@ -257,3 +257,12 @@
 
 - [x] Added `.github/workflows/episode-validation.yml` for episode JSON validation, Python compilation and repository unit tests. Replaced joined emoji that the validator rejects, and aligned the queue regression test with the FNV-1a implementation.
 - [x] Opened draft PR #54 for review; no merge or production publish.
+
+
+## 2026-12-24 — CI and queue validation follow-up
+
+- [x] Fixed `pipeline/daily.py` import so it works both as a package import in unit tests and as a directly executed script.
+- [x] GitHub Actions passed on PR #54 latest tested head `cfdbf5e`: publish schedule tests, episode/queue validation (all episode JSON files), Python compilation, repository unit tests, visual scene checks, automatic visual planner checks and growth tests.
+- [x] Verified the 121-entry queue snapshot matches the FNV-1a sorter and the live catalogue; 93 episodes remain pending (71 existing + 22 new).
+- [ ] Safe render-only dry run for a new episode and human review remain pending. No video was rendered or uploaded by this task.
+- Draft PR #54 remains open and unmerged: https://github.com/ambujkhanna/The-CurioKids-Club/pull/54
