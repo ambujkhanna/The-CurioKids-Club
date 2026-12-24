@@ -1,8 +1,7 @@
 """Inline EN/HI/ES language badges for CurioKids thumbnails."""
 import os
-import skia
 
-LABELS = {"en": "ENGLISH", "hi": "\u0939\u093f\u0928\u094d\u0926\u0940", "es": "ESPAÑOL"}
+LABELS = {"en": "ENGLISH", "hi": "हिन्दी", "es": "ESPAÑOL"}
 COLORS = {"en": "#1769AA", "hi": "#E87516", "es": "#16865A"}
 
 def label_for(lang=None):
@@ -10,6 +9,10 @@ def label_for(lang=None):
     return LABELS.get(key, LABELS["en"])
 
 def draw(c, K, lang, cx, cy, scale=1.0):
+    # Keep non-rendering callers (for example label-selection tests) independent
+    # of Skia's native graphics libraries. Production rendering still imports it.
+    import skia
+
     key = (lang or os.environ.get("THUMB_LANG") or "en").lower()
     label, size = label_for(key), 36 * scale
     font = skia.Font(K.FONT_XB, size)

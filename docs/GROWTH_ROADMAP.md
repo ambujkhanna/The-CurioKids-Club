@@ -1,5 +1,6 @@
 # CurioKids Club — channel growth roadmap
 
+**Status:** implemented on the shared feature branch; analytics artifacts and CI validated. Reach API enablement and render-only visual checks remain pending.  
 **Status:** approved planning baseline; implementation not yet validated.  
 **Updated:** 2026-11-25  
 **Scope:** The CurioKids Club only. This plan deliberately keeps kids-specific language, audience-safety and creative requirements out of AInation's plan.
@@ -28,6 +29,9 @@ Family-friendly, accurate, curiosity-led learning with Leo and Mia. Science, nat
 
 ### 3. Multilingual strategy — CurioKids-specific
 - Current language footprint includes English, Hindi and Spanish Shorts. Keep the existing language-specific production rules and playlists intact.
+- Focus future market-specific production on one primary language per country: Hindi for India, English for the United States, Indonesian for Indonesia, Portuguese for Brazil, Spanish for Mexico, Japanese for Japan, German for Germany, Vietnamese for Vietnam, Filipino/Tagalog for the Philippines and Turkish for Turkey.
+- India is Hindi-only for new market targeting: do not create Tamil, Telugu or Bengali videos. Do not add secondary/regional-language variants in other markets merely because those languages are spoken there.
+- Review audience-by-country and language-version performance before adding any language or expanding translation scope; explicit owner approval is required.
 - Review audience-by-country and language-version performance before adding any language or expanding translation scope.
 - Evaluate YouTube multi-language audio on a single upload as an option, but first verify channel/format eligibility, availability in Studio, dubbing quality, translated metadata and how it coexists with the current separate-language uploads/playlists.
 - Do not automatically migrate or duplicate content. Compare reach, watch behaviour and operational cost for the current setup versus a controlled pilot.
@@ -100,3 +104,34 @@ Family-friendly, accurate, curiosity-led learning with Leo and Mia. Science, nat
 - No new visual default until the owner reviews mobile-size rendered output.
 - No automatic changes to published videos or production schedules.
 - First deliverable is a data-quality-aware growth report; later implementation can add metrics and checks incrementally.
+
+
+## Analytics implementation update — 2026-11-25
+
+- Country reports include supported engaged-view and subscriber metrics and are grouped by published language version. The market-opportunity report ranks target countries by actual returned views and distinguishes localized-language evidence from all-language country totals.
+- The owner language policy is enforced in recommendations: India = Hindi only (no Tamil, Telugu or Bengali); CurioKids retains existing English/Hindi/Spanish; AInation remains English-only.
+- The analytics collector now preserves publish timestamps from episode state (scheduled publish time preferred; upload time is a fallback), produces complete 7/14/28-day age-matched cohorts for the top 20 videos, and requests audience-retention curves for the top 10 videos.
+- A YouTube Reporting API Reach Basic collector captures thumbnail impressions and CTR. The workflow ensures a daily Reach Basic job exists; reports may take up to 24 hours after job creation to appear.
+- CI has passed for the analytics, market-opportunity and Reach API parsing tests. Fresh artifact/runtime verification is tracked separately; render-only video checks remain owner validation tasks.
+
+
+## Fresh data checkpoint — 2026-11-25
+
+The first live feature-branch analytics artifacts were generated for 2026-10-26 to 2026-11-22. CurioKids returned 25 per-video rows (3,247 views; 1,559 engaged views); AInation returned 28 rows (1,100 views; 443 engaged views). Country reports, review-only playlist plans, retention curves and age cohorts were generated. Country metrics cover returned rows only and may be anonymized; they are not a full-global denominator. The Reach Basic Reporting API is currently disabled in the shared Google Cloud project 702229494667, so thumbnail impressions/CTR remain blocked until the owner enables that API. See the audit for the data observations and exact run links.
+
+
+## Topic-level performance implementation — 2026-11-25
+
+Growth briefs now group analytics by the channel-specific topic taxonomy and format (Shorts vs long-form), including video count, views, engaged views, engaged-view rate, weighted average viewed percentage and subscribers per 1,000 views. A video may match more than one topic; unmatched titles remain manual review and are not guessed. If Reach Basic is available, the same brief adds long-form thumbnail impressions and CTR for packaging review; Shorts-feed swipe behaviour is never inferred from CTR.
+
+
+## Related Video recommendations — 2026-11-25
+
+The growth brief now generates conservative Short-to-long-form candidates using shared title terms, matching topic tags and a same-spoken-language guard. These are advisory only. Latest artifacts contain 1 CurioKids candidate and 3 AInation candidates. The owner must confirm that each long-form video is genuinely the same lesson before adding a Related Video in Studio. No links were changed automatically.
+
+## Remaining owner-led growth work
+
+- Review playlist assignment previews and decide whether to create/update live playlists; the current planner is intentionally review-only.
+- Validate the actual publish timestamps in episode state against YouTube before treating age-matched cohorts as authoritative.
+- Review Instagram profile bios, channel links and link-in-bio CTAs; no profile mutation is automated.
+- Run controlled creative experiments (opening hook/first frame/visual sequence/loop) and evaluate matched-age retention. No scripts or published assets are automatically changed.

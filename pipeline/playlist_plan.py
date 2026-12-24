@@ -17,11 +17,11 @@ KIDS = (ROOT / "library").exists() or "curio" in ROOT.name.lower()
 
 if KIDS:
     TOPICS = {
-        "Space & Universe": {"space", "moon", "sun", "star", "planet", "mars", "galaxy", "astronaut", "rocket", "eclipse", "comet", "earth"},
+        "Space & Universe": {"space", "moon", "sun", "star", "planet", "planets", "solar", "mars", "galaxy", "astronaut", "rocket", "eclipse", "comet", "earth"},
         "Nature & Plants": {"plant", "plants", "tree", "trees", "seed", "seeds", "leaf", "leaves", "flower", "flowers", "soil", "garden", "photosynthesis"},
-        "Animals": {"animal", "animals", "cat", "cats", "dog", "dogs", "bee", "bees", "bird", "birds", "fish", "whale", "shark", "dinosaur", "butterfly", "frog", "elephant", "lion"},
-        "Human Body": {"body", "brain", "heart", "blood", "bone", "bones", "teeth", "tooth", "eye", "eyes", "ear", "ears", "skin", "muscle", "sleep", "stomach", "lungs"},
-        "Everyday Science & Discoveries": {"science", "magnet", "magnets", "shadow", "shadows", "light", "sound", "water", "rain", "rainbow", "cloud", "clouds", "gravity", "energy", "electricity", "experiment", "experiments", "metal", "ice"},
+        "Animals": {"animal", "animals", "cat", "cats", "dog", "dogs", "bee", "bees", "bird", "birds", "fish", "whale", "shark", "dinosaur", "butterfly", "frog", "elephant", "lion", "octopus", "zebra", "stripe", "stripes"},
+        "Human Body": {"body", "brain", "heart", "blood", "bone", "bones", "teeth", "tooth", "eye", "eyes", "ear", "ears", "skin", "muscle", "sleep", "stomach", "lungs", "blink", "blinking", "eyelid", "eyelids"},
+        "Everyday Science & Discoveries": {"science", "magnet", "magnets", "shadow", "shadows", "light", "sound", "water", "rain", "rainbow", "cloud", "clouds", "gravity", "energy", "electricity", "experiment", "experiments", "metal", "ice", "sky", "blue", "color", "colour"},
     }
     LANGUAGE = {"default": "English", "trend": "English", "script": "English", "hi": "Hindi", "es": "Spanish"}
 else:
@@ -35,12 +35,24 @@ else:
     }
     LANGUAGE = {"default": "English", "en": "English", "hi": "Hindi", "es": "Spanish", "trend": "English", "script": "English"}
 
+def classify_topics(title: str) -> list[str]:
+    """Return deterministic topic matches; an empty list means manual review, never a guessed category."""
+    normalized = (title or "").lower()
+    # Brand/product phrases must not be classified from ambiguous words such as "galaxy" or "code".
+    if KIDS and "samsung galaxy" in normalized:
+        return []
+    if not KIDS and "microsoft rewards" in normalized and "redeem code" in normalized:
+        return []
+    words = set(__import__("re").findall(r"[a-z0-9]+", normalized))
+    return [name for name, terms in TOPICS.items() if words & terms]
+
+
 def assignments(meta: dict[str, dict[str, str]]) -> list[dict[str, str]]:
     out = []
     for video_id, item in sorted(meta.items()):
         title = item.get("title", "").strip()
+        matched = classify_topics(title)
         words = set(__import__("re").findall(r"[a-z0-9]+", title.lower()))
-        matched = [name for name, terms in TOPICS.items() if words & terms]
         language = LANGUAGE.get(item.get("language", "default"))
         playlists = matched[:]
         if language:

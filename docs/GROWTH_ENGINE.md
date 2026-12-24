@@ -41,6 +41,11 @@ python pipeline/growth.py --csv out/analytics/<report>.csv --channel-key CHANNEL
 - Dated validation notes are kept in `docs/GROWTH_ENGINE_LOG.md`; status changes go to the channel handoff's change log.
 
 
+## Shared channel growth roadmap and audit (2026-11-25)
+
+See [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) for channel-specific priorities and [`docs/GROWTH_AUDIT_2026-11-25.md`](GROWTH_AUDIT_2026-11-25.md) for the latest shared analytics baseline, playlist inventory preview and API metric-gap audit.
+
+The growth brief remains advisory. Topic-fit filtering and review-only playlist planning do not modify episode queues, live playlists, metadata or publishing. Fresh analytics collection, planner taxonomy refinement, CI and render-only workflow validation remain pending.
 ## Editorial topic gate and playlist model (2026-11-25)
 
 Search/radar output is a discovery input only. Before a topic enters a recommendation or episode backlog, it must clearly fit one of CurioKids' five pillars (Space & Universe; Nature & Plants; Animals; Human Body; Everyday Science & Discoveries), suit child/parent/teacher curiosity learning, and be explainable accurately in the Leo/Mia format. Reject unrelated finance/market stories (such as gold-price movements), general news, gossip and off-pillar trends; do not invent an educational angle to justify them. Search volume never overrides channel fit.
