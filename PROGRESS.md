@@ -516,3 +516,13 @@
 - Remaining merge gates: (1) obtain the ten isolated preview renders using the documented safe workflow inputs; (2) verify all ten artifacts match the intended episode and current source revisions; (3) extract and review representative frames for relevance, scene variety, text legibility, character/person presence, transitions and narration alignment; (4) record findings and any required fixes in this repository's docs with a fresh timestamp; (5) run required CI and review the final PR diff.
 - Estimate: after the ten renders are available, allow approximately 1–2 working days for artifact inspection, frame review, fixes and regression checks. If a substantive renderer defect is found, add time based on its scope. No fixed calendar merge date is promised before render evidence exists.
 - No merge, production publish, live-channel change or credential change has been performed. Owner approval remains required.
+
+
+## 2026-12-24T18:16:05+05:30 — Current merge-readiness checkpoint (PR #60)
+
+- PR is open, GitHub reports mergeable=true, and branch is 0 commits behind main.
+- CI: Language badge checks run 51585049753 passed, including the test job.
+- Initiative is not complete: the five selected episode MP4s, artifact-to-manifest verification, frame/contact-sheet extraction and visual observations remain outstanding.
+- Remaining gates: obtain the five isolated render previews; verify episode and source revision; extract/review frames for relevance, variety, legibility, character/person presence, transitions and narration alignment; document findings and fixes; run final CI and review the diff.
+- Estimate after renders are available: approximately 1–2 working days for inspection, fixes and regression checks. A substantive renderer defect may extend this. No fixed merge date before evidence exists.
+- No merge, publish, live-channel change or credential change. Owner approval remains required.
