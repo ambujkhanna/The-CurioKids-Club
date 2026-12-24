@@ -1,0 +1,144 @@
+{
+  "id": "ep132",
+  "slug": "what-happens-to-recycling",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "garden",
+  "title": "What Happens to Recycling? ♻️ For Kids",
+  "cover_text": "USE IT AGAIN!",
+  "description": "Mia, what happens after we put something in recycling? Recycling turns some used materials into new things instead of throwing them away. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "what happens to recycling  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🗑️",
+    "right": "♻️"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, what happens after we put something in recycling?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🗑️",
+          "label": "Used"
+        },
+        "right": {
+          "icon": "♻️",
+          "label": "New"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Recycling turns some used materials into new things instead of throwing them away.",
+      "punch": "recycling",
+      "board": {
+        "type": "big",
+        "icon": "♻️",
+        "text": "Used to new",
+        "cue": "recycling"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "People sort paper, metal, glass and some plastics; factories process them; makers use the materials again.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🗂️",
+            "label": "Sort",
+            "cue": "sort"
+          },
+          {
+            "icon": "🏭",
+            "label": "Factories",
+            "cue": "factories"
+          },
+          {
+            "icon": "🛠️",
+            "label": "Make again",
+            "cue": "makers"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Not every item can go in every bin, so follow the recycling rules where you live."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Old paper can be pulped and made into new paper products.",
+      "board": {
+        "type": "big",
+        "icon": "♻️",
+        "text": "Make it again",
+        "cue": "paper"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "We sort materials; factories process them; makers use them again.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Sort",
+            "icon": "🗂️",
+            "cue": "sort"
+          },
+          {
+            "text": "Materials",
+            "icon": "📦",
+            "cue": "materials"
+          },
+          {
+            "text": "New things",
+            "icon": "✨",
+            "cue": "again"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, what happens after we put something in recycling?"
+    }
+  ]
+}
