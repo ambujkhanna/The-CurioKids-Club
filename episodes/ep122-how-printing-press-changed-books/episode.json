@@ -1,0 +1,144 @@
+{
+  "id": "ep122",
+  "slug": "how-printing-press-changed-books",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "reading_nook",
+  "title": "How Did the Printing Press Change Books? 📚 For Kids",
+  "cover_text": "PRINT IT!",
+  "description": "Mia, who helped make books easier to print? Johannes Gutenberg made movable-type printing practical in Europe around the 1400s. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "how did the printing press change books  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "✍️",
+    "right": "📚"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who helped make books easier to print?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "✍️",
+          "label": "Letters"
+        },
+        "right": {
+          "icon": "📚",
+          "label": "Books"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Johannes Gutenberg made movable-type printing practical in Europe around the 1400s.",
+      "punch": "Gutenberg",
+      "board": {
+        "type": "big",
+        "icon": "📚",
+        "text": "Gutenberg's press",
+        "cue": "Gutenberg"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Workers arrange metal letters, add ink, and press paper against the type to print a page.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🔠",
+            "label": "Letters",
+            "cue": "letters"
+          },
+          {
+            "icon": "🖋️",
+            "label": "Ink",
+            "cue": "ink"
+          },
+          {
+            "icon": "📄",
+            "label": "Paper",
+            "cue": "paper"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Printing with blocks existed earlier in Asia. Gutenberg's press helped books spread more quickly in Europe."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A printed book can share the same story with many readers.",
+      "board": {
+        "type": "big",
+        "icon": "📚",
+        "text": "Books for many",
+        "cue": "book"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Letters make words; a press prints pages; books share ideas.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Letters",
+            "icon": "🔠",
+            "cue": "letters"
+          },
+          {
+            "text": "Press",
+            "icon": "🖨️",
+            "cue": "press"
+          },
+          {
+            "text": "Books",
+            "icon": "📚",
+            "cue": "books"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who helped make books easier to print?"
+    }
+  ]
+}
