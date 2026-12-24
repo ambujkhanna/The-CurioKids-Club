@@ -69,7 +69,7 @@
         "title": "How it works",
         "items": [
           {
-            "icon": "🧑‍🔬",
+            "icon": "🔬",
             "label": "Becquerel",
             "cue": "Becquerel"
           },
@@ -116,7 +116,7 @@
         "rows": [
           {
             "text": "Becquerel",
-            "icon": "🧑‍🔬",
+            "icon": "🔬",
             "cue": "Becquerel"
           },
           {

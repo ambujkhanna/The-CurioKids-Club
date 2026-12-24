@@ -1,0 +1,41 @@
+name: CurioKids episode and queue validation
+
+on:
+  pull_request:
+    paths:
+      - "episodes/**"
+      - "pipeline/daily.py"
+      - "pipeline/art_queue.py"
+      - "pipeline/episode_queue.py"
+      - "pipeline/shuffle_episode_queue.py"
+      - "pipeline/validate_episode.py"
+      - "tests/**"
+  push:
+    branches: [main]
+    paths:
+      - "episodes/**"
+      - "pipeline/daily.py"
+      - "pipeline/art_queue.py"
+      - "pipeline/episode_queue.py"
+      - "pipeline/shuffle_episode_queue.py"
+      - "pipeline/validate_episode.py"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate every episode JSON
+        run: python pipeline/validate_episode.py episodes/*/episode.json
+      - name: Compile queue and publishing modules
+        run: python -m py_compile pipeline/daily.py pipeline/art_queue.py pipeline/episode_queue.py pipeline/shuffle_episode_queue.py
+      - name: Run repository unit tests
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -v

@@ -1,4 +1,4 @@
-import hashlib, json, os, sys, tempfile, unittest
+import json, os, sys, tempfile, unittest
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.join(ROOT,"pipeline"))
 from episode_queue import sort_episodes
 class EpisodeQueueTests(unittest.TestCase):
@@ -8,7 +8,11 @@ class EpisodeQueueTests(unittest.TestCase):
    json.dump({"version":1,"seed":seed,"order":["ep002"]},open(os.path.join(folder,"queue_order.json"),"w"))
    eps=[{"id":"ep002","order":99},{"id":"ep003","order":1},{"id":"ep113"}]
    got=[e["id"] for e in sort_episodes(eps,root,folder)]
-   self.assertEqual(got,sorted(["ep002","ep003","ep113"],key=lambda x:hashlib.sha256(f"{seed}:{x}".encode()).hexdigest()))
+   def rank(eid):
+    h=2166136261
+    for byte in f"{seed}:{eid}".encode():h=((h^byte)*16777619)&0xffffffff
+    return h
+   self.assertEqual(got,sorted(["ep002","ep003","ep113"],key=lambda x:(rank(x),x)))
  def test_other_queues_keep_legacy_order(self):
   with tempfile.TemporaryDirectory() as root:
    folder=os.path.join(root,"library","science");os.makedirs(os.path.join(root,"episodes"))
