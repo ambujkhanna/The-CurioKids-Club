@@ -80,19 +80,6 @@
       "who": "MIA",
       "text": "First a root grows down to drink water. Then a little shoot pushes up toward the light.",
       "board": {
-        "type": "plant_growth",
-        "title": "Sprouting",
-        "items": [
-          {
-            "label": "Seed",
-            "cue": "first"
-          },
-          {
-            "label": "Root grows down",
-            "cue": "root"
-          },
-          {
-            "label": "Shoot pushes up",
         "type": "blender",
         "assets": [
           {
@@ -102,10 +89,6 @@
           {
             "file": "03_shoot_reaches.png",
             "cue": "shoot"
-          },
-          {
-            "label": "Toward the light",
-            "cue": "light"
           }
         ]
       }
@@ -134,18 +117,6 @@
       "who": "MIA",
       "text": "Bit by bit, year after year! The stem gets thick and woody and becomes a trunk.",
       "board": {
-        "type": "transform",
-        "title": "Year after year",
-        "from": {
-          "icon": "🌱",
-          "label": "A little stem",
-          "cue": "stem"
-        },
-        "to": {
-          "icon": "🪵",
-          "label": "A woody trunk",
-          "cue": "trunk"
-        }
         "type": "blender",
         "asset": "04_growth_stages.png"
       }
@@ -201,7 +172,6 @@
       "who": "MIA",
       "text": "You got it! Ask a grown-up to subscribe to The Curio Kids Club for more wonders, and share this with a friend! And next time someone asks... how does a tiny seed grow into a tree?"
     }
-  ]
   ],
   "visual": {
     "style": "garden",
