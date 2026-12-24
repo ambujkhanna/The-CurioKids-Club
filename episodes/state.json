@@ -1586,6 +1586,18 @@
       "duration_s": 57.71,
       "status": "rendered",
       "note": "dry run"
+    },
+    "ep049": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.991,
+        "ok": true
+      },
+      "title": "Shapes All Around Me \ud83d\udd3a A Rhyme for Kids",
+      "rendered_at": "2026-12-24T16:49:58+05:30",
+      "duration_s": 77.91,
+      "status": "rendered",
+      "note": "dry run"
     }
   }
 }
