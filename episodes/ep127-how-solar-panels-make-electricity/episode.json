@@ -1,0 +1,144 @@
+{
+  "id": "ep127",
+  "slug": "how-solar-panels-make-electricity",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "garden",
+  "title": "How Do Solar Panels Make Electricity? ☀️ Kids Science",
+  "cover_text": "POWER FROM SUN!",
+  "description": "Mia, how can sunlight make electricity? Solar panels turn sunlight into electricity using special cells. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "how do solar panels make electricity  kids science",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "☀️",
+    "right": "🔋"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how can sunlight make electricity?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "☀️",
+          "label": "Sunlight"
+        },
+        "right": {
+          "icon": "🔋",
+          "label": "Power"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Solar panels turn sunlight into electricity using special cells.",
+      "punch": "sunlight",
+      "board": {
+        "type": "big",
+        "icon": "☀️",
+        "text": "Sunlight to power",
+        "cue": "sunlight"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Sunlight reaches solar cells, the cells make electric current, and wires carry the power.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "☀️",
+            "label": "Sunlight",
+            "cue": "sunlight"
+          },
+          {
+            "icon": "🔋",
+            "label": "Cells",
+            "cue": "cells"
+          },
+          {
+            "icon": "🔌",
+            "label": "Wires",
+            "cue": "wires"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Solar panels can make electricity for homes, schools and lights without burning fuel while they work."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A solar calculator can use a tiny solar cell to help power its display.",
+      "board": {
+        "type": "big",
+        "icon": "☀️",
+        "text": "Solar energy",
+        "cue": "solar"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Sunlight reaches cells; cells make electricity; wires carry power.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Sunlight",
+            "icon": "☀️",
+            "cue": "sunlight"
+          },
+          {
+            "text": "Cells",
+            "icon": "🔋",
+            "cue": "cells"
+          },
+          {
+            "text": "Power",
+            "icon": "⚡",
+            "cue": "power"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how can sunlight make electricity?"
+    }
+  ]
+}

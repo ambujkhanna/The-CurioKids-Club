@@ -1,0 +1,144 @@
+{
+  "id": "ep125",
+  "slug": "what-marie-curie-discovered",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "What Did Marie Curie Discover? 🔬 Kids Facts",
+  "cover_text": "SCIENCE SPARK!",
+  "description": "Mia, what did Marie Curie discover? Marie Curie studied radioactivity and helped discover two elements: polonium and radium. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "what did marie curie discover  kids facts",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🧪",
+    "right": "🔬"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, what did Marie Curie discover?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧪",
+          "label": "Curie"
+        },
+        "right": {
+          "icon": "🔬",
+          "label": "Science"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Marie Curie studied radioactivity and helped discover two elements: polonium and radium.",
+      "punch": "radioactivity",
+      "board": {
+        "type": "big",
+        "icon": "🔬",
+        "text": "Studied radioactivity",
+        "cue": "radioactivity"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Henri Becquerel first discovered radioactivity; Marie and Pierre Curie studied it and discovered radium and polonium.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🧑‍🔬",
+            "label": "Becquerel",
+            "cue": "Becquerel"
+          },
+          {
+            "icon": "🔬",
+            "label": "Curie",
+            "cue": "Curie"
+          },
+          {
+            "icon": "✨",
+            "label": "Radium",
+            "cue": "radium"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Marie Curie became the first woman to win a Nobel Prize, and later won a second in another science."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Her discoveries helped scientists learn more about atoms and matter.",
+      "board": {
+        "type": "big",
+        "icon": "🔬",
+        "text": "Science discoveries",
+        "cue": "discoveries"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Becquerel found radioactivity; Curie studied it; radium was one discovery.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Becquerel",
+            "icon": "🧑‍🔬",
+            "cue": "Becquerel"
+          },
+          {
+            "text": "Curie",
+            "icon": "🔬",
+            "cue": "Curie"
+          },
+          {
+            "text": "Radium",
+            "icon": "✨",
+            "cue": "radium"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, what did Marie Curie discover?"
+    }
+  ]
+}
