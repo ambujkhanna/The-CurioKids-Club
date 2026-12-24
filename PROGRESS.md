@@ -284,5 +284,5 @@
 - [x] Changed `pipeline/stock.py` so `STOCK=off` still permits only explicitly pinned `photo` boards; unpinned/general photo search remains off. A failed pinned portrait does not silently substitute a different search result.
 - [x] Added original SVG illustrations for a recognisable LED bulb and an incandescent carbon-filament cutaway under `assets/img/cc-0/Custom/CurioKids/`; indexed them and added correct attribution handling in `pipeline/images.py`.
 - [ ] Portrait source downloads, visual rendering and metadata credits still require a fresh render-only run.
-- [ ] The custom LED/filament assets still require the weekly Kaggle art generation/install step; until then the `w_led_bulb` reference falls back to the renderer's normal missing-icon behaviour.
+- [ ] Confirm the new SVG illustrations render correctly through Skia in a fresh dry-run MP4.
 - [ ] No upload, publish, merge or production workflow was triggered.
