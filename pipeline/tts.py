@@ -66,7 +66,7 @@ KLANG = {"en": "en-us", "hi": "hi", "es": "es"}[LANG]
 EN_TEXT = None
 EP_FILE = os.environ.get("EPISODE")
 if EP_FILE:  # data-driven episode (episodes/<id>/episode.json)
-    _ep = json.load(open(EP_FILE))
+    _ep = json.load(open(EP_FILE, encoding="utf-8"))
     RAW = [(l["who"], l["text"]) for l in _ep["lines"]]  # may contain Chatterbox-Turbo tags like [laugh] [gasp]
     LINES = [(w, strip_tags(t)) for w, t in RAW]  # tags are performed, never shown or read by Kokoro
     # The CurioKids Club voices: [kokoro voice, speed, pitch shift in semitones (optional)]. Override per episode with "voices".

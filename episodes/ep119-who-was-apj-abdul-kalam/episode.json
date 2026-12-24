@@ -1,0 +1,144 @@
+{
+  "id": "ep119",
+  "slug": "who-was-apj-abdul-kalam",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "space",
+  "title": "Who Was A.P.J. Abdul Kalam? 🚀 For Kids",
+  "cover_text": "DREAM BIG!",
+  "description": "Mia, who was A.P.J. Abdul Kalam? A.P.J. Abdul Kalam was an Indian scientist and engineer who worked with teams on rockets and aircraft. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who was apj abdul kalam  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "📚",
+    "right": "🚀"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who was A.P.J. Abdul Kalam?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📚",
+          "label": "Kalam"
+        },
+        "right": {
+          "icon": "🚀",
+          "label": "Rockets"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "A.P.J. Abdul Kalam was an Indian scientist and engineer who worked with teams on rockets and aircraft.",
+      "punch": "scientist",
+      "board": {
+        "type": "big",
+        "icon": "🚀",
+        "text": "Scientist and engineer",
+        "cue": "scientist"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Teams designed rockets, engineers tested them, and launch vehicles carried satellites into space.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🚀",
+            "label": "Rockets",
+            "cue": "rockets"
+          },
+          {
+            "icon": "🔧",
+            "label": "Engineers",
+            "cue": "engineers"
+          },
+          {
+            "icon": "🛰️",
+            "label": "Satellites",
+            "cue": "satellites"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "He helped India's space and missile programmes, then became the country's President and inspired young learners."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A launch vehicle can carry a satellite high above Earth so it can do useful work.",
+      "board": {
+        "type": "big",
+        "icon": "🛰️",
+        "text": "Space teamwork",
+        "cue": "satellite"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Teams build rockets; satellites go to space; science grows through teamwork.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Teams",
+            "icon": "👥",
+            "cue": "teams"
+          },
+          {
+            "text": "Rockets",
+            "icon": "🚀",
+            "cue": "rockets"
+          },
+          {
+            "text": "Space",
+            "icon": "🌌",
+            "cue": "space"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who was A.P.J. Abdul Kalam?"
+    }
+  ]
+}

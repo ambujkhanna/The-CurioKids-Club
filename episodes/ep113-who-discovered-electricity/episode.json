@@ -1,0 +1,182 @@
+{
+  "id": "ep113",
+  "slug": "who-discovered-electricity",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "Who Discovered Electricity? ⚡ Fun Facts for Kids",
+  "cover_text": "WHO FOUND IT?",
+  "description": "Mia, who invented electricity? Electricity wasn't invented by one person. It is a natural kind of energy, like the spark in lightning. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who discovered electricity  fun facts for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "⚡",
+    "right": "🔌"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who invented electricity?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "⚡",
+          "label": "Lightning"
+        },
+        "right": {
+          "icon": "🔌",
+          "label": "Electricity"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Electricity wasn't invented by one person. It is a natural kind of energy, like the spark in lightning.",
+      "punch": "natural",
+      "board": {
+        "type": "big",
+        "icon": "⚡",
+        "text": "Nature's energy",
+        "cue": "natural"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Benjamin Franklin studied lightning. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Benjamin Franklin historical portrait",
+        "caption": "Benjamin Franklin",
+        "cue": "benjamin",
+        "source": "openverse",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Franklin-Benjamin-LOC.jpg",
+          "title": "Benjamin Franklin portrait engraving",
+          "source": "Wikimedia Commons",
+          "creator": "Henry Bryan Hall, engraving after Joseph-Siffred Duplessis",
+          "licence": "Public domain",
+          "landing": "https://commons.wikimedia.org/wiki/File:Franklin-Benjamin-LOC.jpg",
+          "credit": "Wikimedia Commons / Public domain"
+        },
+        "icon": "⚡"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Alessandro Volta made an early battery. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Alessandro Volta historical portrait",
+        "caption": "Alessandro Volta",
+        "cue": "alessandro",
+        "source": "openverse",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Volta%20A.jpg",
+          "title": "Alessandro Volta portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Giovita Garavaglia / Gaetano Bonatti",
+          "licence": "Public domain",
+          "landing": "https://commons.wikimedia.org/wiki/File:Volta_A.jpg",
+          "credit": "Wikimedia Commons / Public domain"
+        },
+        "icon": "⚡"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Michael Faraday used magnets to make electric current. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Michael Faraday historical portrait",
+        "caption": "Michael Faraday",
+        "cue": "michael",
+        "source": "openverse",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Faraday.png",
+          "title": "Michael Faraday portrait",
+          "source": "Wikimedia Commons",
+          "creator": "John Watkins; Wellcome Collection",
+          "licence": "CC BY 4.0",
+          "landing": "https://commons.wikimedia.org/wiki/File:Michael_Faraday.png",
+          "credit": "Wellcome Collection / CC BY 4.0"
+        },
+        "icon": "⚡"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did their discoveries make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Their discoveries helped people make electricity and use it for lights, machines and hospitals."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A lamp changes electrical energy into light when you switch it on.",
+      "board": {
+        "type": "big",
+        "icon": "💡",
+        "text": "Electric light",
+        "cue": "lamp"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Lightning is natural electricity; batteries store energy; generators can make electric current.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Lightning",
+            "icon": "⚡",
+            "cue": "lightning"
+          },
+          {
+            "text": "Batteries",
+            "icon": "🔋",
+            "cue": "batteries"
+          },
+          {
+            "text": "Generators",
+            "icon": "⚙️",
+            "cue": "generators"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who invented electricity?"
+    }
+  ]
+}

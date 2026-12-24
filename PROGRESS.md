@@ -241,3 +241,73 @@
 - [ ] Reporting API reach and demographics jobs are provisioned but still returned 0 daily reports/rows in run #126. Wait for YouTube's report generation and check later scheduled runs.
 - [ ] Actual Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer values require the channel owner's Studio exports. The importer is implemented and tested; no real Studio export files were supplied in this run.
 - [ ] Detailed ZIP contents for artifact #126 still need a separate content-level review. Workflow logs validate successful collection and file upload, not every report value.
+
+
+## 2026-12-24 — CurioKids inventions expansion and mixed release queue
+
+- [x] Audited the current catalogue and state: 99 existing episode JSON files; 28 current episode files are marked uploaded; 71 existing ready episodes remain pending. The legacy ep001 upload record has no current episode file and is not counted as a current catalogue item.
+- [x] Added 22 new ready episodes, ep113–ep134, across inventions/inventors (electricity, practical light bulb, telephone, powered airplane, Nikola Tesla, James Watt, A.P.J. Abdul Kalam, mobile phone, AI, printing press, wheel, Louis Braille, Marie Curie, traffic signals) and useful everyday topics (solar panels, bridges, clean water, seat belts, compass, recycling, GPS, password safety).
+- [x] Scripts use careful attribution: electricity is a natural phenomenon; several people contributed to practical bulbs and telephones; Watt improved steam engines; Kalam worked with teams; AI has no single inventor; printing existed earlier in Asia; the wheel's inventor is unknown.
+- [x] Added a deterministic seeded mixed order for all 121 ready episodes. Current snapshot leaves 93 pending English episodes (71 existing + 22 new) and intersperses new IDs throughout the old catalogue.
+- [x] Wired the same sorter into `pipeline/daily.py` and `pipeline/art_queue.py`; category and long-form queues retain their prior ordering. Added `pipeline/shuffle_episode_queue.py`, `episodes/QUEUE.md`, and `tests/test_episode_queue.py`.
+- [ ] CI status not yet checked after the final queue commit; run the full episode validator and tests.
+- [ ] Render-only dry run and human review of a new episode remain pending. No upload or production workflow was manually dispatched.
+- Branch: `feature/kids-inventions-mixed-queue`; latest implementation commit before this documentation update: `f77341e85af6b208b82acd2f9f68cdf4e27f7cce`.
+
+
+- [x] Added `.github/workflows/episode-validation.yml` for episode JSON validation, Python compilation and repository unit tests. Replaced joined emoji that the validator rejects, and aligned the queue regression test with the FNV-1a implementation.
+- [x] Opened draft PR #54 for review; no merge or production publish.
+
+
+## 2026-12-24 — CI and queue validation follow-up
+
+- [x] Fixed `pipeline/daily.py` import so it works both as a package import in unit tests and as a directly executed script.
+- [x] GitHub Actions passed on PR #54 latest tested head `cfdbf5e`: publish schedule tests, episode/queue validation (all episode JSON files), Python compilation, repository unit tests, visual scene checks, automatic visual planner checks and growth tests.
+- [x] Verified the 121-entry queue snapshot matches the FNV-1a sorter and the live catalogue; 93 episodes remain pending (71 existing + 22 new).
+- [ ] Safe render-only dry run for a new episode and human review remain pending. No video was rendered or uploaded by this task.
+- Draft PR #54 remains open and unmerged: https://github.com/ambujkhanna/The-CurioKids-Club/pull/54
+
+
+## 2026-12-24 — Folder, queue and UTF-8 safety audit
+
+- [x] Audited branch tree: all 121 episode JSON files are exactly under `episodes/epNNN-slug/episode.json`; no misplaced files or duplicate IDs.
+- [x] Verified `queue_order.json` contains all 121 catalogue IDs exactly once and matches the deterministic FNV-1a sort; 28 current-catalogue episodes are uploaded and 93 remain pending. `ep001` is a stale uploaded state record without a current episode folder and is excluded from the queue.
+- [x] Hardened `pipeline/episode_engine.py` and `pipeline/tts.py` to open episode JSON with explicit UTF-8 encoding.
+- [x] Earlier tested implementation commit passed the episode validator, publishing schedule tests, visual scene checks, automatic visual planner checks and growth tests. The latest UTF-8 hardening commits still need fresh CI confirmation.
+- [ ] Safe render-only dry run and visual/audio review remain pending; CI does not prove final emoji glyph rendering or spoken-audio quality.
+- [ ] New episodes currently have English JSON only; add `hi.json` and `es.json` before they can enter Hindi/Spanish release queues.
+
+
+## 2026-12-24 — Invention episode visual corrections
+
+- [x] Added pinned Wikimedia Commons historical portraits to ep113 (Franklin, Volta, Faraday) and ep114 (Swan, Edison, Latimer), with per-image source, creator and public-domain metadata in the episode JSON.
+- [x] Changed `pipeline/stock.py` so `STOCK=off` still permits only explicitly pinned `photo` boards; unpinned/general photo search remains off. A failed pinned portrait does not silently substitute a different search result.
+- [x] Added original SVG illustrations for a recognisable LED bulb and an incandescent carbon-filament cutaway under `assets/img/cc-0/Custom/CurioKids/`; indexed them and added correct attribution handling in `pipeline/images.py`.
+- [ ] Portrait source downloads, visual rendering and metadata credits still require a fresh render-only run.
+- [ ] Confirm the new SVG illustrations render correctly through Skia in a fresh dry-run MP4.
+- [ ] No upload, publish, merge or production workflow was triggered.
+
+
+## 2026-12-24 — Documentation and visual verification status refresh
+
+- [x] Rechecked ep113 and ep114 episode JSON on `feature/kids-inventions-mixed-queue`: six portrait boards include pinned source URLs, creator, licence, landing page and captions; cue checks passed.
+- [x] Rechecked the original LED-bulb and carbon-filament SVG files and the `assets/IMAGE_INDEX.txt` entries; ep114 references both illustrations.
+- [x] Confirmed PR #54 remains open and unmerged at `934855ff69888c588b4d6859906c68e683eb4deb`.
+- [ ] Current Actions run #51546590841 is still in progress. Its job is `render-and-upload` and its step is explicitly “Render, QC, upload”; it is not safe to describe it as render-only. Inspect the workflow inputs and final logs/outcome before deciding whether another run is needed.
+- [ ] Inspect actual MP4s and thumbnails to confirm the portraits and SVG artwork rendered, and verify attribution in the generated description.
+- No merge was performed in this documentation refresh. Do not trigger another render/upload until run #51546590841 is understood.
+
+### Documentation timestamp and conflict-prevention policy — 2026-12-24T14:13:28+05:30
+
+## Documentation update policy (adopted 2026-12-24T14:13:28+05:30)
+
+- Every documentation/progress/handoff change must carry an explicit timestamp in ISO 8601 format with timezone (use India Standard Time, `+05:30`, for this project).
+- Use the full timestamp format `YYYY-MM-DDTHH:mm:ss+05:30`; do not use a date-only label when recording a work event or status change.
+- Treat progress and handoff history as append-only: add a new timestamped entry instead of silently rewriting or deleting earlier history. Correct an earlier entry only when necessary, and record the correction in a new timestamped note.
+- For task lists, update the relevant checkbox/status and add a timestamped change note in the same commit. Keep one canonical status per task and link back to the dated history when details are extensive.
+- Before editing, fetch the latest branch version and its file SHA. Commit documentation updates against that latest version; if the branch advances or a SHA conflict occurs, refetch and reapply rather than overwriting another update.
+- Keep `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` aligned in the same change: same timestamp, branch/PR, completed work, outstanding verification and publish/merge safety status.
+
+
+- [x] Added the timestamped documentation policy to all three project tracking documents.
+- [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.

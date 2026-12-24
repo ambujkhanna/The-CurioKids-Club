@@ -1,0 +1,144 @@
+{
+  "id": "ep115",
+  "slug": "how-telephone-was-invented",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "How Did the Telephone Get Invented? ☎️ For Kids",
+  "cover_text": "HELLO?!",
+  "description": "Mia, how did people invent the telephone? The telephone lets voices travel as signals, so people can talk from far away. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "how did the telephone get invented  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🔊",
+    "right": "☎️"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how did people invent the telephone?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔊",
+          "label": "Sound"
+        },
+        "right": {
+          "icon": "☎️",
+          "label": "Phone"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "The telephone lets voices travel as signals, so people can talk from far away.",
+      "punch": "voices",
+      "board": {
+        "type": "big",
+        "icon": "☎️",
+        "text": "Voices travel",
+        "cue": "voices"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "A microphone changes sound into signals, wires or radio carry them, and a speaker turns them back into sound.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🎤",
+            "label": "Microphone",
+            "cue": "microphone"
+          },
+          {
+            "icon": "📡",
+            "label": "Signals",
+            "cue": "signals"
+          },
+          {
+            "icon": "🔊",
+            "label": "Speaker",
+            "cue": "speaker"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Alexander Graham Bell and Thomas Watson helped demonstrate an early telephone in 1876."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A phone call lets a grandparent hear your voice from far away.",
+      "board": {
+        "type": "big",
+        "icon": "📞",
+        "text": "Talk far away",
+        "cue": "grandparent"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Sound becomes signals; signals travel; a speaker turns them back into voices.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Sound",
+            "icon": "🔊",
+            "cue": "sound"
+          },
+          {
+            "text": "Signals",
+            "icon": "📡",
+            "cue": "signals"
+          },
+          {
+            "text": "Voices",
+            "icon": "🗣️",
+            "cue": "voices"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how did people invent the telephone?"
+    }
+  ]
+}

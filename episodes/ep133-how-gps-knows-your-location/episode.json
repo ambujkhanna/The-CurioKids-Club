@@ -1,0 +1,144 @@
+{
+  "id": "ep133",
+  "slug": "how-gps-knows-your-location",
+  "status": "ready",
+  "topic_group": "everyday_knowledge",
+  "backdrop": "city",
+  "title": "How Does GPS Know Where You Are? 🛰️ For Kids",
+  "cover_text": "WHERE AM I?",
+  "description": "Mia, how does GPS know where we are? GPS uses timed signals from satellites to help work out your location. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#ScienceForKids",
+    "#Shorts"
+  ],
+  "tags": [
+    "how does gps know where you are  for kids",
+    "science for kids",
+    "curiosity for kids",
+    "everyday knowledge for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🗺️",
+    "right": "🛰️"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, how does GPS know where we are?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🗺️",
+          "label": "Satellites"
+        },
+        "right": {
+          "icon": "🛰️",
+          "label": "Map"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "GPS uses timed signals from satellites to help work out your location.",
+      "punch": "satellites",
+      "board": {
+        "type": "big",
+        "icon": "🛰️",
+        "text": "Satellite signals",
+        "cue": "satellites"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Satellites send timed signals, your receiver measures when they arrive, and it works out your location.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🛰️",
+            "label": "Satellites",
+            "cue": "satellites"
+          },
+          {
+            "icon": "📱",
+            "label": "Receiver",
+            "cue": "receiver"
+          },
+          {
+            "icon": "📍",
+            "label": "Location",
+            "cue": "location"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "A map app can use that location to help plan a route, while map details may need an internet connection."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "A phone can show a blue dot on a map to mark your location.",
+      "board": {
+        "type": "big",
+        "icon": "📍",
+        "text": "Find your place",
+        "cue": "phone"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Satellites send signals; a receiver measures them; GPS estimates location.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Satellites",
+            "icon": "🛰️",
+            "cue": "satellites"
+          },
+          {
+            "text": "Signals",
+            "icon": "📡",
+            "cue": "signals"
+          },
+          {
+            "text": "Location",
+            "icon": "📍",
+            "cue": "location"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, how does GPS know where we are?"
+    }
+  ]
+}

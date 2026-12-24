@@ -23,7 +23,7 @@ from kit2d import (P, rr, ell, text, smooth, wob, Track, Char, LN, DUR, NF, B, F
 import icons_extra as IX
 import char_line, bg_line
 
-EP = json.load(open(os.environ["EPISODE"]))
+EP = json.load(open(os.environ["EPISODE"], encoding="utf-8"))
 ELINES = EP["lines"]
 if K.T.get("lang") in ("hi", "es"):  # Hindi/Spanish version: <lang>.json may replace boards (Spanish: all boards translated)
     _hp = os.path.join(os.path.dirname(os.environ["EPISODE"]), K.T["lang"] + ".json")
