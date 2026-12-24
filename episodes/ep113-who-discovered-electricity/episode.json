@@ -71,12 +71,12 @@
         "cue": "benjamin",
         "source": "openverse",
         "pin": {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Benjamin%20Franklin.png",
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Franklin-Benjamin-LOC.jpg",
           "title": "Benjamin Franklin portrait",
           "source": "Wikimedia Commons",
-          "creator": "Joseph-Siffred Duplessis (portrait painter)",
+          "creator": "Joseph-Siffred Duplessis",
           "licence": "Public domain",
-          "landing": "https://commons.wikimedia.org/wiki/File:Benjamin_Franklin.png",
+          "landing": "https://commons.wikimedia.org/wiki/File:Franklin-Benjamin-LOC.jpg",
           "credit": "Wikimedia Commons / Public domain"
         },
         "icon": "⚡"
@@ -113,13 +113,13 @@
         "cue": "michael",
         "source": "openverse",
         "pin": {
-          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Faraday.jpg",
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Faraday.png",
           "title": "Michael Faraday portrait",
           "source": "Wikimedia Commons",
-          "creator": "Unknown; Smithsonian Institution Archives",
-          "licence": "Public domain",
-          "landing": "https://commons.wikimedia.org/wiki/File:Michael_Faraday.jpg",
-          "credit": "Wikimedia Commons / Public domain"
+          "creator": "John Watkins; Wellcome Collection",
+          "licence": "CC BY 4.0",
+          "landing": "https://commons.wikimedia.org/wiki/File:Michael_Faraday.png",
+          "credit": "Wellcome Collection / CC BY 4.0"
         },
         "icon": "⚡"
       }
