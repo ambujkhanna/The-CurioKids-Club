@@ -1,0 +1,144 @@
+{
+  "id": "ep117",
+  "slug": "who-was-nikola-tesla",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "Who Was Nikola Tesla? ⚡ Inventor Facts for Kids",
+  "cover_text": "TESLA'S IDEAS",
+  "description": "Mia, who was Nikola Tesla? Nikola Tesla helped develop alternating current systems and motors that use electricity. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who was nikola tesla  inventor facts for kids",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🧲",
+    "right": "⚡"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who was Nikola Tesla?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧲",
+          "label": "Tesla"
+        },
+        "right": {
+          "icon": "⚡",
+          "label": "Power"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Nikola Tesla helped develop alternating current systems and motors that use electricity.",
+      "punch": "alternating",
+      "board": {
+        "type": "big",
+        "icon": "⚡",
+        "text": "Alternating current",
+        "cue": "alternating"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "A generator makes electricity, wires carry it, and motors turn electrical energy into movement.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "⚙️",
+            "label": "Generator",
+            "cue": "generator"
+          },
+          {
+            "icon": "〰️",
+            "label": "Wires",
+            "cue": "wires"
+          },
+          {
+            "icon": "🌀",
+            "label": "Motors",
+            "cue": "motors"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "His work helped engineers send electricity over long distances and power useful machines."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "An electric motor can help a fan spin or a toy move.",
+      "board": {
+        "type": "big",
+        "icon": "🌀",
+        "text": "Electric motors",
+        "cue": "motor"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Tesla worked with AC electricity; motors turn; electricity can power machines.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "AC power",
+            "icon": "⚡",
+            "cue": "AC"
+          },
+          {
+            "text": "Motors",
+            "icon": "🌀",
+            "cue": "motors"
+          },
+          {
+            "text": "Machines",
+            "icon": "⚙️",
+            "cue": "machines"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who was Nikola Tesla?"
+    }
+  ]
+}

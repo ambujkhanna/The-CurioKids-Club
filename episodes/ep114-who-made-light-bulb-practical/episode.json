@@ -1,0 +1,144 @@
+{
+  "id": "ep114",
+  "slug": "who-made-light-bulb-practical",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "playroom",
+  "title": "Who Made the Light Bulb Practical? 💡 Kids Facts",
+  "cover_text": "BRIGHT IDEA!",
+  "description": "Mia, who invented the light bulb? The light bulb took many bright minds and lots of experiments to become useful. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who made the light bulb practical  kids facts",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🕯️",
+    "right": "💡"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who invented the light bulb?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🕯️",
+          "label": "Candle"
+        },
+        "right": {
+          "icon": "💡",
+          "label": "Bulb"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "The light bulb took many bright minds and lots of experiments to become useful.",
+      "punch": "many",
+      "board": {
+        "type": "big",
+        "icon": "💡",
+        "text": "Many minds, one bulb",
+        "cue": "many"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "Joseph Swan and Thomas Edison developed practical bulbs; Lewis Latimer improved carbon filaments and helped bulbs last longer.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🧪",
+            "label": "Early tests",
+            "cue": "Swan"
+          },
+          {
+            "icon": "💡",
+            "label": "Bulbs",
+            "cue": "bulbs"
+          },
+          {
+            "icon": "✨",
+            "label": "Better light",
+            "cue": "Latimer"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "So it wasn't one person's idea alone. Many inventors tested and improved electric lights."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "Today, an LED bulb makes light using much less electricity than an old-style bulb.",
+      "board": {
+        "type": "big",
+        "icon": "💡",
+        "text": "LED light",
+        "cue": "LED"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Many inventors tested ideas; better bulbs made homes brighter; LEDs use electricity to make light.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Inventors",
+            "icon": "🧑‍🔬",
+            "cue": "inventors"
+          },
+          {
+            "text": "Bulbs",
+            "icon": "💡",
+            "cue": "bulbs"
+          },
+          {
+            "text": "Light",
+            "icon": "✨",
+            "cue": "light"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who invented the light bulb?"
+    }
+  ]
+}

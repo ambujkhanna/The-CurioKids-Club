@@ -1,0 +1,144 @@
+{
+  "id": "ep116",
+  "slug": "wright-brothers-first-airplane",
+  "status": "ready",
+  "topic_group": "inventions",
+  "backdrop": "windy_hills",
+  "title": "Who Flew the First Powered Airplane? ✈️ Kids Facts",
+  "cover_text": "WE CAN FLY!",
+  "description": "Mia, who made the first powered airplane fly? The Wright brothers made the first successful powered airplane flight in 1903. Leo asks and Mia explains in a fun, easy way for curious kids.\n\nThe CurioKids Club: short, curious answers to kids' big questions. Subscribe: https://www.youtube.com/@CurioKidsClub",
+  "hashtags": [
+    "#KidsLearning",
+    "#FunFacts",
+    "#Inventions",
+    "#Shorts"
+  ],
+  "tags": [
+    "who flew the first powered airplane  kids facts",
+    "science for kids",
+    "curiosity for kids",
+    "inventions and inventors for kids"
+  ],
+  "cast": [
+    "LEO",
+    "MIA"
+  ],
+  "loop_card": {
+    "text": "What should we explore next?",
+    "cue": "next",
+    "left": "🪁",
+    "right": "✈️"
+  },
+  "lines": [
+    {
+      "who": "LEO",
+      "text": "Mia, who made the first powered airplane fly?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🪁",
+          "label": "Wright"
+        },
+        "right": {
+          "icon": "✈️",
+          "label": "Flight"
+        },
+        "mid": "?"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "The Wright brothers made the first successful powered airplane flight in 1903.",
+      "punch": "Wright",
+      "board": {
+        "type": "big",
+        "icon": "✈️",
+        "text": "Wright brothers",
+        "cue": "Wright"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "So how did people figure that out?"
+    },
+    {
+      "who": "MIA",
+      "text": "The wings help create lift, the engine pushes the plane forward, and the pilot steers it.",
+      "board": {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "icon": "🪽",
+            "label": "Wings",
+            "cue": "wings"
+          },
+          {
+            "icon": "⚙️",
+            "label": "Engine",
+            "cue": "engine"
+          },
+          {
+            "icon": "🧑‍✈️",
+            "label": "Pilot",
+            "cue": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Why did that make a difference?"
+    },
+    {
+      "who": "MIA",
+      "text": "Orville and Wilbur Wright kept testing gliders and machines before their successful flight."
+    },
+    {
+      "who": "LEO",
+      "text": "Where can we see this idea today?"
+    },
+    {
+      "who": "MIA",
+      "text": "An airplane uses wings, engines and careful steering to carry people through the sky.",
+      "board": {
+        "type": "big",
+        "icon": "✈️",
+        "text": "Powered flight",
+        "cue": "airplane"
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "Wings help make lift; engines push forward; pilots guide the flight.",
+      "board": {
+        "type": "summary",
+        "rows": [
+          {
+            "text": "Wings",
+            "icon": "🪽",
+            "cue": "wings"
+          },
+          {
+            "text": "Lift",
+            "icon": "⬆️",
+            "cue": "lift"
+          },
+          {
+            "text": "Flight",
+            "icon": "✈️",
+            "cue": "flight"
+          }
+        ]
+      }
+    },
+    {
+      "who": "LEO",
+      "text": "What should we explore next? Ask a grown-up to drop a topic in the comment section!"
+    },
+    {
+      "who": "MIA",
+      "text": "Brilliant question! Ask a grown-up to subscribe to The Curio Kids Club for more wonders! And next time someone asks... Mia, who made the first powered airplane fly?"
+    }
+  ]
+}
