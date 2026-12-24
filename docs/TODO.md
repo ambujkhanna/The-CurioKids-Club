@@ -50,5 +50,5 @@ Branch: `feature/kids-inventions-mixed-queue`
 - [x] Permit only explicitly pinned portrait photos when `STOCK=off`; general stock-photo search remains disabled.
 - [x] Add original, purpose-drawn LED bulb and carbon-filament SVG illustrations to the repository and wire them into ep114.
 - [ ] Confirm all six portrait downloads and licence/source metadata in a fresh render.
-- [ ] Generate and install `w_led_bulb` / `w_carbon_filament` through the weekly art workflow; verify the resulting assets visually.
+- [ ] Verify the committed LED and carbon-filament SVG illustrations in a fresh rendered MP4.
 - [ ] Re-render ep113 and ep114 in dry-run mode, inspect full videos and thumbnails, then decide whether PR #54 is ready.
