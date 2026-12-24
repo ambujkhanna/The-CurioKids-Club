@@ -161,7 +161,7 @@ def make_wide(path, K, chars, ep, ico, t_pose=None):
         try:
             import thumb_punch
             result = thumb_punch.make_wide(path, K, chars, ep, ico, t_pose)
-            return apply_language_badge(result, K)
+            return result
         except Exception as e:
             print("note: punch thumbnail failed, using the classic one:", e)
     W, H = 1280, 720
@@ -209,7 +209,7 @@ def make(path, K, chars, ep, ico, t_pose=None):
         try:
             import thumb_punch
             result = thumb_punch.make(path, K, chars, ep, ico, t_pose)
-            return apply_language_badge(result, K)
+            return result
         except Exception as e:
             print("note: punch thumbnail failed, using the classic one:", e)
     W, H = 1080, 1920
