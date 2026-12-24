@@ -63,32 +63,70 @@
     },
     {
       "who": "MIA",
-      "text": "Benjamin Franklin studied lightning; Alessandro Volta made an early battery; Michael Faraday used magnets to make electric current.",
+      "text": "Benjamin Franklin studied lightning. Here is his portrait.",
       "board": {
-        "type": "steps",
-        "title": "How it works",
-        "items": [
-          {
-            "icon": "⚡",
-            "label": "Lightning",
-            "cue": "lightning"
-          },
-          {
-            "icon": "🔋",
-            "label": "Battery",
-            "cue": "battery"
-          },
-          {
-            "icon": "🧲",
-            "label": "Magnets",
-            "cue": "magnets"
-          }
-        ]
+        "type": "photo",
+        "query": "Benjamin Franklin historical portrait",
+        "caption": "Benjamin Franklin",
+        "cue": "benjamin",
+        "source": "openverse",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Benjamin%20Franklin.png",
+          "title": "Benjamin Franklin portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Joseph-Siffred Duplessis (portrait painter)",
+          "licence": "Public domain",
+          "landing": "https://commons.wikimedia.org/wiki/File:Benjamin_Franklin.png",
+          "credit": "Wikimedia Commons / Public domain"
+        },
+        "icon": "⚡"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Alessandro Volta made an early battery. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Alessandro Volta historical portrait",
+        "caption": "Alessandro Volta",
+        "cue": "alessandro",
+        "source": "openverse",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Volta%20A.jpg",
+          "title": "Alessandro Volta portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Giovita Garavaglia / Gaetano Bonatti",
+          "licence": "Public domain",
+          "landing": "https://commons.wikimedia.org/wiki/File:Volta_A.jpg",
+          "credit": "Wikimedia Commons / Public domain"
+        },
+        "icon": "⚡"
+      }
+    },
+    {
+      "who": "MIA",
+      "text": "Michael Faraday used magnets to make electric current. Here is his portrait.",
+      "board": {
+        "type": "photo",
+        "query": "Michael Faraday historical portrait",
+        "caption": "Michael Faraday",
+        "cue": "michael",
+        "source": "openverse",
+        "pin": {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Faraday.jpg",
+          "title": "Michael Faraday portrait",
+          "source": "Wikimedia Commons",
+          "creator": "Unknown; Smithsonian Institution Archives",
+          "licence": "Public domain",
+          "landing": "https://commons.wikimedia.org/wiki/File:Michael_Faraday.jpg",
+          "credit": "Wikimedia Commons / Public domain"
+        },
+        "icon": "⚡"
       }
     },
     {
       "who": "LEO",
-      "text": "Why did that make a difference?"
+      "text": "Why did their discoveries make a difference?"
     },
     {
       "who": "MIA",
