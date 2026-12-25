@@ -1,3 +1,9 @@
+## 2026-12-25T15:00:00+05:30 — Christmas episode validation fix
+- Added required `TITLE_HI` and `DESCRIPTION_HI` metadata to `scripts/what-is-christmas-santa-kindness.txt` after Actions run 51762309491 failed Hindi validation.
+- Script fix committed to main: `b2b23d77cd5caf79477fdaef9cda27041489148d`.
+- Next: rerun the workflow with script path and language `hi` (and separately `en` / `es` only where supported); confirm successful render and publishing links before marking complete.
+- No successful render/upload confirmed yet.
+
 # CurioKids Channel Improvements — Progress
 
 **Active branch:** `feature/language-title-badges-v2`  
