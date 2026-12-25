@@ -247,3 +247,31 @@ The owner supplied additional workstation details:
 ## Execution handoff
 
 See [AI Production Enhancement Execution Handoff](AI_PRODUCTION_ENHANCEMENT_HANDOFF.md) for selectable work packages, dependencies, process, validation, rollback, approval gates and the resume prompt. Implementation has not started.
+
+
+## 11. Video editing, shot planning, motion and audio references — 2026-12-25T23:10:00+05:30
+
+The owner asked to include these public GitHub projects as research references for improving where graphics appear, shot choice and sequencing, cut points, video editing, motion graphics, beat synchronization, sound effects and audio finishing. They are candidates to inspect and selectively adapt, not approved dependencies or automatic installs.
+
+| Candidate | Repository | Potential contribution | Initial guardrails |
+|---|---|---|---|
+| Herk Edit Kit | https://github.com/nateherkai/herk-edit-kit | Agentic editing playbooks; transcript/story-driven cuts; B-roll, captions, motion cards, HyperFrames templates, music and SFX workflow | Inspect skills, examples, code, dependency chain and licence; adapt only relevant techniques; preserve channel-specific visual identities |
+| video-shotcraft (ShotCraft) | https://github.com/Vincentwei1021/video-shotcraft | Shot recipe cards, visual storyboards, motion previews, Remotion implementation, beat-synced cuts and sound design | Primarily designed for product promos; assess which shot recipes transfer to educational explainers and child-friendly storytelling; do not copy assets blindly |
+| HyperFrames | https://github.com/heygen-com/hyperframes | Programmatic video composition/rendering and motion-graphics timeline primitives | Evaluate compatibility with existing renderers and FFmpeg workflow; do not replace production renderer without a measured pilot |
+| GSAP | https://github.com/greensock/GSAP | Precise timeline-based motion, easing, sequencing and reusable animation patterns | Verify current licence/terms for intended use and runtime; use only where it improves deterministic graphics and is compatible with the render path |
+| Earshot | https://github.com/Leonxlnx/earshot | Local sound-effect creation/selection and audio inspection/fit checks; possible cut-aligned SFX support | It is an SFX/audio-analysis tool, not a music composer or speech generator; inspect model/download requirements, licence, Windows support and CPU cost before use |
+
+### Required research outputs
+- Map each tool's capabilities to pipeline stages: script-to-visual planning, storyboard, shot selection, asset placement, cut/transition planning, motion graphics, music/beat grid, SFX, mix/loudness and final QC.
+- Define a structured **visual edit decision sheet** per scene: narration/time range, intended viewer takeaway, shot type, graphic/B-roll asset, on-screen position/scale, motion, transition/cut reason, duration, music beat/cue, SFX cue, source/licence and fallback.
+- Require the planner to explain *why* a graphic or shot belongs at a specific narration moment; avoid decorative overlays that compete with the message.
+- Align cuts to semantic beats first and music beats second; do not force cuts that harm explanation clarity. Music must remain appropriately licensed and balanced under narration.
+- Keep all outputs editable and deterministic where practical. Generate a storyboard/contact sheet and audio cue sheet for human review before render.
+- Pilot independently on one AInation sample and one CurioKids sample; maintain each channel's established identity and age-appropriate constraints.
+
+### Proposed work-package additions
+- **WP0.7 — Editing-reference inventory:** pin reviewed commits, verify licences, maintenance, runtime, OS support, dependencies, network/model downloads and map feature coverage. No installs.
+- **WP2.9 — Visual edit-decision schema:** define scene/shot/graphic placement/cut/transition/motion/music/SFX cue contracts and validation fixtures.
+- **WP5.7 — Render-only editing pilot:** use approved techniques on representative samples, produce storyboard, edit decision sheet, cue sheet, final render and human-review checklist; no publishing.
+
+No third-party repository was installed, copied into either pipeline, or enabled in production as part of this documentation update.
