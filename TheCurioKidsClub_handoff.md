@@ -1,3 +1,9 @@
+## 2026-12-25T15:00:00+05:30 — Christmas episode validation fix
+- Added required `TITLE_HI` and `DESCRIPTION_HI` metadata to `scripts/what-is-christmas-santa-kindness.txt` after Actions run 51762309491 failed Hindi validation.
+- Script fix committed to main: `b2b23d77cd5caf79477fdaef9cda27041489148d`.
+- Next: rerun the workflow with script path and language `hi` (and separately `en` / `es` only where supported); confirm successful render and publishing links before marking complete.
+- No successful render/upload confirmed yet.
+
 
 | 2026-11-22 02:10 IST (20:40 UTC) | Curio | Built in one go at the owner's request ('finish all, one bundle at the end'): R2+R3 `pipeline/radar.py` + `topic-radar.yml` (YouTube suggestions with kid-subject filter and block-list, competition via Data API when a login/key allows, our own YT_SEARCH terms, comment requests without personal data; weekly issue), R6 `pipeline/selfcheck.py` (faster-whisper on ffmpeg-decoded audio, since PyAV broke faster-whisper's reader; tested 100 % / 19 %) and `pipeline/notify.py` (Telegram/Discord, no-op without secrets) wired into `daily.py` and all daily/weekly workflows (optional install step, failure alert step). Stock: `pin` for reviewed photos, retry on timeouts, TIMEOUT 40 s. R4 left out: captions.insert needs the youtube.force-ssl scope (new login = owner's decision). R5/R7/R8 need owner accounts/decisions. |
 | 2026-11-22 03:10 IST (21:40 UTC) | Curio | Owner: fix the hook text overlap on the kids card. With the glass card (and not in long videos) the first board waits until 2.35 s and the hook (finish.py Hook style) is placed at y 440, inside the empty card; `episode_engine.HOOK_CARD` → `build/shots.json` `hook_in_card` → finish.py. Tested on ep081 (frames at 1.0 s and 2.6 s). |
