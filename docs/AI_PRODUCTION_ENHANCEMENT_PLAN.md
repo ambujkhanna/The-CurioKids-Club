@@ -222,3 +222,15 @@ Get-Volume | Select-Object DriveLetter,FileSystemLabel,@{N='Free_GB';E={[math]::
 Treat GPU AdapterRAM as a preliminary indicator only; verify VRAM using the GPU vendor utility or Windows Task Manager because some adapters report incomplete or shared-memory values. Do not install drivers, download models, change system settings, or run sustained stress tests during inventory.
 
 **No production code, dependencies, model downloads, credentials, API calls, publishing settings, or channel defaults are changed by recording these inputs.**
+
+
+### Hardware inventory update — 2026-12-25
+
+The owner supplied additional workstation details:
+
+- **CPU:** Intel Core Ultra 7 265H, 16 cores / 16 logical processors, reported base/operating frequency 2.20 GHz.
+- **Memory:** 32.0 GB system RAM.
+- **Graphics:** Intel Arc 140T GPU; the supplied output reports 16 GB. This is not yet verified as dedicated VRAM and may represent shared graphics memory. A MirrorOp Virtual Graphics Adaptor is also present; do not select it as the compute GPU.
+- **Remaining inventory item:** available free space on the intended model drive. Confirm GPU memory type/availability in Task Manager (Performance → GPU) or Intel's graphics utility before model sizing.
+
+**Feasibility guidance:** Proceed with CPU-capable and Intel-graphics-compatible small/quantized model benchmarks only after checking runtime support. Prefer a small download and short inference smoke test. Do not assume CUDA compatibility; prioritize runtimes with documented Intel/Windows support or CPU fallback. Do not download large model weights or change drivers as part of inventory.
