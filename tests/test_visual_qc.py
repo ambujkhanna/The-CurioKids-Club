@@ -11,9 +11,9 @@ class VisualQCTests(unittest.TestCase):
 
     def test_ocr_tsv_parser_keeps_confident_words(self):
         tsv = (
-            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
-            "5\\t1\\t1\\t1\\t1\\t1\\t10\\t50\\t100\\t30\\t95.0\\tCaption\\n"
-            "5\\t1\\t1\\t1\\t1\\t2\\t100\\t200\\t80\\t25\\t12.0\\tnoise\\n"
+            "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+            "5\t1\t1\t1\t1\t1\t10\t50\t100\t30\t95.0\tCaption\n"
+            "5\t1\t1\t1\t1\t2\t100\t200\t80\t25\t12.0\tnoise\n"
         )
         words = parse_ocr_tsv(tsv)
         self.assertEqual([word["text"] for word in words], ["Caption"])
