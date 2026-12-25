@@ -33,12 +33,33 @@ class KidsCtaSafetyTests(unittest.TestCase):
             and isinstance(node.func, ast.Name)
             and node.func.id == "_topic_bubble"
         ]
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 2)
         for call in calls:
             self.assertTrue(
                 any(keyword.arg == "kids" for keyword in call.keywords),
                 "_topic_bubble must receive the kids flag from every end-card style",
             )
+
+    def test_legacy_card_suppresses_inline_comment_prompt_for_kids(self):
+        legacy_card = next(
+            node for node in self.tree.body
+            if isinstance(node, ast.FunctionDef) and node.name == "end_card"
+        )
+        prompt_guard = next(
+            node for node in legacy_card.body
+            if isinstance(node, ast.If)
+            and isinstance(node.test, ast.BoolOp)
+            and isinstance(node.test.op, ast.And)
+            and any(isinstance(value, ast.Name) and value.id == "kids"
+                    for value in node.test.values)
+        )
+        self.assertTrue(
+            any(isinstance(value, ast.UnaryOp)
+                and isinstance(value.op, ast.Not)
+                and isinstance(value.operand, ast.Name)
+                and value.operand.id == "kids"
+                for value in prompt_guard.test.values)
+        )
 
 
 if __name__ == "__main__":
