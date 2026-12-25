@@ -41,7 +41,7 @@ jobs:
       - name: Install system render dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1 tesseract-ocr
 
       - name: Install Python dependencies
         run: pip install -r pipeline/requirements.txt
@@ -97,7 +97,7 @@ jobs:
             exit 1
           fi
           for video in "${videos[@]}"; do
-            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --json-out "$video.visual-qc.json"
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --json-out "$video.visual-qc.json"
           done
 
       - name: Upload review artifact
