@@ -185,3 +185,13 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discov
 - [x] Added the matching Phase 1 sampled-frame/OCR QC module to the pilot branch; exact-head preview run 51786543755 is running with script audit + media QC.
 - [ ] Inspect the new MP4, audit JSON and QC JSON after run completion; do not accept on render success alone.
 - [x] Read merged AI Production Enhancement plan and handoff. Suggested WP0.1 read-only inventory as the first separate package, followed by WP0.2 licence/security register and WP0.5 acceptance rubric. Waiting for owner to select it; no implementation started.
+
+
+## 2026-12-25T23:07:00+05:30 — latest validation and EP113 visual review
+
+- Confirmed the repaired CurioKids EP113 preview run 51786543755 completed successfully. All workflow steps passed: script validation, render, advisory growth audit, sampled-frame/OCR QC and artifact upload. Artifact 17849431318 contains the MP4, thumbnail, visual-QC JSON and growth-audit JSON.
+- Independently inspected the downloaded MP4 metadata: 1080x1920, 24 fps, 48 kHz stereo audio, approximately 67.46 seconds. Technical QC reports pass, 34 sampled frames, zero errors/warnings and no OCR edge-text boxes.
+- Human contact-sheet review found a release-blocking issue: the generated closing card still displays “Drop a topic in the comments!” despite removal of the child-directed comment prompt from the shared script template/guide. The advisory audit did not catch this renderer-generated end card. Trace and remove/replace this renderer-level prompt, add a regression test, then rerender and inspect the final frame. Do not accept or publish this pilot yet.
+- Audit JSON reports 132 spoken words, opening question/topic cue, visual beats and cause/effect candidates; it also flags an open-loop review. It is heuristic only and does not prove retention, search demand, factual accuracy or narration sync. Full playback/audio-sync and factual/editorial review remain open.
+- Confirmed AInation PR #68 baseline matrix run 51779032043 and CurioKids PR #68 baseline matrix run 51779035232 both completed successfully; all five render jobs in each matrix passed. This is render/QC evidence, not final human acceptance. Known AInation mobile-readability issues (small/dense EP049/EP069/EP089 boards) still need fixes/review.
+- PR #68 in both repositories and CurioKids PR #72 remain open/unmerged. The separate AI Production Enhancement plan remains reviewed only; no work package selected or started. No upload, schedule, publishing or production-default change.
