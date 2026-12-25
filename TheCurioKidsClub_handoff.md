@@ -178,3 +178,11 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Rechecked the updated PR #71 head `cd9769102de2fbb4dba9fa6a4d5478c454f34b2d`: all four required workflows passed — Language badge checks, Growth engine tests, CurioKids publish schedule tests, and CurioKids episode and queue validation.
 - PR #71 remains open and unmerged pending owner approval. After merge, trigger a fresh Spanish workflow run with `SCRIPT_IN=scripts/what-is-christmas-santa-kindness.txt` and `LANG_IN=es`; do not retry the older run because it is pinned to the earlier commit.
 - The fix touches only language-specific duplicate-upload state selection and its regression test; schedule configuration is unchanged.
+
+
+## 2026-12-25T17:35:29+05:30 — visual baseline review and growth pilot handoff
+- CurioKids Phase 1 PR #68 exact-head CI and five-episode render matrix run 51779035232 passed. MP4/contact-sheet review completed for EP012/027/050/066/070. The EP050/EP070 OCR edge warnings were inspected at full resolution and are false positives (“aaa”/“LOW.”), not clipped text. EP070 Blender story assets are present in its artifact.
+- AInation PR #68 exact-head CI and five-episode render matrix run 51779032043 passed. Contact-sheet review completed for EP004/035/049/069/089; technical content is often too small relative to hosts, some opening boards are blank, and EP089 code/proof boards are dense. Detailed playback/audio sync review remains open.
+- New task from main: audit the script planner/template and choose one unpublished pilot. Reviewed CurioKids visual_planner.py and script2episode.py; selected EP113 (Who Discovered Electricity?) as the English-first pilot candidate. Current script has a child-directed comment-section CTA; remove it before any pilot render/release.
+- Draft PR #72: https://github.com/ambujkhanna/The-CurioKids-Club/pull/72. Advisory audit/tests and topic-specific search-intent/measurement brief added. Growth engine unit-test run 51782066231 passed. PR remains unmerged; no script/queue/metadata/live channel state or publishing behavior changed.
+- Next: revise EP113 pilot script on a feature branch, add natural search-intent phrasing and B.O.R.E./H.V.C. structure, render only, inspect at phone size, then prepare matched-cohort measurement plan. Keep all publishing and rollout gates owner-controlled.
