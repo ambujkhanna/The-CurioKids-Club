@@ -15,6 +15,23 @@ class VisualPlanAuditTests(unittest.TestCase):
         findings = audit_episode(episode)
         self.assertIn("process_on_generic_board", [f["code"] for f in findings])
 
+    def test_cue_driven_steps_board_is_accepted(self):
+        episode = {"lines": [{
+            "text": "First the seed opens, then a root grows down.",
+            "board": {"type": "steps", "items": [
+                {"label": "Seed opens", "cue": "opens"},
+                {"label": "Root grows", "cue": "root"},
+            ]},
+        }]}
+        self.assertEqual(audit_episode(episode), [])
+
+    def test_relevant_image_hero_is_accepted(self):
+        episode = {"lines": [{
+            "text": "First it makes a chrysalis.",
+            "board": {"type": "big", "icon": "img:Animals/pupa", "text": "Chrysalis"},
+        }]}
+        self.assertEqual(audit_episode(episode), [])
+
     def test_dedicated_animated_scene_is_not_flagged_for_process(self):
         episode = {"lines": [{
             "text": "First the seed opens, then roots grow down.",
