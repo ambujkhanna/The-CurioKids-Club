@@ -45,3 +45,10 @@
 - PR #63 latest head d061b51b8b35aaae2f38dfa4ed1ef42b768316ab: planner-checks, validate, test and unit-tests all passed. After reducing false positives, all five selected CurioKids manifests report zero warnings from the current conservative storyboard audit.
 - Baseline media remains 1/5 selected episode IDs verified (EP012 Spanish variant only); English EP012 and EP027/050/066/070 remain outstanding. EP048 Spanish is an extra non-baseline sample.
 - Manual workflow dispatch is not available through the connected GitHub integration. The new workflow becomes dispatchable after the PR is approved and merged; no merge or publishing action performed.
+
+
+## 2026-12-25T15:20:00+05:30 — QC preview wiring and final validation
+
+- PR #62 latest head ce4b011bcef2dd485068eba0298173b323b64f16: all four CI checks passed after fixing GitHub Actions expression interpolation and adding frame-rate validation. The new manual preview workflow is English-only, uses Kokoro and --dry-run, and saves QC JSON with each MP4. No publishing credentials or state commits are used.
+- PR #63 latest head d061b51b8b35aaae2f38dfa4ed1ef42b768316ab: all four CI checks passed; the selected five manifest audits report zero findings.
+- After PR #62 is approved/merged, use the new CurioKids Native Episode Preview workflow to render EP012/027/050/066/070 in English. Manual workflow dispatch is not available through the connected GitHub integration. No merge performed.
