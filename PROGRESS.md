@@ -582,3 +582,13 @@
 - Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
 - Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
 - No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-25T23:30:00+05:30 — renderer-level kids CTA fix implemented; fresh validation pending
+
+- Traced the EP113 closing-card comment prompt to `pipeline/cta.py`, not the pilot script: the legacy card, action-bar and pop end-card implementations all called the shared topic bubble without checking the Made-for-Kids flag.
+- Updated PR #72 branch so `_topic_bubble(..., kids=True)` is a no-op and all three end-card styles forward their `kids` flag. Added `tests/test_cta_kids_safety.py`, a dependency-free AST regression test checking the guard and all three call sites.
+- Commits: renderer fix `f1a2b4a885d73f09f03db8efb35a17409a7cf591`; regression test `5ca17adf7d0043878a915dd6bd4258d17a804afd`; dependency-free test refinement `526a9a574647f1f9c812d9065d794e4b9aab8808`. Updated PR #72 description with the findings and remaining validation gates.
+- The AST regression logic was checked independently; however, GitHub currently reports no workflow run or commit status for the latest PR head. Do not treat this as CI validation. Fresh workflow execution and a new EP113 render/contact-sheet review are still required.
+- Baseline evidence remains: AInation and CurioKids each rendered all five selected episodes successfully with technical QC. This does not close Phase 1: full playback/audio-sync review, visual readability fixes, and regression validation remain outstanding. AInation EP049/EP069/EP089 mobile card readability remains a known issue.
+- No PR merged, no publishing/upload/schedule, no production defaults changed. AI Production Enhancement work packages remain unselected.
