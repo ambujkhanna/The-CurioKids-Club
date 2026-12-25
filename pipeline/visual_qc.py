@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Dependency-light MP4 sanity and sampled-frame QC.
+
+Checks stream metadata, audio presence, and sampled grayscale frames.
+This is a first-pass technical QC gate, not OCR, semantic relevance, or editorial
+approval. Requires ffprobe and ffmpeg on PATH.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+
+def _run_json(command: list[str]) -> dict:
+    result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=60)
+    return json.loads(result.stdout)
+
+
+def probe_media(path: str, ffprobe: str = "ffprobe") -> dict:
+    data = _run_json([ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", path])
+    streams = data.get("streams", [])
+    video = next((s for s in streams if s.get("codec_type") == "video"), None)
+    audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    if video is None:
+        raise ValueError("no video stream found")
+    duration = float(video.get("duration") or data.get("format", {}).get("duration") or 0)
+    rate = video.get("avg_frame_rate") or video.get("r_frame_rate") or "0/1"
+    try:
+        numerator, denominator = rate.split("/", 1)
+        fps = float(numerator) / float(denominator) if float(denominator) else 0.0
+    except (ValueError, ZeroDivisionError):
+        fps = 0.0
+    return {
+        "duration_seconds": round(duration, 3),
+        "width": int(video.get("width") or 0),
+        "height": int(video.get("height") or 0),
+        "fps": round(fps, 3),
+        "video_codec": video.get("codec_name"),
+        "audio_present": audio is not None,
+        "audio_codec": audio.get("codec_name") if audio else None,
+        "format": data.get("format", {}).get("format_name"),
+    }
+
+
+def sample_times(duration: float, interval: float, limit: int = 120) -> list[float]:
+    if duration <= 0 or interval <= 0:
+        return []
+    count = min(limit, max(1, int(math.ceil(duration / interval))))
+    return [round(min(duration * 0.5, i * interval + min(0.25, interval / 4)), 3)
+            for i in range(count)]
+
+
+def decode_sample(path: str, at: float, ffmpeg: str = "ffmpeg",
+                  width: int = 64, height: int = 36) -> bytes:
+    command = [
+        ffmpeg, "-v", "error", "-ss", str(at), "-i", path,
+        "-frames:v", "1", "-vf", "scale=" + str(width) + ":" + str(height) + ":flags=area,format=gray",
+        "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1",
+    ]
+    result = subprocess.run(command, check=True, capture_output=True, timeout=30)
+    expected = width * height
+    if len(result.stdout) != expected:
+        raise ValueError("sample at %.3fs returned %d bytes; expected %d" % (at, len(result.stdout), expected))
+    return result.stdout
+
+
+def frame_stats(frame: bytes) -> dict:
+    if not frame:
+        raise ValueError("empty frame sample")
+    values = list(frame)
+    return {
+        "mean_luma": round(statistics.fmean(values), 2),
+        "std_luma": round(statistics.pstdev(values), 2),
+        "near_black_ratio": round(sum(v < 16 for v in values) / len(values), 4),
+    }
+
+
+def frame_delta(previous: bytes, current: bytes) -> float:
+    if len(previous) != len(current) or not previous:
+        raise ValueError("frame samples must be non-empty and equal length")
+    return statistics.fmean(abs(a - b) for a, b in zip(previous, current))
+
+
+def inspect_video(path: str, sample_interval: float = 2.0,
+                  expected_size: tuple[int, int] | None = None,
+                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg") -> dict:
+    media = probe_media(path, ffprobe=ffprobe)
+    errors: list[str] = []
+    warnings: list[str] = []
+    if media["duration_seconds"] <= 0:
+        errors.append("video duration is missing or zero")
+    if media["width"] <= 0 or media["height"] <= 0:
+        errors.append("video dimensions are invalid")
+    if not media["audio_present"]:
+        errors.append("audio stream is missing")
+    if media["fps"] and media["fps"] < 20:
+        warnings.append("low frame rate: %.3f fps" % media["fps"])
+    if expected_size and (media["width"], media["height"]) != tuple(expected_size):
+        warnings.append(
+            "dimensions are %dx%d; expected %dx%d" %
+            (media["width"], media["height"], expected_size[0], expected_size[1])
+        )
+    samples = []
+    previous = None
+    for at in sample_times(media["duration_seconds"], sample_interval):
+        frame = decode_sample(path, at, ffmpeg=ffmpeg)
+        stats = frame_stats(frame)
+        sample = {"time_seconds": at, **stats}
+        if stats["near_black_ratio"] >= 0.98 and stats["std_luma"] < 5:
+            sample["near_black"] = True
+        if previous is not None:
+            delta = frame_delta(previous, frame)
+            sample["mean_delta_from_previous"] = round(delta, 3)
+            if delta <= 0.25:
+                sample["same_as_previous_sample"] = True
+        samples.append(sample)
+        previous = frame
+    black = [s for s in samples if s.get("near_black")]
+    frozen = [s for s in samples if s.get("same_as_previous_sample")]
+    if black:
+        warnings.append(
+            "%d sampled frame(s) are nearly black; inspect timestamps %s" %
+            (len(black), ", ".join(str(s["time_seconds"]) for s in black[:8]))
+        )
+    if frozen:
+        warnings.append(
+            "%d adjacent sample pair(s) look identical; these may be intentional holds" % len(frozen)
+        )
+    if not samples:
+        errors.append("no frames could be sampled")
+    return {
+        "file": str(Path(path)),
+        "status": "fail" if errors else ("warning" if warnings else "pass"),
+        "media": media,
+        "sample_interval_seconds": sample_interval,
+        "sampled_frame_count": len(samples),
+        "samples": samples,
+        "errors": errors,
+        "warnings": warnings,
+        "scope_note": (
+            "Automated technical screening only. It does not verify OCR/text clipping, "
+            "topic relevance, narration synchronization, visual aesthetics, or factual accuracy."
+        ),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video", help="MP4 or other ffprobe-readable video")
+    parser.add_argument("--sample-interval", type=float, default=2.0)
+    parser.add_argument("--expect-width", type=int)
+    parser.add_argument("--expect-height", type=int)
+    parser.add_argument("--json-out")
+    parser.add_argument("--strict", action="store_true",
+                        help="return non-zero for warnings as well as errors")
+    parser.add_argument("--ffprobe", default="ffprobe")
+    parser.add_argument("--ffmpeg", default="ffmpeg")
+    args = parser.parse_args(argv)
+    if (args.expect_width is None) != (args.expect_height is None):
+        parser.error("--expect-width and --expect-height must be supplied together")
+    try:
+        report = inspect_video(
+            args.video, sample_interval=args.sample_interval,
+            expected_size=(args.expect_width, args.expect_height)
+            if args.expect_width is not None else None,
+            ffprobe=args.ffprobe, ffmpeg=args.ffmpeg,
+        )
+    except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+        report = {"file": args.video, "status": "fail", "errors": [str(exc)], "warnings": []}
+    rendered = json.dumps(report, indent=2, ensure_ascii=False)
+    print(rendered)
+    if args.json_out:
+        Path(args.json_out).write_text(rendered + "\n", encoding="utf-8")
+    if report["status"] == "fail" or (args.strict and report["warnings"]):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
