@@ -6,9 +6,15 @@ on:
       - "pipeline/scenes.py"
       - "pipeline/episode_engine.py"
       - "pipeline/validate_episode.py"
+      - "pipeline/visual_qc.py"
+      - "pipeline/visual_plan_audit.py"
+      - "tests/test_visual_plan_audit.py"
+      - "tests/test_visual_qc.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-scene-tests.yml"
+      - ".github/workflows/curiokids-native-episode-preview.yml"
+      - ".github/workflows/curiokids-phase1-baseline-preview.yml"
 
 permissions:
   contents: read
@@ -23,6 +29,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check Python syntax
-        run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py
+        run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py pipeline/visual_qc.py pipeline/visual_plan_audit.py
+      - name: Test video QC screening
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_qc.py' -v
+      - name: Test storyboard plan audit
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p "test_visual_plan_audit.py" -v
+      - name: Audit selected baseline visual plans (warnings only)
+        run: PYTHONPATH=pipeline python pipeline/visual_plan_audit.py episodes/ep012-where-rain-comes-from/episode.json episodes/ep027-plants-make-food/episode.json episodes/ep050-why-astronauts-float/episode.json episodes/ep066-caterpillar-to-butterfly/episode.json episodes/ep070-seed-grows-into-tree/episode.json
       - name: Validate every episode
         run: python pipeline/validate_episode.py episodes/*/episode.json
