@@ -95,7 +95,7 @@ def end_card(c, t, t0, K, kids=False, cx=540, cy=880):
     c.drawRRect(panel, _p(K, "#FFFDF5")); c.drawRRect(panel, _p(K, NAVY, 5))
     head = "Ask a grown-up to subscribe & like!" if kids else "Enjoyed it? Subscribe, like & share!"
     _text(c, K, head, cx, cy - 78, 32, NAVY)
-    if u > 1.2:  # "drop a topic" bubble pops in under the card (owner, 2026-11-21)
+    if u > 1.2 and not kids:  # Never show comment/topic prompts on Made-for-Kids cards.
         a_ = _ease((u - 1.2) / 0.35); bw, bh = 640, 70; by = cy + 92
         c.save(); c.translate(cx, by); c.scale(0.85 + 0.15 * a_, 0.85 + 0.15 * a_)
         bub = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-bw / 2, -bh / 2, bw, bh), bh / 2, bh / 2)
