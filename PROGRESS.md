@@ -507,3 +507,10 @@
 - Started the new main-branch growth task. Audited pipeline/visual_planner.py, pipeline/script2episode.py, scripts/TEMPLATE.txt and scripts/README.md; selected unpublished/rendered EP113 as the pilot candidate. Found an existing child-directed comment-section prompt that must be removed in the pilot.
 - Draft PR #72 adds advisory script audit + tests + EP113 search-intent/retention brief. Growth unit tests passed in run 51782066231. Search terms are semantic candidates, not demand-ranked. No script/episode was rewritten, no queue or live state changed, no publishing action performed.
 - PR #68 remains unmerged; PR #72 remains draft/unmerged. No production changes.
+
+
+## 2026-12-25T17:40:18+05:30 — EP113 pilot script and render-only preview added
+- PR #72 now includes the revised pilot script, child-safe shared template/guide, a PR-triggered render-only workflow, and the advisory audit output in the artifact. The final payoff line explicitly resolves the opening “who discovered electricity?” question.
+- Pilot script validation passed in the initial preview run. Advisory audit unit tests passed; latest Growth engine unit tests and episode/queue validation passed. A second exact-head CI set is running after the final template/payoff changes.
+- Render-only preview run 51782543976 is still executing its render step; no MP4/QC artifact is available for inspection yet. A subsequent exact-head run is queued after the workflow/audit integration update.
+- No production episode manifest, language route, queue, state, metadata, credentials or live channel settings were changed. No upload or publishing action.
