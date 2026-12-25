@@ -37,3 +37,11 @@
 - EP012 Spanish preliminary review shows a relevant, progressively built water-cycle board, readable captions and no sampled black/frozen frames. The English EP012 render remains outstanding.
 - Task 1.1: 1/5 selected episode IDs verified (Spanish variant only). EP027, EP050, EP066 and EP070 remain outstanding; Task 1.2/1.3/1.5 remain open pending remaining evidence and fixes.
 - No PR merged, no publishing, and no production workflow behavior changed.
+
+
+## 2026-12-25T15:15:00+05:30 — render-only preview workflow and audit refinement
+
+- PR #62 latest head df5ac7a2314cd3fc713b7cf7df535493a5ee6bca: test, unit-tests, validate-visual-scenes and validate all passed. Adds a manual CurioKids native baseline preview workflow for EP012/027/050/066/070. It uses Kokoro, --dry-run, runner-local state, no publishing credentials, sampled-frame QC and a JSON report artifact.
+- PR #63 latest head d061b51b8b35aaae2f38dfa4ed1ef42b768316ab: planner-checks, validate, test and unit-tests all passed. After reducing false positives, all five selected CurioKids manifests report zero warnings from the current conservative storyboard audit.
+- Baseline media remains 1/5 selected episode IDs verified (EP012 Spanish variant only); English EP012 and EP027/050/066/070 remain outstanding. EP048 Spanish is an extra non-baseline sample.
+- Manual workflow dispatch is not available through the connected GitHub integration. The new workflow becomes dispatchable after the PR is approved and merged; no merge or publishing action performed.
