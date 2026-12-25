@@ -75,3 +75,11 @@
 - CI and the five-episode render matrix are starting. Each preview uses Kokoro, --dry-run, runner-local state, no publishing credentials and uploads MP4 + QC JSON for seven days.
 - This consolidated PR supersedes smaller CurioKids Phase 1 PRs #63/#66 once CI and renders complete. They remain open until then.
 - No merge or publishing action performed.
+
+
+## 2026-12-25T16:20:00+05:30 — CurioKids baseline preview uncovered Blender prerequisite
+
+- Initial consolidated render matrix run 51768312261 exposed one actionable issue: EP070 failed before MP4 creation because the required out/blender/story/01_seed_wakes.png file was missing. The selected EP070 manifest requires four Blender-generated story assets; the daily pipeline does not generate these assets automatically.
+- Draft PR #68: https://github.com/ambujkhanna/The-CurioKids-Club/pull/68 adds a conditional Blender install and runs pipeline/blender/create_story_assets.py before the EP070 render. It retains render-only/no-credentials safety and QC artifacts. CI and a fresh five-episode matrix are queued.
+- The other four jobs from run 51768312261 remain in progress; their artifacts will be checked independently. The initial EP070 failure is not being counted as a baseline render.
+- No merge or publishing action performed.
