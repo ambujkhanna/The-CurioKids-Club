@@ -164,7 +164,7 @@ def build(path):
     est = words / 2.6 + len(lines) * 0.75 + 1.5
     if est > 170: probs.append(f"too long: about {words} words ≈ {est:.0f} s - keep under ~180 words (Shorts max 180 s)")
     if est < 22: probs.append(f"too short: about {words} words ≈ {est:.0f} s - write at least ~50 words")
-    if probs: return None, None, probs
+    if probs: return None, None, None, probs
     # ---------------------------------------------------------------- episode
     q = re.sub(r"\s*(fun facts for kids|explained simply)\s*$", "", re.sub(r"[^\w\s?!',.:-]", "", title), flags=re.I).strip(" |-")
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
