@@ -27,3 +27,13 @@
 - It is deliberately opt-in and is not wired into scheduled publishing. It does not claim OCR/clipping, topic relevance, character continuity, narration synchronization or editorial approval.
 - Task 1.4 has an initial automated technical screening component, not full completion. Task 1.1 still awaits matching baseline MP4s and frame review. Task 1.2/1.3/1.5 remain open.
 - No merge, publish, or production workflow behavior changed.
+
+
+## 2026-12-25T15:06:00+05:30 — Phase 1 visual audit and baseline evidence
+
+- PR #62 (sampled-frame MP4 QC): https://github.com/ambujkhanna/The-CurioKids-Club/pull/62 — 4 CI checks passed. Adds opt-in ffprobe/ffmpeg technical screening, sampled black/freeze indicators, unit tests and docs. It is not wired into scheduled publishing.
+- PR #63 (narration-to-visual plan audit): https://github.com/ambujkhanna/The-CurioKids-Club/pull/63 — planner-checks, validate, test and unit-tests passed. Selected baseline manifest audit findings: EP012 line 4 uses a generic steps board for a process explanation; EP066 line 8 uses a generic big-board for the chrysalis transformation. EP027, EP050 and EP070 had no findings from these conservative rules. Findings are warnings, not automatic edits.
+- Verified baseline media now available: EP012 Spanish variant (run 51220986478, artifact 17617520463). Its Spanish sidecar matches current main. EP048 Spanish (run 51703929931, artifact 17817810643) was also reviewed as a non-baseline sample and does not count toward the selected five.
+- EP012 Spanish preliminary review shows a relevant, progressively built water-cycle board, readable captions and no sampled black/frozen frames. The English EP012 render remains outstanding.
+- Task 1.1: 1/5 selected episode IDs verified (Spanish variant only). EP027, EP050, EP066 and EP070 remain outstanding; Task 1.2/1.3/1.5 remain open pending remaining evidence and fixes.
+- No PR merged, no publishing, and no production workflow behavior changed.
