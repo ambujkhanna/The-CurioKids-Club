@@ -282,3 +282,42 @@ Owner approved fixing the existing CurioKids analytics pipeline and generating f
 
 
 Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement initiative
+
+- Owner requested a detailed task-by-task, phased implementation plan using Mimvox, MiniMax AI, Diagram Design, ECC/ECC Tools and selected AI agent harness patterns.
+- Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on `docs/ai-production-enhancement-plan-2026-12-25`.
+- Plan sequence: baseline and safeguards → ECC-inspired agent/quality harness → Diagram Design and geometry validation → local Mimvox voice benchmark → optional MiniMax API benchmark → render-only channel pilots → controlled rollout and analytics measurement.
+- Cost policy: local/free-first; no paid subscription, API usage or purchase without explicit owner approval. API keys, if later required, belong only in local environment/GitHub Actions Secrets.
+- Licence clarification: Mimvox README states free personal use and a one-time commercial licence for paid work. Channel ownership alone does not settle whether monetized/sponsored/affiliate video production is commercial; confirm before production use. Personal/non-commercial local evaluation can proceed subject to current terms.
+- Preserve existing channel defaults, voice rights/consent, visual identities, publishing settings and owner review gates. No production code or settings changed in this planning session.
+
+
+## 2026-12-25 — Owner implementation inputs
+- Owner confirmed neither channel is currently monetized.
+- Owner supplied workstation details: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64; Intel processor reported at ~2.2 GHz; BIOS 1.11.0 dated 2025-12-24. Exact CPU SKU, RAM, GPU/VRAM and available disk space remain outstanding.
+- Owner selected local-first execution. MiniMax hosted API/account/key/costs are deferred; no cloud calls or paid usage without explicit new approval.
+- Adjusted sequence to prioritize local inventory, harness and diagram/visual tasks. Voice-model feasibility remains gated on hardware inventory and licence verification.
+- No code, dependencies, model downloads, credentials, external uploads, API calls or publishing settings changed.
+
+
+## 2026-12-25 — Additional hardware inventory
+- Owner confirmed 32.0 GB RAM, Intel Core Ultra 7 265H (16 cores / 16 logical processors), and Intel Arc 140T GPU (reported 16 GB). MirrorOp Virtual Graphics Adaptor also appears in the device listing.
+- Treat the GPU memory figure as unverified dedicated/shared memory; verify in Task Manager or Intel graphics utility. Do not treat the virtual display adapter as compute hardware and do not assume CUDA compatibility.
+- Remaining inventory item: free disk space on the intended model drive. Favor small/quantized benchmarks with CPU fallback and documented Windows/Intel support.
+
+
+## 2026-12-25 — Owner decision: MiniMax excluded; storage confirmed
+- Owner prefers to avoid MiniMax because its API is not available on the free tier. The earlier optional MiniMax API benchmark is removed from the plan. No MiniMax account/key/API or paid/cloud dependency will be introduced unless the owner explicitly changes this decision.
+- Owner supplied disk inventory: C: has 618.8 GB free; another volume shows 8.8 GB free with no drive letter. C: is the intended model-storage drive for planning.
+- Local-first/free tooling remains the direction. GPU memory type still needs verification; use small, licensed, Windows/Intel-compatible models with CPU fallback.
+
+
+## 2026-12-25T17:00:00+05:30 — Execution handoff prepared
+- [x] Added `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` with selectable work packages, dependencies, deliverables, process, validation, rollback, approval gates and resume prompt.
+- [x] Initiative is ready for task selection; no implementation package has been assigned or started.
+- [x] MiniMax remains excluded by owner decision; local-first/free tooling and no paid/cloud dependency remain the constraints.
+- [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
+- [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
+- No downloads, installations, production changes, publishing actions or merges.
