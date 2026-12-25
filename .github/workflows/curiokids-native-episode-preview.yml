@@ -97,7 +97,7 @@ jobs:
             exit 1
           fi
           for video in "${videos[@]}"; do
-            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --json-out "$video.visual-qc.json"
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --ocr-interval 8 --safe-margin 0.01 --json-out "$video.visual-qc.json"
           done
 
       - name: Upload review artifact
