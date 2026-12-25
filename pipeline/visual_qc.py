@@ -126,7 +126,7 @@ def near_edge_text_boxes(tsv: str, image_width: int, image_height: int,
     margin_x = image_width * margin_ratio
     margin_y = image_height * margin_ratio
     findings = []
-    rows = csv.DictReader(io.StringIO(tsv), delimiter="\\t")
+    rows = csv.DictReader(io.StringIO(tsv), delimiter="\t")
     for row in rows:
         text = (row.get("text") or "").strip()
         if not text:
