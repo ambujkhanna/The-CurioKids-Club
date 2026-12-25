@@ -256,7 +256,25 @@
       "status": "uploaded",
       "video_id": "nyTr3k-7cy4",
       "url": "https://www.youtube.com/shorts/nyTr3k-7cy4",
-      "uploaded_at": "2026-12-25T15:25:06+05:30"
+      "uploaded_at": "2026-12-25T15:25:06+05:30",
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfQu\u00e9 es la Navidad? La bondad de Santa | What Is Christmas? \ud83c\udf84 Santa's Kindness Story for Kids",
+        "rendered_at": "2026-12-25T16:49:26+05:30",
+        "duration_s": 87.91,
+        "publish_at_ist": "2026-12-25T16:49+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "skipped (not chosen in 'Where to post')",
+        "instagram": "posted (reel 17996818871865428) with the 2 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "BmgCx_Nby8I",
+        "url": "https://www.youtube.com/shorts/BmgCx_Nby8I",
+        "uploaded_at": "2026-12-25T16:53:21+05:30"
+      },
+      "thumbnail_checked": "2026-12-25T16:53+05:30 set"
     }
   }
 }
