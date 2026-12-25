@@ -112,9 +112,9 @@ def decode_ocr_sample(path: str, at: float, ffmpeg: str = "ffmpeg",
 def run_tesseract(image_png: bytes, tesseract: str = "tesseract") -> str:
     result = subprocess.run(
         [tesseract, "stdin", "stdout", "tsv"],
-        input=image_png, check=True, capture_output=True, text=True, timeout=30,
+        input=image_png, check=True, capture_output=True, timeout=30,
     )
-    return result.stdout
+    return result.stdout.decode("utf-8", errors="replace")
 
 
 def near_edge_text_boxes(tsv: str, image_width: int, image_height: int,
@@ -181,6 +181,8 @@ def inspect_video(path: str, sample_interval: float = 2.0,
         stats = frame_stats(frame)
         sample = {"time_seconds": at, **stats}
         if ocr:
+            if media["width"] <= 0 or media["height"] <= 0:
+                raise ValueError("cannot run OCR with invalid video dimensions")
             png = decode_ocr_sample(path, at, ffmpeg=ffmpeg)
             scaled_width = 960
             scaled_height = max(2, int(media["height"] * scaled_width / media["width"]) // 2 * 2)
