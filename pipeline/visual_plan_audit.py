@@ -50,12 +50,21 @@ def audit_episode(episode: dict, max_label_chars: int = 24, max_scene_items: int
                 "message": "Process/change narration has no explicit board scene.",
             })
         elif has_process_cue and board_type in GENERIC_TYPES:
-            findings.append({
-                "line": index + 1, "severity": "warning",
-                "code": "process_on_generic_board",
-                "message": "Process/change narration uses a generic board instead of a dedicated animated scene.",
-                "board_type": board_type,
-            })
+            items_for_process = board.get("items", []) if isinstance(board, dict) else []
+            cue_driven_steps = (
+                board_type == "steps" and bool(items_for_process)
+                and all(isinstance(item, dict) and item.get("cue") for item in items_for_process)
+            )
+            relevant_image_hero = (
+                board_type == "big" and str(board.get("icon", "")).startswith("img:")
+            )
+            if not (cue_driven_steps or relevant_image_hero):
+                findings.append({
+                    "line": index + 1, "severity": "warning",
+                    "code": "process_on_generic_board",
+                    "message": "Process/change narration uses a generic board instead of a dedicated animated scene.",
+                    "board_type": board_type,
+                })
 
         items = board.get("items", []) if isinstance(board, dict) else []
         labels = [str(item.get("label", "")) for item in items if isinstance(item, dict)]
