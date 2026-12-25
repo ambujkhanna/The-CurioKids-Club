@@ -234,3 +234,11 @@ The owner supplied additional workstation details:
 - **Remaining inventory item:** available free space on the intended model drive. Confirm GPU memory type/availability in Task Manager (Performance → GPU) or Intel's graphics utility before model sizing.
 
 **Feasibility guidance:** Proceed with CPU-capable and Intel-graphics-compatible small/quantized model benchmarks only after checking runtime support. Prefer a small download and short inference smoke test. Do not assume CUDA compatibility; prioritize runtimes with documented Intel/Windows support or CPU fallback. Do not download large model weights or change drivers as part of inventory.
+
+
+### Owner decision and storage inventory — 2026-12-25
+
+- **MiniMax is excluded from the planned implementation.** The owner prefers not to depend on it because API access is not available on the free tier. Do not create a MiniMax account, request/store an API key, call its hosted API, or introduce a paid/cloud dependency. This supersedes earlier references to an optional MiniMax API benchmark; that benchmark is removed from the roadmap. Reconsider only if the owner explicitly asks.
+- **Model storage drive:** C: has 618.8 GB free, which is sufficient to begin a cautious local-model evaluation. A separate volume reports 8.8 GB free but has no drive letter in the supplied output; it is not the target model drive.
+- Keep downloads small and deliberate. Check individual model sizes, licenses, runtime compatibility, and disk headroom before downloading. Do not install or download anything until the relevant task/approval gate.
+- GPU memory reporting (16 GB) remains unverified as dedicated versus shared memory; confirm before selecting GPU-heavy models. CPU fallback remains required.
