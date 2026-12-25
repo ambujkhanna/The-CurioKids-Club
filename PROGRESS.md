@@ -491,3 +491,11 @@
 
 - [x] Added the timestamped documentation policy to all three project tracking documents.
 - [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.
+
+
+## 2026-12-25T15:49:00+05:30 — CurioKids growth roadmap expanded: watch time + discovery
+- Added a CurioKids-specific workstream for natural child/parent search intent, B.O.R.E., H.V.C., context-appropriate P.A.S. and truthful seamless loops; first-frame clarity, simple learning loops, cause-and-effect visuals, mobile packaging, native cross-platform distribution and matched-cohort measurement.
+- Added explicit Made for Kids/child-safety guardrails: no child-directed comment/pinned-comment/DM prompts or personal-data requests; use appropriate parent-facing and related-learning CTAs only where permitted.
+- Next task is an advisory script-planner audit and one unpublished, child-safe pilot. Existing Mia/Leo/Dad identity and approved language strategy remain unchanged.
+- Planning/documentation only. No code, scripts, episodes, workflow, upload, schedule, credentials, metadata or live channel state changed. No implementation or performance outcome is claimed.
+- Timestamp: 2026-12-25T15:49:00+05:30.
