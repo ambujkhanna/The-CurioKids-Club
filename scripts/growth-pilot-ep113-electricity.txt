@@ -1,0 +1,21 @@
+TITLE: Who Discovered Electricity? ⚡ Electricity for Kids
+COVER: WHO FOUND IT?
+DESCRIPTION: Who discovered electricity? Learn what electricity is, where people first studied it, and how batteries and generators help us use it.
+HASHTAGS: #Electricity #ScienceForKids #FunFacts
+TAGS: who discovered electricity, what is electricity for kids, how does electricity work, electricity explained for kids, science for children
+TITLE_BOARD: ⚡ Lightning -> 💡 Electricity
+BACKDROP: playroom
+---
+LEO: Mia, who discovered electricity?
+MIA: No one person invented it. Electricity is a kind of energy found in nature, like lightning. | ⚡ Nature's energy
+LEO: So where did people learn about it?
+MIA: Benjamin Franklin studied lightning and electricity. | 🪁 Studying lightning
+LEO: Did he make a battery?
+MIA: No. Alessandro Volta built an early battery that could provide a steady electric current. | 🔋 Early battery
+LEO: How do magnets help make electricity?
+MIA: Michael Faraday showed that changing magnetic fields can produce electric current. | 🧲 Moving magnets
+MIA: That idea helped people build generators, which make electric current. | ⚙️ Generators
+LEO: How does electricity help us today?
+MIA: It powers lights, computers and hospital machines when it is used safely. | 💡 Everyday uses
+LEO: So who discovered electricity?
+MIA: That is why no one person discovered electricity. People studied it and learned to use it over time. Ask a grown-up to subscribe to The Curio Kids Club for more science.
