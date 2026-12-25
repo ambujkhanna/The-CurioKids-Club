@@ -11,4 +11,4 @@ LEO: Mia, how do bees make honey?
 MIA: It starts with flowers! Bees sip a sweet juice called nectar.   | 🌸 Sweet nectar
 LEO: Like drinking juice with a straw?
 # ... more lines ... then, just before the subscribe line:
-LEO: What should we explore next? (Use a parent-facing next step only if it fits this lesson.)
+# Optional: end with a clear factual answer. A parent-facing next step is allowed only if appropriate; never ask children to comment, DM or share personal details.
