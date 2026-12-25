@@ -11,6 +11,11 @@ class VisualQCTests(unittest.TestCase):
         self.assertEqual(sample_times(0, 1), [])
         self.assertEqual(sample_times(10, 0), [])
 
+    def test_capped_sampling_still_covers_the_full_video(self):
+        values = sample_times(1000.0, 1.0)
+        self.assertEqual(len(values), 120)
+        self.assertGreater(values[-1], 990.0)
+
     def test_frame_stats_detect_near_black_image(self):
         stats = frame_stats(bytes([0, 4, 8, 12]))
         self.assertEqual(stats["mean_luma"], 6.0)
