@@ -1,3 +1,11 @@
+## 2026-12-25T15:05:00+05:30 — Christmas run 51762970655 diagnosis and script fix
+- Run [51762970655](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51762970655) checked out `b6a29cf18822eaf489286eff86f1868554e88f15`, used `scripts/what-is-christmas-santa-kindness.txt`, and was dispatched with `LANG_IN=es`.
+- It stopped in script validation before rendering: Hindi combined title exceeded the 100-character combined-title limit, and Hindi line 11 contained Latin-script brand words.
+- Fixed `TITLE_HI` to a shorter title and transliterated the final Hindi CTA brand name into Devanagari. Script commit: `f68cc51fa90274f86b5865200aaae455360c09a1`.
+- Important language limitation: the custom-script converter currently creates `hi.json` from `HI:` lines, but does not create `es.json` or parse Spanish `ES:` lines. Therefore this custom script is currently eligible for English/Hindi, not Spanish; selecting `es` will not produce a Spanish version.
+- Next run must use language `hi` to validate/render Hindi, or `en` for English. Spanish requires a separate implementation adding Spanish script content/conversion; do not claim Spanish support for this custom script yet.
+- No render or upload occurred in run 51762970655; no publication confirmed.
+
 ## 2026-12-25T15:00:00+05:30 — Christmas episode validation fix
 - Added required `TITLE_HI` and `DESCRIPTION_HI` metadata to `scripts/what-is-christmas-santa-kindness.txt` after Actions run 51762309491 failed Hindi validation.
 - Script fix committed to main: `b2b23d77cd5caf79477fdaef9cda27041489148d`.
