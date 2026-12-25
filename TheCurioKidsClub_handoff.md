@@ -118,3 +118,12 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - **Code finding:** `pipeline/script2episode.py` only handles `HI:` dialogue translations and writes `hi.json`; it has no `ES:` parsing or `es.json` generation. This confirms the existing custom-script converter limitation.
 - **Outcome:** no render, MP4 artifact, upload or publish. Setup steps passing do not imply video generation.
 - **Next:** implement Spanish metadata/dialogue/board localization generation and validation in a dedicated feature branch, add regression tests and update the script guide. Then run Spanish dry-run, inspect the resulting MP4 and only publish after explicit review/approval.
+
+
+## 2026-12-25T15:43:53+05:30 — Spanish custom-script fix handoff
+- **PR:** https://github.com/ambujkhanna/The-CurioKids-Club/pull/69
+- **Branch:** `fix/spanish-custom-script-christmas` (pushed; not merged).
+- **Code:** `pipeline/script2episode.py` now parses `ES:` and Spanish metadata, writes `es.json`, localizes board labels/cues while retaining board structure/icons, and invokes `check_es()`.
+- **Episode:** Christmas/Santa script now includes `TITLE_ES` and 12 Spanish dialogue translations alongside EN/HI.
+- **Checks:** GitHub commit status currently pending with no checks reported. Static schema review only; converter execution and render have not yet been verified.
+- **Next:** inspect PR checks; fix failures; run Spanish dry-run, verify `es.json` and MP4, review visuals/audio/captions, then publish only through the user's chosen workflow action. Do not merge without explicit approval.
