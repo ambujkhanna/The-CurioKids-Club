@@ -178,3 +178,10 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discov
 - Added an English-first EP113 electricity pilot script with natural child/parent search-intent phrasing, progressive lightning → battery → magnetic induction → generator visuals, a clear factual payoff and one parent-facing CTA.
 - Removed the comment-section instruction from scripts/TEMPLATE.txt and scripts/README.md; no child-directed comment/DM/personal-detail request is part of the new pilot.
 - Added a PR-only render workflow. Script validation passed; render is running with Kokoro and no publishing credentials. The audit/MP4/QC artifact review is pending.
+
+
+## 2026-12-25T18:08:00+05:30 — preview QC repair and AI plan review
+- [x] Diagnosed first EP113 preview failure: render passed, but post-render QC invoked a module absent from the isolated PR #72 branch.
+- [x] Added the matching Phase 1 sampled-frame/OCR QC module to the pilot branch; exact-head preview run 51786543755 is running with script audit + media QC.
+- [ ] Inspect the new MP4, audit JSON and QC JSON after run completion; do not accept on render success alone.
+- [x] Read merged AI Production Enhancement plan and handoff. Suggested WP0.1 read-only inventory as the first separate package, followed by WP0.2 licence/security register and WP0.5 acceptance rubric. Waiting for owner to select it; no implementation started.
