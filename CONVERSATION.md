@@ -306,3 +306,9 @@ Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 te
 - Owner confirmed 32.0 GB RAM, Intel Core Ultra 7 265H (16 cores / 16 logical processors), and Intel Arc 140T GPU (reported 16 GB). MirrorOp Virtual Graphics Adaptor also appears in the device listing.
 - Treat the GPU memory figure as unverified dedicated/shared memory; verify in Task Manager or Intel graphics utility. Do not treat the virtual display adapter as compute hardware and do not assume CUDA compatibility.
 - Remaining inventory item: free disk space on the intended model drive. Favor small/quantized benchmarks with CPU fallback and documented Windows/Intel support.
+
+
+## 2026-12-25 — Owner decision: MiniMax excluded; storage confirmed
+- Owner prefers to avoid MiniMax because its API is not available on the free tier. The earlier optional MiniMax API benchmark is removed from the plan. No MiniMax account/key/API or paid/cloud dependency will be introduced unless the owner explicitly changes this decision.
+- Owner supplied disk inventory: C: has 618.8 GB free; another volume shows 8.8 GB free with no drive letter. C: is the intended model-storage drive for planning.
+- Local-first/free tooling remains the direction. GPU memory type still needs verification; use small, licensed, Windows/Intel-compatible models with CPU fallback.
