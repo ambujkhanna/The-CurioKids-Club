@@ -12,3 +12,10 @@
 ## 2026-12-25T14:41:00+05:30 — open PR inventory
 
 - Current open PR: #59, “docs: add phased CurioKids visual quality roadmap.” It remains open; no check runs were reported for its current head in this review. It has not been approved for merge by this status review.
+
+## 2026-12-25T14:42:00+05:30 — proposed rolling-baseline approach
+
+- The ten-episode baseline must not block Phase 1 implementation for several days. Proposal: begin visual analysis and engineering with any already-available, correctly identified existing renders; record the actual sample count and evidence quality; add the remaining selected episodes as matching renders become available.
+- Keep the original five-episode-per-channel target as the eventual complete baseline and keep Task 1.1 formally open until its full acceptance evidence is met (matching MP4s, artifact-to-manifest/source identity, frame captures/contact sheets and documented observations). Do not mark the baseline complete based on partial samples.
+- Work that does not depend on the full ten-video sample (architecture, planner/QC implementation, unit tests and synthetic/fixture-based regression coverage) can proceed in parallel. Any visual conclusions must be labelled preliminary when based on a partial sample.
+- This is recorded as the recommended execution approach in response to the project discussion; it does not authorize a merge, publishing, or production rollout.
