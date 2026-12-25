@@ -62,6 +62,9 @@ This is the execution handoff for selecting one discrete work package when capac
 | WP4.x | Local/open-weight model survey | Hardware details | Model/runtime shortlist with disk/RAM/GPU/licence fit | Low–medium |
 | WP5.x | Render-only pilots | Relevant phase gates | One reviewed render per channel; no publish | Medium |
 | WP6.x | Controlled rollout proposal | Pilot acceptance and owner review | Feature flags, analytics plan, rollback drill | High |
+| WP0.7 | Editing-reference inventory | Repository access | Pinned revisions, licence/runtime/security matrix for Edit Kit, ShotCraft, HyperFrames, GSAP and Earshot | Low–medium |
+| WP2.9 | Visual edit-decision schema | WP0.1, WP0.2, WP0.5, WP0.7, WP1.2 | Versioned scene/shot/graphic placement/cut/motion/music/SFX cue contract and validation fixtures | Medium |
+| WP5.7 | Render-only editing pilot | WP2.9, relevant WP0 gates, WP1.5 | Storyboard, edit decision sheet, cue sheet and reviewed render for each channel; no publish | Medium |
 
 **Potential low-conflict choices:** WP0.1 (read-only inventory) or WP0.5 (acceptance rubric) may be independently selectable if they do not overlap with active work. This is not an assignment; check current task ownership before choosing.
 
@@ -130,3 +133,15 @@ The goal is a visual/audio edit planner that decides **what appears, where, when
 - **WP5.7 — Render-only editing pilot:** one representative sample per channel with storyboard, edit decision sheet, cue sheet, final render and human review. No publish.
 
 Treat all five as candidate references only. Do not install, copy wholesale, change renderers, download models/assets, incur costs or enable production behavior until the relevant review and approval gates are satisfied. Preserve AInation's technical style and CurioKids' established 3D/child-appropriate identity.
+
+
+## 11. Integrated task sequence — 2026-12-25T23:12:00+05:30
+
+- **First:** WP0.7 in Phase 0. Inspect source, pin revisions and verify licence, maintenance, OS/runtime, dependencies, network/model requirements and feature fit. Read-only; no installs.
+- **Then:** Phase 1 harness/contracts/QC, so generated edit instructions have structured, testable outputs.
+- **Next:** WP2.9 in Phase 2. Define and validate narration-to-shot mapping, graphic/B-roll placement, screen position/scale, motion, cut/transition rationale, timing, music/beat cues and SFX cues.
+- **In parallel when gates allow:** Phase 3 local voice feasibility and Phase 4 local/open-weight survey. MiniMax hosted API remains excluded.
+- **After schema and gates:** WP5.7 in Phase 5. Produce render-only pilots for AInation and CurioKids with storyboard/contact sheet, edit decision sheet, audio cue sheet, final render and human review. No publishing.
+- **Last:** Phase 6 controlled rollout proposal after pilot acceptance and owner review.
+
+This sequence replaces treating WP0.7, WP2.9 and WP5.7 as unsequenced add-ons. Preserve the two channel identities and all existing approval gates.
