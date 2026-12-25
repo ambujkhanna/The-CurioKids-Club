@@ -260,7 +260,7 @@ def build(path):
                 elif isinstance(x, list):
                     for v in x: walk(v)
             walk(b); return b
-        boards = {str(i): localize(l["board"], l["es"]) for i, l in enumerate(eps) if l.get("board") and i < len(lines)}
+        boards = {str(i): localize(e["board"], lines[i]["es"]) for i, e in enumerate(eps) if e.get("board") and i < len(lines)}
         es = {"title_es": head["TITLE_ES"], "description_es": head.get("DESCRIPTION_ES") or lines[1]["es"], "cover_text_es": head.get("COVER_ES") or "NAVIDAD", "lines": [l["es"] for l in lines], "boards": boards}
     return ep, hi, es, []
 
