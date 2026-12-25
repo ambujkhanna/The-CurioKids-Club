@@ -40,8 +40,8 @@ def audit_episode(episode: dict, max_label_chars: int = 24, max_scene_items: int
         board_type = board.get("type")
         # Short questions such as "Then what happens?" are conversational
         # bridges, not explanations that require an animated process scene.
-        is_short_question = text.strip().endswith("?") and len(text.split()) < 12
-        has_process_cue = bool(PROCESS_CUE.search(text)) and not is_short_question
+        is_question = text.strip().endswith("?")
+        has_process_cue = bool(PROCESS_CUE.search(text)) and not is_question
 
         if has_process_cue and not board:
             findings.append({
