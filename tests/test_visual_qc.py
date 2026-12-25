@@ -1,5 +1,5 @@
 import unittest
-from visual_qc import edge_text_boxes, frame_delta, frame_stats, parse_frame_rate, parse_ocr_tsv, sample_times
+from visual_qc import edge_text_boxes, frame_delta, frame_stats, parse_frame_rate, ocr_sample_times, parse_ocr_tsv, sample_times
 
 
 class VisualQCTests(unittest.TestCase):
@@ -17,6 +17,11 @@ class VisualQCTests(unittest.TestCase):
         )
         words = parse_ocr_tsv(tsv)
         self.assertEqual([word["text"] for word in words], ["Caption"])
+
+    def test_ocr_sampling_skips_opening_transition_and_is_lower_frequency(self):
+        self.assertEqual(ocr_sample_times(20.0, 8.0), [2.0, 10.0, 18.0])
+        self.assertEqual(ocr_sample_times(1.0, 8.0), [0.5])
+        self.assertEqual(ocr_sample_times(0.0, 8.0), [])
 
     def test_ocr_safe_area_flags_text_near_edges(self):
         words = [
