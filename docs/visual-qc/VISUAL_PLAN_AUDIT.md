@@ -8,7 +8,7 @@ Run it against episode manifests:
 python pipeline/visual_plan_audit.py episodes/*/episode.json --json-out visual-plan-audit.json
 ```
 
-It flags process/change narration with no explicit board or only a generic board, overlong labels, dense animated item lists, and missing item lists for item-based scene types. Short conversational questions are excluded to reduce false positives.
+It flags process/change narration with no explicit board or only a generic board, overlong labels, dense animated item lists, and missing item lists for item-based scene types. Short conversational questions are excluded to reduce false positives. Cue-driven steps boards and image-backed hero boards are accepted as valid visual responses to process narration.
 
 All findings are warnings. The tool does not rewrite episode JSON, infer topic truth, judge aesthetics, or replace manual review. Review each finding in context before editing a storyboard.
 
