@@ -272,9 +272,10 @@
         "status": "uploaded",
         "video_id": "BmgCx_Nby8I",
         "url": "https://www.youtube.com/shorts/BmgCx_Nby8I",
-        "uploaded_at": "2026-12-25T16:53:21+05:30"
+        "uploaded_at": "2026-12-25T16:53:21+05:30",
+        "thumbnail_checked": "2026-12-25T21:46+05:30 set"
       },
-      "thumbnail_checked": "2026-12-25T16:53+05:30 set"
+      "thumbnail_checked": "2026-12-25T21:46+05:30 set"
     }
   }
 }
