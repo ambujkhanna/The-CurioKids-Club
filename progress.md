@@ -286,3 +286,9 @@
 - Added Spanish title and all 12 Spanish dialogue translations to `scripts/what-is-christmas-santa-kindness.txt`.
 - Pushed branch `fix/spanish-custom-script-christmas`; PR: https://github.com/ambujkhanna/The-CurioKids-Club/pull/69. No merge performed.
 - Static review completed against the existing Spanish JSON schema. GitHub commit status is pending with no checks reported yet; no end-to-end converter run, MP4 render, visual review, upload or publish has been verified. Next: wait for PR checks, fix any failures, then run Spanish dry-run and inspect MP4 before publishing.
+
+
+## 2026-12-25T15:44:26+05:30 — Spanish cue matching refinement
+- Follow-up correction on PR #69: Spanish board cue tokenization now recognizes full Unicode Spanish words (including accents), rather than relying on an ASCII-only token pattern.
+- PR branch head: `73646dcac7beeb71a7aac26bd13c49302c3d396d`. Re-checks for this newest head have not yet appeared; previous `planner-checks` passed and `test` was still running on the preceding head.
+- Render/MP4, visual review, upload and publish remain unverified.
