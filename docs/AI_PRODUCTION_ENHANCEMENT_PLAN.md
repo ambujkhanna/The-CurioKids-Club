@@ -10,7 +10,7 @@
 Improve both channels' production quality, reliability, storytelling, diagrams, narration and audience retention by selectively adapting the owner-supplied projects:
 
 - Mimvox — local voice cloning and speech generation.
-- MiniMax AI repositories, especially the official CLI and MCP integrations — optional text, image, video, speech and vision capabilities.
+- MiniMax is excluded by owner decision; no hosted API or paid dependency is planned.
 - Diagram Design skill — consistent, technically correct diagrams and geometry validation.
 - Everything Claude Code (ECC) — reusable agent/skill/hook/testing patterns.
 - ECC Tools Marketplace — optional integration only after checking permissions, pricing and data handling.
@@ -36,13 +36,13 @@ The plan extends existing pipelines. It does not replace functioning production 
 | Candidate | Intended role | Initial cost posture | Gate before production |
 |---|---|---|---|
 | Mimvox | Local voice model/TTS evaluation | Personal-use evaluation; no cloud account | Confirm commercial-use definition for monetized/public channel work; verify hardware, voice consent and output quality |
-| MiniMax CLI/MCP | Optional generation/transcription/vision adapters | Requires account/token plan or API access; usage may cost money | Owner creates account/key only if a benchmark proves need; set budget/usage cap and never call paid endpoints by default |
+| MiniMax CLI/MCP | Excluded by owner decision | API unavailable on free tier; not in scope | Do not create account/key or use hosted API unless owner explicitly reopens decision |
 | Diagram Design | SVG/HTML diagrams and geometry checks | MIT skill; local execution | Retain licence notice; customize style guide; run supplied self-check/geometry validation |
 | ECC | Agent, skill, hook and test patterns | MIT repository | Select individual components; inspect scripts/dependencies and security; do not install entire stack blindly |
 | ECC Tools Marketplace | GitHub app/integration | Free and paid features may coexist | Verify current plan, repository permissions, data access and exact pricing before install |
 | AI Agent Harness topic | Discover alternative orchestration/evaluation patterns | Varies by project | Inspect each repository's maintenance, licence, dependencies and fit; no automatic dependency |
 
-**Account/key policy:** An account or key is not needed for local diagram design or local Mimvox evaluation. MiniMax account/API setup is deferred until the owner approves a specific test. Keys must be stored only in local environment or GitHub Actions Secrets, never in source files, issues, PRs or chat logs.
+**Account/key policy:** No MiniMax account or API key will be used. Local diagram design and local Mimvox evaluation do not require a hosted API. Keys must be stored only in local environment or GitHub Actions Secrets, never in source files, issues, PRs or chat logs.
 
 ## 4. Phased implementation roadmap
 
@@ -242,3 +242,8 @@ The owner supplied additional workstation details:
 - **Model storage drive:** C: has 618.8 GB free, which is sufficient to begin a cautious local-model evaluation. A separate volume reports 8.8 GB free but has no drive letter in the supplied output; it is not the target model drive.
 - Keep downloads small and deliberate. Check individual model sizes, licenses, runtime compatibility, and disk headroom before downloading. Do not install or download anything until the relevant task/approval gate.
 - GPU memory reporting (16 GB) remains unverified as dedicated versus shared memory; confirm before selecting GPU-heavy models. CPU fallback remains required.
+
+
+## Execution handoff
+
+See [AI Production Enhancement Execution Handoff](AI_PRODUCTION_ENHANCEMENT_HANDOFF.md) for selectable work packages, dependencies, process, validation, rollback, approval gates and the resume prompt. Implementation has not started.
