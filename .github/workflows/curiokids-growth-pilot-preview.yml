@@ -60,6 +60,9 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python pipeline/daily.py --dry-run --script "$SCRIPT_IN"
 
+      - name: Run advisory growth script audit
+        run: python pipeline/growth_script_audit.py custom/s-growth-pilot-ep113-electricity/episode.json --output out/growth-script-audit.json
+
       - name: Run sampled-frame and OCR QC
         run: |
           set -euo pipefail
@@ -82,6 +85,7 @@ jobs:
             out/*.mp4
             out/*_thumbnail.jpg
             out/*.visual-qc.json
+            out/growth-script-audit.json
             out/pasted-*.txt
           retention-days: 7
           if-no-files-found: ignore
