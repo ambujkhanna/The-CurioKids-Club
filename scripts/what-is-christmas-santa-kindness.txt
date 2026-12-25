@@ -1,5 +1,5 @@
 TITLE: What Is Christmas? 🎄 Santa's Kindness Story for Kids
-TITLE_HI: क्रिसमस क्या है? 🎄 बच्चों के लिए सांता और दयालुता की कहानी
+TITLE_HI: क्रिसमस और सांता की कहानी
 DESCRIPTION_HI: जानें क्रिसमस क्यों मनाया जाता है, यीशु के जन्म का महत्व और सेंट निकोलस से प्रेरित सांता क्लॉज़ की दयालुता भरी कहानी।
 COVER: CHRISTMAS MAGIC
 HASHTAGS: #ChristmasForKids #SantaClaus #Kindness #TheCurioKidsClub
@@ -31,4 +31,4 @@ HI: बिल्कुल! किसी की मदद करो, दोस्
 LEO: What kind thing will you do today? Ask a grown-up to tell us in the comments!
 HI: आज आप कौन-सा अच्छा काम करेंगे? किसी बड़े से कमेंट में बताने को कहें!
 MIA: Ask a grown-up to subscribe to The Curio Kids Club for more fun discoveries. Merry Christmas!
-HI: और मज़ेदार खोजों के लिए किसी बड़े से The Curio Kids Club को सब्सक्राइब करने को कहें। क्रिसमस की शुभकामनाएँ!
+HI: और मज़ेदार खोजों के लिए किसी बड़े से द क्यूरियोकिड्स क्लब को सब्सक्राइब करने को कहें। क्रिसमस की शुभकामनाएँ!
