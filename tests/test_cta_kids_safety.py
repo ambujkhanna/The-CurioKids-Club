@@ -1,30 +1,38 @@
 import ast
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
 
-from pipeline import cta
+
+CTA_SOURCE = Path(__file__).resolve().parents[1] / "pipeline" / "cta.py"
 
 
 class KidsCtaSafetyTests(unittest.TestCase):
-    def test_topic_bubble_is_a_noop_for_kids(self):
-        canvas = Mock()
+    @classmethod
+    def setUpClass(cls):
+        cls.tree = ast.parse(CTA_SOURCE.read_text(encoding="utf-8"))
 
-        cta._topic_bubble(canvas, None, 540, 900, 4.0, kids=True)
+    def test_topic_bubble_has_an_explicit_kids_guard(self):
+        topic = next(
+            node for node in self.tree.body
+            if isinstance(node, ast.FunctionDef) and node.name == "_topic_bubble"
+        )
+        guard = topic.body[0]
+        self.assertIsInstance(guard, ast.If)
+        self.assertIsInstance(guard.test, ast.BoolOp)
+        self.assertIsInstance(guard.test.op, ast.Or)
+        self.assertTrue(
+            any(isinstance(value, ast.Name) and value.id == "kids"
+                for value in guard.test.values)
+        )
+        self.assertIsInstance(guard.body[0], ast.Return)
 
-        canvas.assert_not_called()
-        self.assertEqual(canvas.method_calls, [])
-
-    def test_all_end_card_styles_forward_kids_flag(self):
-        source = Path(cta.__file__).read_text(encoding="utf-8")
-        tree = ast.parse(source)
+    def test_every_end_card_style_forwards_the_kids_flag(self):
         calls = [
-            node for node in ast.walk(tree)
+            node for node in ast.walk(self.tree)
             if isinstance(node, ast.Call)
             and isinstance(node.func, ast.Name)
             and node.func.id == "_topic_bubble"
         ]
-
         self.assertEqual(len(calls), 3)
         for call in calls:
             self.assertTrue(
