@@ -1,0 +1,22 @@
+# Automated video QC (Phase 1)
+
+pipeline/visual_qc.py is a dependency-light render-artifact screening tool for both channels.
+
+## Run
+
+```bash
+python pipeline/visual_qc.py path/to/render.mp4 --sample-interval 2 --json-out qc-report.json
+python pipeline/visual_qc.py path/to/short.mp4 --expect-width 1080 --expect-height 1920 --strict
+```
+
+Requires ffprobe and ffmpeg on PATH. It checks video/audio stream presence, duration, dimensions, codec and frame rate; evenly spaced low-resolution grayscale samples; near-black samples and identical adjacent samples (possible freeze/hold indicators); and optional expected dimensions.
+
+Warnings are review prompts, not automatic rejection. An identical sampled frame can be an intentional hold. The JSON report records sample timestamps and measurable signals.
+
+## Important limitations
+
+This first pass does not detect text clipping, caption safe-area violations, visual-topic mismatch, character continuity, narration synchronization, poor composition, or factual errors. Those require OCR, scene/vision analysis, audio alignment and human review. Keep these separate from this tool's pass/warning/fail status.
+
+## Acceptance usage
+
+Run against every available, correctly identified MP4. Save the JSON report beside the artifact review record. Never mark a baseline episode complete from metadata alone; verify artifact-to-manifest identity and inspect representative frames.
