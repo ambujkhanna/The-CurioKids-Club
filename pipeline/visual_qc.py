@@ -72,6 +72,9 @@ def ocr_sample_times(duration: float, interval: float = 8.0) -> list[float]:
     while current < duration:
         times.append(round(current, 3))
         current += interval
+    final_sample = round(max(0.0, duration - 1.0), 3)
+    if times and times[-1] < final_sample:
+        times.append(final_sample)
     return times
 
 
@@ -231,7 +234,9 @@ def inspect_video(path: str, sample_interval: float = 2.0,
 
     ocr_samples = []
     if enable_ocr:
-        if not 0 <= safe_margin < 0.2:
+        if ocr_interval <= 0:
+            errors.append("OCR interval must be positive")
+        elif not 0 <= safe_margin < 0.2:
             errors.append("safe margin must be between 0 and 0.2")
         else:
             for at in ocr_sample_times(media["duration_seconds"], ocr_interval):
