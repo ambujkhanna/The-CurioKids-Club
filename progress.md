@@ -278,3 +278,11 @@
 - Root cause confirmed in `pipeline/script2episode.py` on that branch: parser recognizes `HI:` only; converter writes `episode.json` and optional `hi.json`, but does not parse `ES:` or generate `es.json`. Spanish pipeline is therefore not usable for this custom-script input yet.
 - All dependency/model setup steps completed, but render/QC/upload did not run; no MP4 artifact was produced and nothing was uploaded.
 - Next implementation task: add complete Spanish localization support to the custom-script converter (headers, per-line translations, generated `es.json`, validation, tests and guide), then run Spanish dry-run and inspect the video before any publish. Keep implementation on a feature branch/PR; no merge without owner approval.
+
+
+## 2026-12-25T15:43:53+05:30 — Spanish custom-script fix pushed (PR #69)
+- Added `ES:` parsing plus `TITLE_ES`/`DESCRIPTION_ES`/`COVER_ES` metadata support to `pipeline/script2episode.py`; pasted-script normalization recognizes Spanish keys.
+- Converter now generates `custom/<episode-id>/es.json` with translated dialogue and localized board labels/cues, preserves board structure/icons, and runs `validate_episode.check_es()`.
+- Added Spanish title and all 12 Spanish dialogue translations to `scripts/what-is-christmas-santa-kindness.txt`.
+- Pushed branch `fix/spanish-custom-script-christmas`; PR: https://github.com/ambujkhanna/The-CurioKids-Club/pull/69. No merge performed.
+- Static review completed against the existing Spanish JSON schema. GitHub commit status is pending with no checks reported yet; no end-to-end converter run, MP4 render, visual review, upload or publish has been verified. Next: wait for PR checks, fix any failures, then run Spanish dry-run and inspect MP4 before publishing.
