@@ -9,7 +9,7 @@ python pipeline/visual_qc.py path/to/render.mp4 --sample-interval 2 --json-out q
 python pipeline/visual_qc.py path/to/short.mp4 --expect-width 1080 --expect-height 1920 --ocr --strict
 ```
 
-Requires ffprobe and ffmpeg on PATH. Add Tesseract OCR (for example, the tesseract-ocr system package) to use the optional OCR safe-area check. It checks video/audio stream presence, duration, dimensions, codec and frame rate; evenly spaced low-resolution grayscale samples; near-black samples and identical adjacent samples (possible freeze/hold indicators); optional expected dimensions; and, when --ocr is enabled, full-resolution OCR word boxes sampled every 8 seconds (after the opening transition) near the 1% frame-edge safe margin; low-confidence and tiny OCR boxes are ignored.
+Requires ffprobe and ffmpeg on PATH. Add Tesseract OCR (for example, the tesseract-ocr system package) to use the optional OCR safe-area check. It checks video/audio stream presence, duration, dimensions, codec and frame rate; evenly spaced low-resolution grayscale samples; near-black samples and identical adjacent samples (possible freeze/hold indicators); optional expected dimensions; and, when --ocr is enabled, full-resolution OCR word boxes sampled every 8 seconds (after the opening transition) near the 1% frame-edge safe margin; low-confidence, tiny, short and icon-like (nearly square) OCR detections are ignored to reduce false positives.
 
 Warnings are review prompts, not automatic rejection. An identical sampled frame can be an intentional hold. The JSON report records sample timestamps and measurable signals.
 
