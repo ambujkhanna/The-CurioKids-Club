@@ -19,3 +19,11 @@
 - Keep the original five-episode-per-channel target as the eventual complete baseline and keep Task 1.1 formally open until its full acceptance evidence is met (matching MP4s, artifact-to-manifest/source identity, frame captures/contact sheets and documented observations). Do not mark the baseline complete based on partial samples.
 - Work that does not depend on the full ten-video sample (architecture, planner/QC implementation, unit tests and synthetic/fixture-based regression coverage) can proceed in parallel. Any visual conclusions must be labelled preliminary when based on a partial sample.
 - This is recorded as the recommended execution approach in response to the project discussion; it does not authorize a merge, publishing, or production rollout.
+
+## 2026-12-25T14:50:00+05:30 — Phase 1 Task 1.4 implementation checkpoint
+
+- Created draft PR #62: https://github.com/ambujkhanna/The-CurioKids-Club/pull/62 (branch feat/phase1-visual-qc-20261225). Adds pipeline/visual_qc.py, unit tests, usage/limitations docs and CI coverage. Latest head 89e7550fa70d9d031bfde82476bdd0b5d5c658b2; test, validate-visual-scenes, validate and unit-tests all passed (runs 51761883114, 51761883084, 51761883090 and 51761883012).
+- The QC utility inspects ffprobe metadata, audio/video stream presence, dimensions, duration, frame rate, sampled grayscale frames, near-black samples and possible repeated-frame holds. Samples are distributed across the full video even when capped at 120.
+- It is deliberately opt-in and is not wired into scheduled publishing. It does not claim OCR/clipping, topic relevance, character continuity, narration synchronization or editorial approval.
+- Task 1.4 has an initial automated technical screening component, not full completion. Task 1.1 still awaits matching baseline MP4s and frame review. Task 1.2/1.3/1.5 remain open.
+- No merge, publish, or production workflow behavior changed.
