@@ -1,5 +1,5 @@
 import unittest
-from visual_qc import frame_delta, frame_stats, parse_frame_rate, sample_times
+from visual_qc import edge_text_boxes, frame_delta, frame_stats, parse_frame_rate, parse_ocr_tsv, sample_times
 
 
 class VisualQCTests(unittest.TestCase):
@@ -8,6 +8,23 @@ class VisualQCTests(unittest.TestCase):
         self.assertEqual(parse_frame_rate("30000/1001"), 30000 / 1001)
         self.assertEqual(parse_frame_rate("0/0"), 0.0)
         self.assertEqual(parse_frame_rate("N/A"), 0.0)
+
+    def test_ocr_tsv_parser_keeps_confident_words(self):
+        tsv = (
+            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
+            "5\\t1\\t1\\t1\\t1\\t1\\t10\\t50\\t100\\t30\\t95.0\\tCaption\\n"
+            "5\\t1\\t1\\t1\\t1\\t2\\t100\\t200\\t80\\t25\\t12.0\\tnoise\\n"
+        )
+        words = parse_ocr_tsv(tsv)
+        self.assertEqual([word["text"] for word in words], ["Caption"])
+
+    def test_ocr_safe_area_flags_text_near_edges(self):
+        words = [
+            {"text": "clipped", "left": 10, "top": 100, "width": 100, "height": 30},
+            {"text": "safe", "left": 100, "top": 200, "width": 80, "height": 25},
+        ]
+        edge = edge_text_boxes(words, 1080, 1920, safe_margin=0.03)
+        self.assertEqual([word["text"] for word in edge], ["clipped"])
 
     def test_sample_times_are_bounded_and_inside_duration(self):
         self.assertEqual(sample_times(5.0, 2.0), [0.25, 2.25, 4.25])
