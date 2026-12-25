@@ -575,3 +575,10 @@
 - Audit JSON reports 132 spoken words, opening question/topic cue, visual beats and cause/effect candidates; it also flags an open-loop review. It is heuristic only and does not prove retention, search demand, factual accuracy or narration sync. Full playback/audio-sync and factual/editorial review remain open.
 - Confirmed AInation PR #68 baseline matrix run 51779032043 and CurioKids PR #68 baseline matrix run 51779035232 both completed successfully; all five render jobs in each matrix passed. This is render/QC evidence, not final human acceptance. Known AInation mobile-readability issues (small/dense EP049/EP069/EP089 boards) still need fixes/review.
 - PR #68 in both repositories and CurioKids PR #72 remain open/unmerged. The separate AI Production Enhancement plan remains reviewed only; no work package selected or started. No upload, schedule, publishing or production-default change.
+
+
+## 2026-12-25T23:12:00+05:30 — Video editing work integrated into phased sequence
+- Updated `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` on `main`.
+- Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
+- Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
+- No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
