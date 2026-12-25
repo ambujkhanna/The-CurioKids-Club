@@ -7,3 +7,8 @@
 - Re-inspected `.github/workflows/visual-engine-dry-run.yml`: it is a push-triggered pilot for `ep070` on `feature/modern-visual-engine`, not a manual baseline-render workflow for all five selected episodes. Earlier instructions that treated this file as the five-episode baseline dispatcher are not supported by its current workflow definition. A correct safe baseline-render workflow/dispatch path still needs to be identified or added on a feature branch.
 - Baseline render evidence remains unverified. No new matching MP4/frame-review evidence was established in this status check.
 - The canonical status file had not been refreshed since 2026-12-24; this timestamped entry records the current verification. No merge or publishing action was performed.
+
+
+## 2026-12-25T14:41:00+05:30 — open PR inventory
+
+- Current open PR: #59, “docs: add phased CurioKids visual quality roadmap.” It remains open; no check runs were reported for its current head in this review. It has not been approved for merge by this status review.
