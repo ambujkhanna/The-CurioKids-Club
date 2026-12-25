@@ -146,3 +146,9 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Measure Shorts and long-form separately, by language/topic/age cohort. Do not infer Stayed-to-watch from engaged views or use generic 70% targets as guarantees.
 - No implementation, publishing, schedule, metadata, credential or live channel changes were made. Owner approval remains required for production changes.
 - Timestamp: 2026-12-25T15:49:00+05:30.
+
+
+## 2026-12-25T16:05:00+05:30 — PR #69 runtime failure fixed
+- User-reported Spanish dry-run traceback identified a `KeyError: 'es'` in `pipeline/script2episode.py` while building localized board data. Root cause: the comprehension read `l['es']` from generated episode-line objects (`eps`), which contain only English dialogue/board data; Spanish text lives in the parsed source `lines` array.
+- Fixed on `fix/spanish-custom-script-christmas`: board localization now uses `lines[i]['es']` for the matching dialogue index while reading the board from `eps[i]`. Commit: `14f117f495814de2adfd2bc5b7ad1e3922c25a5a`.
+- This directly addresses the reported traceback. Awaiting fresh GitHub checks and another Spanish dry-run; no successful render, MP4 review, upload or publish is claimed.
