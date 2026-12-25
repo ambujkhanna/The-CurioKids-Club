@@ -11,7 +11,6 @@ import json
 import math
 import statistics
 import subprocess
-import sys
 from pathlib import Path
 
 
@@ -50,7 +49,7 @@ def sample_times(duration: float, interval: float, limit: int = 120) -> list[flo
     if duration <= 0 or interval <= 0:
         return []
     count = min(limit, max(1, int(math.ceil(duration / interval))))
-    return [round(min(duration * 0.5, i * interval + min(0.25, interval / 4)), 3)
+    return [round(min(duration - 0.001, i * interval + min(0.25, interval / 4)), 3)
             for i in range(count)]
 
 
