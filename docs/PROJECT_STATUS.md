@@ -170,3 +170,10 @@
 - Corrected the AST matcher to assert the exact legacy-card condition `u > 1.2 and not kids` in commit `d64e6a086fa311f0518484cb1cba11dcefd4749f`. Awaiting fresh repository CI on this latest head.
 - Render-only preview run 51830243424 is still rendering the previous renderer/test head; it must complete QC/upload and a new render must run after the latest test-only commit if workflow trigger coverage does not include it.
 - PR #72 remains draft/unmerged. No merge, upload, schedule or publish action.
+
+
+## 2026-12-26T00:09:36+05:30 — AST test assertion refined; final CI retry pending
+
+- A second CI attempt showed the new regression test still failed because Python `ast.unparse()` normalizes the condition as `u > 1.2 and (not kids)`. Updated the exact AST expectation accordingly in commit `ca395bf507733474abe3a5c69870cef6eaa7af5c`.
+- This is test-matcher refinement only; the renderer change `if u > 1.2 and not kids` remains in place. Need fresh latest-head repository CI to pass, plus the in-progress render-only preview to finish and its output to be reviewed.
+- PR #72 remains draft/unmerged. No merge, upload, schedule or publish action.
