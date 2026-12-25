@@ -83,3 +83,10 @@
 - Draft PR #68: https://github.com/ambujkhanna/The-CurioKids-Club/pull/68 adds a conditional Blender install and runs pipeline/blender/create_story_assets.py before the EP070 render. It retains render-only/no-credentials safety and QC artifacts. CI and a fresh five-episode matrix are queued.
 - The other four jobs from run 51768312261 remain in progress; their artifacts will be checked independently. The initial EP070 failure is not being counted as a baseline render.
 - No merge or publishing action performed.
+
+
+## 2026-12-25T17:10:00+05:30 — render matrix QC correction and rerun
+
+- The first CurioKids matrix produced MP4s for all five episodes. EP070 rendered successfully after its Blender assets were generated, but post-render QC sampled beyond the final decodable frame and failed; the other four episode jobs succeeded.
+- PR #68 now uses the conservative final-frame sampling margin, and its QC test expectations have been updated. A fresh five-episode matrix and CI are running.
+- EP070 is not yet counted as accepted until automated QC passes and its artifact is inspected. No merge or publishing action performed.
