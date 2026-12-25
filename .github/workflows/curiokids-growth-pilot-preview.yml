@@ -5,6 +5,8 @@ on:
     paths:
       - "scripts/growth-pilot-ep113-electricity.txt"
       - "pipeline/growth_script_audit.py"
+      - "pipeline/cta.py"
+      - "tests/test_cta_kids_safety.py"
       - ".github/workflows/curiokids-growth-pilot-preview.yml"
 
 permissions:
