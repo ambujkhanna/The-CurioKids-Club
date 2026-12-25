@@ -63,6 +63,18 @@ def sample_times(duration: float, interval: float, limit: int = 120) -> list[flo
             for i in range(count)]
 
 
+def ocr_sample_times(duration: float, interval: float = 8.0) -> list[float]:
+    """Sample OCR after the opening transition, then at a lower-cost interval."""
+    if duration <= 0 or interval <= 0:
+        return []
+    current = min(2.0, duration / 2)
+    times = []
+    while current < duration:
+        times.append(round(current, 3))
+        current += interval
+    return times
+
+
 def decode_sample(path: str, at: float, ffmpeg: str = "ffmpeg",
                   width: int = 64, height: int = 36) -> bytes:
     command = [
@@ -94,7 +106,8 @@ def frame_delta(previous: bytes, current: bytes) -> float:
     return statistics.fmean(abs(a - b) for a, b in zip(previous, current))
 
 
-def parse_ocr_tsv(tsv: str, min_confidence: float = 30.0) -> list[dict]:
+def parse_ocr_tsv(tsv: str, min_confidence: float = 60.0,
+                  min_width: int = 12, min_height: int = 12) -> list[dict]:
     """Parse Tesseract TSV into confident word boxes."""
     words = []
     reader = csv.DictReader(tsv.splitlines(), delimiter="\t")
@@ -110,13 +123,14 @@ def parse_ocr_tsv(tsv: str, min_confidence: float = 30.0) -> list[dict]:
             }
         except (KeyError, TypeError, ValueError):
             continue
-        if text and confidence >= min_confidence:
+        if (text and confidence >= min_confidence
+                and box["width"] >= min_width and box["height"] >= min_height):
             words.append({"text": text, "confidence": round(confidence, 1), **box})
     return words
 
 
 def edge_text_boxes(words: list[dict], width: int, height: int,
-                    safe_margin: float = 0.03) -> list[dict]:
+                    safe_margin: float = 0.01) -> list[dict]:
     """Return OCR words whose bounding boxes enter the frame's unsafe edge margin."""
     margin_x = int(width * safe_margin)
     margin_y = int(height * safe_margin)
@@ -130,7 +144,7 @@ def edge_text_boxes(words: list[dict], width: int, height: int,
 
 def ocr_sample(path: str, at: float, width: int, height: int,
                ffmpeg: str = "ffmpeg", tesseract: str = "tesseract",
-               language: str = "eng", safe_margin: float = 0.03) -> dict:
+               language: str = "eng", safe_margin: float = 0.01, psm: int = 6) -> dict:
     """Run optional full-resolution OCR on one frame and check text safe areas."""
     handle = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
     image_path = handle.name
@@ -141,7 +155,7 @@ def ocr_sample(path: str, at: float, width: int, height: int,
             "-frames:v", "1", "-y", image_path,
         ], check=True, capture_output=True, timeout=30)
         result = subprocess.run([
-            tesseract, image_path, "stdout", "-l", language, "--psm", "11", "tsv",
+            tesseract, image_path, "stdout", "-l", language, "--psm", str(psm), "tsv",
         ], check=True, capture_output=True, text=True, timeout=30)
         words = parse_ocr_tsv(result.stdout)
         edge = edge_text_boxes(words, width, height, safe_margin)
@@ -163,7 +177,8 @@ def inspect_video(path: str, sample_interval: float = 2.0,
                   expected_size: tuple[int, int] | None = None,
                   ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg",
                   enable_ocr: bool = False, ocr_lang: str = "eng",
-                  safe_margin: float = 0.03, tesseract: str = "tesseract") -> dict:
+                  safe_margin: float = 0.01, tesseract: str = "tesseract",
+                  ocr_interval: float = 8.0, ocr_psm: int = 6) -> dict:
     media = probe_media(path, ffprobe=ffprobe)
     errors: list[str] = []
     warnings: list[str] = []
@@ -216,11 +231,11 @@ def inspect_video(path: str, sample_interval: float = 2.0,
         if not 0 <= safe_margin < 0.2:
             errors.append("safe margin must be between 0 and 0.2")
         else:
-            for at in sample_times(media["duration_seconds"], sample_interval):
+            for at in ocr_sample_times(media["duration_seconds"], ocr_interval):
                 ocr = ocr_sample(
                     path, at, media["width"], media["height"],
                     ffmpeg=ffmpeg, tesseract=tesseract,
-                    language=ocr_lang, safe_margin=safe_margin,
+                    language=ocr_lang, safe_margin=safe_margin, psm=ocr_psm,
                 )
                 ocr_samples.append(ocr)
             edge_count = sum(s["edge_text_box_count"] for s in ocr_samples)
@@ -256,7 +271,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json-out")
     parser.add_argument("--ocr", action="store_true", help="run optional Tesseract OCR and flag text near frame edges")
     parser.add_argument("--ocr-lang", default="eng")
-    parser.add_argument("--safe-margin", type=float, default=0.03)
+    parser.add_argument("--safe-margin", type=float, default=0.01)
+    parser.add_argument("--ocr-interval", type=float, default=8.0)
+    parser.add_argument("--ocr-psm", type=int, default=6)
     parser.add_argument("--tesseract", default="tesseract")
     parser.add_argument("--strict", action="store_true",
                         help="return non-zero for warnings as well as errors")
@@ -273,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
             ffprobe=args.ffprobe, ffmpeg=args.ffmpeg,
             enable_ocr=args.ocr, ocr_lang=args.ocr_lang,
             safe_margin=args.safe_margin, tesseract=args.tesseract,
+            ocr_interval=args.ocr_interval, ocr_psm=args.ocr_psm,
         )
     except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
         report = {"file": args.video, "status": "fail", "errors": [str(exc)], "warnings": []}
