@@ -142,3 +142,8 @@ Task 1.1 is now **1/5 episode IDs rendered** (Spanish variant only), not complet
 ## Storyboard-plan audit — 2026-12-25T15:21:00+05:30
 
 The latest CI audit of the five selected manifests reports zero warnings under the refined rules. Cue-driven steps boards and relevant image-backed hero art are accepted; short dialogue questions are excluded. This is a structural storyboard check, not a claim that every rendered frame has passed visual review.
+
+
+## OCR safe-area pilot — 2026-12-25T15:55:00+05:30
+
+A local Tesseract pilot was run on the EP012 Spanish and EP048 Spanish samples using the conservative English OCR configuration as an initial smoke test. No remaining OCR text boxes entered the edge margin in the inspected samples after filtering icon-like detections. Spanish-language OCR should be re-run with the Spanish language pack before relying on language-specific text coverage. This is a sampled warning signal, not proof that all captions or labels are unclipped.
