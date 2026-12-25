@@ -193,3 +193,10 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Updated the shared script template/guide to remove the old comment-section prompt. The pilot uses natural topic phrases in title/description/tags and narration; search phrases remain semantic candidates, not volume-verified rankings.
 - Script parser validation passed. Initial render-only run 51782543976 is still in the rendering step; inspect the eventual MP4/contact sheet and QC/audit JSON before acceptance. Final exact-head checks and preview rerun are pending.
 - Do not upload, schedule, publish or change the release queue. No merge performed.
+
+
+## 2026-12-25T18:08:00+05:30 — EP113 preview QC repair and AI enhancement handoff review
+- The first EP113 render itself succeeded and uploaded artifact 17847662324, but QC failed because the new pilot branch referenced `pipeline/visual_qc.py` without including it. This is now fixed by adding the same QC module already present in the Phase 1 branch; new exact-head preview run 51786543755 is running.
+- New run adds the advisory growth audit and sampled-frame/OCR QC before artifact upload. Await its result and inspect the actual MP4 plus both JSON reports.
+- Read merged `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` from PR #73. Recommended next package, when owner chooses: WP0.1 read-only inventory across both repositories; then WP0.2 licence/dependency/security register and WP0.5 acceptance rubric. No package selected or started.
+- Confirmed constraints: MiniMax excluded; local-first/free-first; no paid/cloud use, model downloads/installs, voice-data transfer, production defaults or publishing changes without approval. Intel Arc 140T's reported 16 GB graphics memory still needs dedicated/shared verification.
