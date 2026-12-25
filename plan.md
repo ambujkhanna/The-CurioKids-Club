@@ -214,3 +214,10 @@ Do not continue polishing the static-card sequence as the final solution. Redesi
 - Update the plan/task status, progress log and handoff together when a milestone changes shared project state. Include task ID, timestamp, implementation branch/PR, relevant commit SHA, CI/workflow run and artifact links, validation performed, outstanding checks and next action as applicable.
 - If a concurrent PR or main-branch update changes a document, refetch the latest content and reapply the new timestamped entry; never force-push or overwrite another update to resolve a documentation conflict.
 - A feature PR may link to the canonical docs on `main`, but should not carry a competing edited copy of those tracking documents. Update documentation on `main` independently of whether the implementation PR is merged; clearly mark implementation as pending/unmerged until verified.
+
+
+## 2026-12-25T14:48:00+05:30 — CKC-XMAS-001: Christmas custom script
+- Added the Christmas/Santa kindness episode script in `scripts/what-is-christmas-santa-kindness.txt` (main commit `f248aa0e0c59c31513588a0d3ae64eec894da83f`).
+- EN and HI are included in the same source file using the established per-line `HI:` format.
+- Current supported custom workflow language options documented: `en`, `hi`. Russian and Mexican Spanish are not yet supported by the documented custom-script workflow. The top-language expansion remains subject to the separate audience-led localization plan and should not be implied as completed.
+- Publishing remains gated on EN/HI dry-run review; no workflow run or upload was started here.
