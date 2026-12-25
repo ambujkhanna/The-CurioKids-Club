@@ -11,6 +11,7 @@ on:
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-scene-tests.yml"
+      - ".github/workflows/curiokids-native-episode-preview.yml"
 
 permissions:
   contents: read
