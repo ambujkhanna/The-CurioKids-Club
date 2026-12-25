@@ -102,20 +102,16 @@ The plan extends existing pipelines. It does not replace functioning production 
 
 **Exit gate:** reproducible benchmark, licence decision and owner-approved voice samples. Existing voices remain default until approved.
 
-### Phase 4 — MiniMax capability benchmark (optional API)
+### Phase 4 — Local/open-weight capability survey (MiniMax excluded)
 
-**Goal:** Test whether MiniMax materially improves a specific bottleneck at acceptable cost.
+**Goal:** Identify practical local alternatives and existing tools for any remaining image, video, speech, transcription or vision gaps.
 
-- [ ] **P4.1 — Capability map.** Map official CLI/MCP features to current components: text, image, video, speech/TTS, transcription and vision. Avoid duplicating capabilities already meeting quality targets.
-- [ ] **P4.2 — Account and key readiness.** Only after owner approval, create/authorize the required account and API key. Configure usage limits/budget alerts where available; store key as a secret.
-- [ ] **P4.3 — Cost controls.** Add a hard opt-in flag, per-run request cap, maximum output count/resolution/duration, timeout and explicit cost estimate. Disable retries for non-idempotent billable generation.
-- [ ] **P4.4 — Image benchmark.** Compare a fixed prompt set against existing visuals for character consistency, composition, typography, factual accuracy, style adherence and cost.
-- [ ] **P4.5 — Video benchmark.** Compare short controlled clips for motion coherence, subject consistency, artifacts, usable seconds, latency and cost. Do not replace existing animation for simple diagrams or explainers where deterministic SVG/FFmpeg is better.
-- [ ] **P4.6 — Speech/transcription benchmark.** Compare quality, language coverage, timing and output formats against current local tools.
-- [ ] **P4.7 — Adapter design.** If accepted, create a provider-neutral interface with MiniMax as an optional backend, explicit timeout/error handling and a free/local fallback.
-- [ ] **P4.8 — Usage audit.** Produce a report of every API call, model, output, latency, estimated/actual cost and failure. No silent recurring calls.
+- [ ] **P4.1 — Capability map.** Map existing local tools and candidate open-weight models to documented pipeline gaps.
+- [ ] **P4.2 — Licence/runtime review.** Verify model and runtime licences, Windows/Intel compatibility, dependencies, disk/RAM/GPU requirements and network behavior.
+- [ ] **P4.3 — Small local benchmark.** Only after hardware and licence gates, benchmark a small representative sample with CPU fallback.
+- [ ] **P4.4 — Decision report.** Recommend keep/reject/limited use based on quality, reliability, resources and maintenance burden.
 
-**Exit gate:** documented quality/cost win for a defined use case, owner-approved spend limit and safe fallback. If not, do not integrate.
+**MiniMax hosted API/account/key/billable usage is excluded by owner decision. Revisit only if the owner explicitly changes that decision.**
 
 ### Phase 5 — Channel-specific production pilots
 
@@ -177,14 +173,13 @@ No credentials are required to complete the planning, repository inventory, diag
 Potential future owner actions, only when the relevant task is ready:
 1. Share Windows hardware details (Windows version, CPU, RAM, GPU model/VRAM, free disk) for Mimvox feasibility.
 2. Confirm whether either channel is monetized, sponsored, uses affiliate links or is intended to earn revenue before deciding Mimvox licence eligibility.
-3. Provide/authorize a MiniMax account/API key only if Phase 4 is approved; never paste the secret into Git or documentation.
 4. Approve any external upload of voice recordings or other private media (default: no external upload).
 
 ## 8. Task sequencing and priority
 
-Recommended order: **Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 4 (optional) → Phase 5 → Phase 6**.
+Recommended order: **Phase 0 (including WP0.7) → Phase 1 → Phase 2 (including WP2.9) → Phase 3 (gated local voice) and Phase 4 (local/open-weight survey, independently gated) → Phase 5 (including WP5.7 render-only editing pilots) → Phase 6**.
 
-Phase 2 can proceed independently of API accounts. Phase 3 is local and should not block diagram work. Phase 4 is optional and must not block delivery if its cost/quality case is weak. Keep tasks small enough for separate commits and reviewable PRs.
+WP0.7 is an early read-only prerequisite: inventory Edit Kit, ShotCraft, HyperFrames, GSAP and Earshot before choosing any integration. WP2.9 belongs in the visual/storytelling phase and defines the edit decision sheet and cue contracts before renderer integration. WP5.7 belongs in render-only pilots after the schema and licence checks pass. Phase 3 voice feasibility and Phase 4 local model survey can proceed independently once their own gates are met. No hosted API dependency is planned.
 
 ## 9. Status log
 
@@ -275,3 +270,15 @@ The owner asked to include these public GitHub projects as research references f
 - **WP5.7 — Render-only editing pilot:** use approved techniques on representative samples, produce storyboard, edit decision sheet, cue sheet, final render and human-review checklist; no publishing.
 
 No third-party repository was installed, copied into either pipeline, or enabled in production as part of this documentation update.
+
+
+## 12. Integrated editing work sequence — 2026-12-25T23:12:00+05:30
+
+1. **Phase 0 / WP0.7:** inventory and licence-check the five editing/audio references; no installation.
+2. **Phase 1:** establish structured stage contracts and independent QC so the planner can emit verifiable edit instructions.
+3. **Phase 2 / WP2.9:** define the visual edit-decision schema (narration ranges, shot, graphic/B-roll, placement, motion, cut reason, duration, music and SFX cues); add validation fixtures and channel-specific examples.
+4. **Phase 3 and Phase 4:** run local voice and local/open-weight surveys only after their separate hardware/licence gates; neither blocks the editing schema.
+5. **Phase 5 / WP5.7:** run render-only pilots for one sample per channel, with storyboard/contact sheet, edit decision sheet, audio cue sheet, final render and human review.
+6. **Phase 6:** propose controlled rollout only after acceptance and owner review.
+
+**Priority adjustment:** WP0.7 is now an early Phase 0 task; WP2.9 is a Phase 2 deliverable; WP5.7 is a Phase 5 pilot. This supersedes the earlier standalone/add-on ordering of these work packages. MiniMax remains excluded.
