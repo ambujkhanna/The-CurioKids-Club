@@ -313,3 +313,9 @@
 - Opened PR #71: https://github.com/ambujkhanna/The-CurioKids-Club/pull/71. It selects the language-specific state record (`en` top-level, `hi` nested, `es` nested) and adds regression tests. Branch `fix/custom-script-spanish-upload-guard`; current head `19d4d383310f76e34245bb9dea1bc755576c57d6`.
 - PR #71 is open and unmerged; CI is pending. The failed run did not render or upload anything. English and Hindi uploads remain as they were; Spanish has not yet been rendered/uploaded. After PR checks pass and the owner approves merge, rerun the Spanish workflow with the same script and language `es`.
 - No scheduled workflow configuration was changed. Do not claim Spanish completion until the new run produces and verifies an MP4 and the Spanish upload state is confirmed.
+
+## 2026-12-25T16:40:00+05:30 — PR #71 regression-test alignment
+- The first PR #71 CI attempt exposed a stale pre-existing test in `tests/test_script2episode_visuals.py`: it unpacked three values from `script2episode.build()`, while the Spanish-enabled builder returns four (`episode, hi, es, problems`).
+- Updated that test on the PR branch to unpack all four return values. This is test compatibility with the already-merged Spanish parser; it does not change runtime behavior.
+- Latest PR #71 head: `cd9769102de2fbb4dba9fa6a4d5478c454f34b2d`. The language-specific upload guard tests passed in the first unit-test run; full CI for the updated head is pending.
+- PR #71 remains open/unmerged. No render, Spanish upload or publish has occurred.
