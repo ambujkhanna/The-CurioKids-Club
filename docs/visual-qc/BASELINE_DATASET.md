@@ -107,3 +107,33 @@ The PR branch has been synchronized against the current `main` tree. The five-ep
 - Remaining gates: obtain the five isolated render previews; verify episode and source revision; extract/review frames for relevance, variety, legibility, character/person presence, transitions and narration alignment; document findings and fixes; run final CI and review the diff.
 - Estimate after renders are available: approximately 1–2 working days for inspection, fixes and regression checks. A substantive renderer defect may extend this. No fixed merge date before evidence exists.
 - No merge, publish, live-channel change or credential change. Owner approval remains required.
+
+
+## Media capture and preliminary review — 2026-12-25T15:05:00+05:30
+
+One of the five selected CurioKids episodes now has a matching Spanish-language MP4 artifact from a successful main-branch run:
+
+| Episode | Workflow run / artifact | Source commit / manifest | MP4 evidence |
+|---|---|---|---|
+| EP012 | [Run #51220986478](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51220986478), artifact 17617520463 (curio-kids-short-210) | main @ 2639de96709e775d7ec66c97748f20d1ca81280d; Spanish sidecar blob d4e12c110c2e61ac2c8c5d8ff43808ffe03fd1ec; same sidecar content as current main | CurioKids_ep012_es.mp4; 82.026 s; 1080×1920; 24 fps; AAC; Spanish |
+
+### Preliminary visual review
+
+- Reviewed 41 sampled frames at two-second intervals and full-resolution spot checks.
+- No near-black or identical adjacent samples were detected in the sampled frames.
+- The board progresses through the water-cycle explanation (sun/water, vapour, clouds, rain and condensation) and is generally relevant to the narration. CurioKids' character and kitchen/landscape visual identity is preserved.
+- Captions appear readable and within the screen safe area in the inspected frames. Some board cards hold while dialogue continues; later review should judge whether each hold is intentional and long enough to read.
+- This verifies the Spanish variant only; the English EP012 render is still outstanding.
+
+### Additional non-baseline sample
+
+CurioKids EP048 Spanish was also inspected as a preliminary sample from [run #51703929931](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51703929931), artifact 17817810643. It is not one of the five selected baseline episodes and does not count toward the 5-episode target.
+
+### Remaining baseline work
+
+- [x] Verify matching EP012 Spanish render, run ID, source commit, sidecar identity and media metadata.
+- [ ] Obtain the English EP012 render and matching EP027, EP050, EP066 and EP070 renders.
+- [ ] Commit/reconcile reviewed frame captures and timestamped defect notes into the evidence record.
+- [ ] Complete the full five-episode comparison and regression review.
+
+Task 1.1 is now **1/5 episode IDs rendered** (Spanish variant only), not complete.
