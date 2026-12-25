@@ -161,8 +161,9 @@ def _icon_or(c, K, name, x, y, k, fallback, a=1.0):
     c.restore()
 
 
-def _topic_bubble(c, K, cx, y, u):
-    if u <= 0: return
+def _topic_bubble(c, K, cx, y, u, kids=False):
+    # CurioKids is Made for Kids: never render comment/topic prompts.
+    if kids or u <= 0: return
     a_ = _ease(u / 0.35); bw, bh = 640, 70
     c.save(); c.translate(cx, y); c.scale(0.85 + 0.15 * a_, 0.85 + 0.15 * a_)
     bub = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-bw / 2, -bh / 2, bw, bh), bh / 2, bh / 2)
@@ -213,7 +214,7 @@ def end_bar(c, t, t0, K, kids=False, cx=540, cy=880):
         press = max(0.0, 1 - abs(u - taps[k]) / 0.12)
         _icon_or(c, K, "👆", px, ty + 40 + 8 * press, 1.25, lambda x_, y_: _cursor(c, K, x_, y_, press))
     c.restore()
-    _topic_bubble(c, K, cx, cy + bh / 2 + 55, u - 3.0)
+    _topic_bubble(c, K, cx, cy + bh / 2 + 55, u - 3.0, kids=kids)
 
 
 def end_pop(c, t, t0, K, kids=False, cx=540, cy=880):
@@ -242,7 +243,7 @@ def end_pop(c, t, t0, K, kids=False, cx=540, cy=880):
                 ang = j * 2 * math.pi / 14
                 c.drawCircle(cx + math.cos(ang) * 320 * cu, cy + math.sin(ang) * 150 * cu, 9 * (1 - cu) + 2, _p(K, ["#FFD23F", RED, BLUE, "#2ECC71"][j % 4], a=1 - cu))
     _icon_or(c, K, "👆", cx + 170, cy + 70 + 10 * press, 1.3, lambda x_, y_: _cursor(c, K, x_, y_, press), a=1.0 if lu < 0.9 else 0.0)
-    _topic_bubble(c, K, cx, cy + 140, u - 3.0)
+    _topic_bubble(c, K, cx, cy + 140, u - 3.0, kids=kids)
 
 
 _card_end = end_card
