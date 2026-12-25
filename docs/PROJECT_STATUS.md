@@ -52,3 +52,11 @@
 - PR #62 latest head ce4b011bcef2dd485068eba0298173b323b64f16: all four CI checks passed after fixing GitHub Actions expression interpolation and adding frame-rate validation. The new manual preview workflow is English-only, uses Kokoro and --dry-run, and saves QC JSON with each MP4. No publishing credentials or state commits are used.
 - PR #63 latest head d061b51b8b35aaae2f38dfa4ed1ef42b768316ab: all four CI checks passed; the selected five manifest audits report zero findings.
 - After PR #62 is approved/merged, use the new CurioKids Native Episode Preview workflow to render EP012/027/050/066/070 in English. Manual workflow dispatch is not available through the connected GitHub integration. No merge performed.
+
+## 2026-12-25T15:28:22+05:30 — Phase 1 implementation and review checkpoint
+
+- Sampled-frame QC PR #64 is based on current main except for one non-overlapping state-file commit; all four checks passed after adding optional Tesseract near-edge text screening and tests. It adds a manual render-only workflow for EP012/027/050/066/070 with Kokoro, runner-local state and QC JSON output.
+- Storyboard audit PR #65: all four checks passed on a clean current-main branch; the five selected manifests report zero warnings under the conservative audit rules.
+- Superseded earlier implementation PRs #62 and #63 were closed after their changes were carried into the current QC/audit PRs. No implementation was merged to main.
+- Baseline evidence remains 1/5 selected episode IDs (EP012 Spanish only); English EP012 and EP027/EP050/EP066/EP070 remain outstanding. Task 1.1 is not complete.
+- No manual workflow dispatch, merge or publishing action was performed.
