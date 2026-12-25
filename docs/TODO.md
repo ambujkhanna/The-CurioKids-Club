@@ -152,3 +152,16 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
 - [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
 - [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
+
+
+## 2026-12-25T15:49:00+05:30 — Next growth task: watch time + discovery (CurioKids)
+Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discovery and family-audience growth expansion”.
+- [ ] **Next task:** audit the current CurioKids script planner/template and select one unpublished, age-appropriate pilot; preserve the current language strategy and Made for Kids requirements.
+- [ ] Build topic-specific search-intent briefs and weave natural child/parent questions into narration and on-screen text (e.g. “Where does rain come from?”, “How does the water cycle work?”, “Water cycle for kids”, “Why does it rain?”). No generic keyword stuffing.
+- [ ] Add advisory B.O.R.E. and H.V.C. script checks; use P.A.S. only for genuine child-relevant problems and seamless loops only when the ending remains clear and truthful.
+- [ ] Add first-frame/silent 3-second clarity, simple open loop, cause-and-effect visual beats, concise payoff and age-suitability checks.
+- [ ] Review phone-size title/thumbnail/topic/language badge readability, captions/audio and purposeful visual changes; keep Mia, Leo and Dad identity intact.
+- [ ] Prepare clean, watermark-free native exports and review-only cross-platform distribution guidance. Do not add comment/pinned-comment prompts or child-directed engagement requests; respect Made for Kids feature limits.
+- [ ] Extend analytics recommendations with language/topic/format/age-matched retention and CTR where available; do not infer unavailable Stayed-to-watch metrics.
+- [ ] Run one controlled pilot and document baseline, hypothesis, sample size, observation window and outcome before rollout.
+- [ ] Update progress and handoff at each milestone. No publishing, schedule, metadata, credentials or live channel changes without approval.
