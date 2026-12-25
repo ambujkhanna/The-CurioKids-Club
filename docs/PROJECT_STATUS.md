@@ -60,3 +60,10 @@
 - Superseded earlier implementation PRs #62 and #63 were closed after their changes were carried into the current QC/audit PRs. No implementation was merged to main.
 - Baseline evidence remains 1/5 selected episode IDs (EP012 Spanish only); English EP012 and EP027/EP050/EP066/EP070 remain outstanding. Task 1.1 is not complete.
 - No manual workflow dispatch, merge or publishing action was performed.
+
+
+## 2026-12-25T15:45:00+05:30 — clean QC PR and preview workflow
+
+- Replaced stale QC PR #62 with clean PR #66 (based on current main): https://github.com/ambujkhanna/The-CurioKids-Club/pull/66. All four checks passed. It includes the final ffprobe/ffmpeg checker, optional Tesseract safe-area OCR, tests/docs and a manual English render-only preview workflow. PR #62 was closed as superseded; no code merged.
+- PR #63 (storyboard audit) remains open with all four checks passed. CurioKids selected baseline manifest audit currently reports no warnings under the conservative rules.
+- No merge or publishing action performed.
