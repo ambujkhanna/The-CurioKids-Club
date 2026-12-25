@@ -88,8 +88,8 @@ class VisualQCTests(unittest.TestCase):
 
     def test_near_edge_text_boxes_flags_bottom_edge_text(self):
         tsv = (
-            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
-            "5\\t1\\t1\\t1\\t1\\t1\\t200\\t1050\\t90\\t30\\t92.0\\tcaption\\n"
+            "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+            "5\t1\t1\t1\t1\t1\t200\t1050\t90\t30\t92.0\tcaption\n"
         )
         boxes = near_edge_text_boxes(tsv, 960, 1080, margin_ratio=0.02)
         self.assertEqual(len(boxes), 1)
@@ -97,14 +97,14 @@ class VisualQCTests(unittest.TestCase):
 
     def test_near_edge_text_boxes_ignores_safe_area_text(self):
         tsv = (
-            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
-            "5\\t1\\t1\\t1\\t1\\t1\\t200\\t500\\t90\\t30\\t92.0\\tcaption\\n"
+            "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+            "5\t1\t1\t1\t1\t1\t200\t500\t90\t30\t92.0\tcaption\n"
         )
         self.assertEqual(near_edge_text_boxes(tsv, 960, 1080, margin_ratio=0.02), [])
 
     @patch("visual_qc.run_tesseract", return_value=(
-        "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
-        "5\\t1\\t1\\t1\\t1\\t1\\t200\\t1050\\t90\\t30\\t92.0\\tcaption\\n"
+        "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+        "5\t1\t1\t1\t1\t1\t200\t1050\t90\t30\t92.0\tcaption\n"
     ))
     @patch("visual_qc.decode_ocr_sample", return_value=b"png")
     @patch("visual_qc.decode_sample", return_value=bytes([64]) * (64 * 36))
