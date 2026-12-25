@@ -1,4 +1,6 @@
 TITLE: What Is Christmas? 🎄 Santa's Kindness Story for Kids
+TITLE_HI: क्रिसमस क्या है? 🎄 बच्चों के लिए सांता और दयालुता की कहानी
+DESCRIPTION_HI: जानें क्रिसमस क्यों मनाया जाता है, यीशु के जन्म का महत्व और सेंट निकोलस से प्रेरित सांता क्लॉज़ की दयालुता भरी कहानी।
 COVER: CHRISTMAS MAGIC
 HASHTAGS: #ChristmasForKids #SantaClaus #Kindness #TheCurioKidsClub
 DESCRIPTION: Discover what Christmas means, why people celebrate it, and the kind story behind Santa Claus.
