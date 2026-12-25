@@ -172,3 +172,9 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discov
 - [x] Selected EP113 “Who Discovered Electricity?” (rendered/ready; no English publication URL in repository state) as the unpublished pilot candidate. The episode script currently contains a child-directed comment-section request; the pilot must remove it.
 - [ ] Remaining growth work stays open: natural topic-specific search intent, B.O.R.E./H.V.C. checks, first-frame clarity, cause/effect visuals, packaging, platform-safe exports and matched-cohort measurement.
 - Draft PR #72 adds an advisory audit, tests and the EP113 brief; latest Growth engine unit-test run 51782066231 passed. No episode content or live state was changed.
+
+
+## 2026-12-25T17:40:18+05:30 — pilot script and render-only workflow
+- Added an English-first EP113 electricity pilot script with natural child/parent search-intent phrasing, progressive lightning → battery → magnetic induction → generator visuals, a clear factual payoff and one parent-facing CTA.
+- Removed the comment-section instruction from scripts/TEMPLATE.txt and scripts/README.md; no child-directed comment/DM/personal-detail request is part of the new pilot.
+- Added a PR-only render workflow. Script validation passed; render is running with Kokoro and no publishing credentials. The audit/MP4/QC artifact review is pending.
