@@ -161,7 +161,9 @@ def ocr_sample(path: str, at: float, width: int, height: int,
 
 def inspect_video(path: str, sample_interval: float = 2.0,
                   expected_size: tuple[int, int] | None = None,
-                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg",\n                  enable_ocr: bool = False, ocr_lang: str = "eng",\n                  safe_margin: float = 0.03, tesseract: str = "tesseract") -> dict:
+                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg",
+                  enable_ocr: bool = False, ocr_lang: str = "eng",
+                  safe_margin: float = 0.03, tesseract: str = "tesseract") -> dict:
     media = probe_media(path, ffprobe=ffprobe)
     errors: list[str] = []
     warnings: list[str] = []
@@ -234,6 +236,8 @@ def inspect_video(path: str, sample_interval: float = 2.0,
         "sample_interval_seconds": sample_interval,
         "sampled_frame_count": len(samples),
         "samples": samples,
+        "ocr_enabled": enable_ocr,
+        "ocr_samples": ocr_samples,
         "errors": errors,
         "warnings": warnings,
         "scope_note": (
@@ -250,6 +254,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--expect-width", type=int)
     parser.add_argument("--expect-height", type=int)
     parser.add_argument("--json-out")
+    parser.add_argument("--ocr", action="store_true", help="run optional Tesseract OCR and flag text near frame edges")
+    parser.add_argument("--ocr-lang", default="eng")
+    parser.add_argument("--safe-margin", type=float, default=0.03)
+    parser.add_argument("--tesseract", default="tesseract")
     parser.add_argument("--strict", action="store_true",
                         help="return non-zero for warnings as well as errors")
     parser.add_argument("--ffprobe", default="ffprobe")
@@ -263,6 +271,8 @@ def main(argv: list[str] | None = None) -> int:
             expected_size=(args.expect_width, args.expect_height)
             if args.expect_width is not None else None,
             ffprobe=args.ffprobe, ffmpeg=args.ffmpeg,
+            enable_ocr=args.ocr, ocr_lang=args.ocr_lang,
+            safe_margin=args.safe_margin, tesseract=args.tesseract,
         )
     except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
         report = {"file": args.video, "status": "fail", "errors": [str(exc)], "warnings": []}
