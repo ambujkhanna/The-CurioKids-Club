@@ -1,5 +1,6 @@
 TITLE: What Is Christmas? 🎄 Santa's Kindness Story for Kids
 TITLE_HI: क्रिसमस और सांता की कहानी
+TITLE_ES: ¿Qué es la Navidad? La bondad de Santa
 DESCRIPTION_HI: जानें क्रिसमस क्यों मनाया जाता है, यीशु के जन्म का महत्व और सेंट निकोलस से प्रेरित सांता क्लॉज़ की दयालुता भरी कहानी।
 COVER: CHRISTMAS MAGIC
 HASHTAGS: #ChristmasForKids #SantaClaus #Kindness #TheCurioKidsClub
@@ -10,25 +11,37 @@ BACKDROP: night sky
 ---
 LEO: Mia, what is Christmas, and why do people celebrate it?
 HI: मिया दीदी, क्रिसमस क्या है और लोग इसे क्यों मनाते हैं?
+ES: Mía, ¿qué es la Navidad y por qué la celebran?
 MIA: Christmas is celebrated on December 25 by many Christians to remember the birth of Jesus. For many people, it is also a time for family, hope and kindness. | ⭐ A special day
 HI: बहुत से ईसाई 25 दिसंबर को यीशु के जन्म की याद में क्रिसमस मनाते हैं। कई लोगों के लिए यह परिवार, आशा और दया का समय भी है।
+ES: Muchos cristianos celebran la Navidad el 25 de diciembre para recordar el nacimiento de Jesús. Para muchas personas, también es un tiempo de familia, esperanza y bondad.
 LEO: And why do we see bright trees, stars and gifts everywhere? | 🎄 Twinkling tree
 HI: और हमें हर जगह चमकते पेड़, तारे और उपहार क्यों दिखते हैं?
+ES: ¿Y por qué vemos árboles brillantes, estrellas y regalos por todas partes?
 MIA: They are festive traditions! Families may decorate trees, share meals, sing songs and give gifts. Not everyone celebrates in the same way. | 🎁 Sharing gifts
 HI: ये त्योहार की परंपराएँ हैं! परिवार पेड़ सजाते हैं, साथ खाना खाते हैं, गीत गाते हैं और उपहार देते हैं। हर कोई इसे एक जैसे नहीं मनाता।
+ES: ¡Son tradiciones festivas! Las familias decoran árboles, comparten comidas, cantan canciones y dan regalos. No todos celebran de la misma manera.
 LEO: What about Santa Claus? Where did his story begin?
 HI: सांता क्लॉज़ की कहानी कहाँ से शुरू हुई?
+ES: ¿Y Santa Claus? ¿Dónde comenzó su historia?
 MIA: Long ago, people told stories about Saint Nicholas, a kind man remembered for secretly helping people in need. Over time, those stories helped inspire Santa Claus. | 🎅 Saint Nicholas
 HI: बहुत समय पहले सेंट निकोलस नाम के एक दयालु व्यक्ति की कहानियाँ सुनाई जाती थीं, जो ज़रूरतमंदों की चुपचाप मदद करते थे। समय के साथ इन कहानियों से सांता क्लॉज़ की परंपरा बनी।
+ES: Hace mucho tiempo se contaban historias de San Nicolás, un hombre bondadoso que ayudaba en secreto a quienes lo necesitaban. Con el tiempo, esas historias inspiraron a Santa Claus.
 LEO: So Santa's big red sleigh and reindeer are part of the magical story?
 HI: तो सांता की लाल गाड़ी और बारहसिंगा इस जादुई कहानी का हिस्सा हैं?
+ES: Entonces, ¿el gran trineo rojo de Santa y sus renos forman parte de esta historia mágica?
 MIA: Yes! In the stories, Santa travels with reindeer and leaves presents. The lovely message is to give thoughtfully and make others smile. | 🦌 Santa's sleigh
 HI: हाँ! कहानियों में सांता बारहसिंगों के साथ यात्रा करते हैं और उपहार छोड़ते हैं। इसका सुंदर संदेश है सोच-समझकर देना और दूसरों को खुश करना।
+ES: ¡Sí! En los cuentos, Santa viaja con renos y deja regalos. El mensaje más bonito es dar con cariño y hacer sonreír a los demás.
 LEO: Then we can all share Christmas kindness, even without a present!
 HI: यानी बिना उपहार के भी हम सब क्रिसमस की दयालुता बाँट सकते हैं!
+ES: ¡Entonces todos podemos compartir la bondad de la Navidad, incluso sin dar un regalo!
 MIA: Absolutely! Help someone, include a friend, thank your family or share what you have. Christmas can remind us that kindness is a gift too. | ❤️ Kindness is a gift
 HI: बिल्कुल! किसी की मदद करो, दोस्त को साथ लो, परिवार को धन्यवाद दो या जो है उसे बाँटो। क्रिसमस याद दिलाता है कि दयालुता भी एक उपहार है।
+ES: ¡Claro! Ayuda a alguien, incluye a un amigo, da las gracias a tu familia o comparte lo que tienes. La Navidad nos recuerda que la bondad también es un regalo.
 LEO: What kind thing will you do today? Ask a grown-up to tell us in the comments!
 HI: आज आप कौन-सा अच्छा काम करेंगे? किसी बड़े से कमेंट में बताने को कहें!
+ES: ¿Qué buena acción harás hoy? ¡Pídele a un adulto que nos lo cuente en los comentarios!
 MIA: Ask a grown-up to subscribe to The Curio Kids Club for more fun discoveries. Merry Christmas!
 HI: और मज़ेदार खोजों के लिए किसी बड़े से द क्यूरियोकिड्स क्लब को सब्सक्राइब करने को कहें। क्रिसमस की शुभकामनाएँ!
+ES: Pídele a un adulto que se suscriba a The Curio Kids Club para descubrir más cosas. ¡Feliz Navidad!

@@ -44,13 +44,13 @@ EMOJI = {  # keyword -> picture, for boards the script didn't specify
 }
 
 
-HEAD_KEYS = ("TITLE_BOARD", "TITLE_HI", "TITLE", "COVER", "DESCRIPTION_HI", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "BACKDROP")
+HEAD_KEYS = ("TITLE_BOARD", "TITLE_HI", "TITLE_ES", "TITLE", "COVER", "COVER_ES", "DESCRIPTION_HI", "DESCRIPTION_ES", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "BACKDROP")
 
 
 def from_pasted(text):
     """A script pasted into the Run-workflow 'script' box arrives as ONE line (GitHub drops the line breaks).
     Put each 'KEY:' / 'NAME:' and the '---' back on its own line."""
-    keys = sorted(set(HEAD_KEYS) | set(CH["cast"]) | {"HI"}, key=len, reverse=True)
+    keys = sorted(set(HEAD_KEYS) | set(CH["cast"]) | {"HI", "ES"}, key=len, reverse=True)
     t = text.replace("\r", "")
     t = re.sub(r"\s*-{3,}\s*", "\n---\n", t, count=1)
     alt = "|".join(keys)
@@ -70,17 +70,18 @@ def parse(text):
         if not m:
             probs.append(f"line {n}: not understood - expected 'NAME: text' (e.g. 'MIA: Hello!'): {s[:60]}"); continue
         key, val = m.group(1).strip().upper().replace(" ", "_"), m.group(2).strip()
-        if not body and key in ("TITLE", "COVER", "DESCRIPTION", "HASHTAGS", "TAGS", "TITLE_BOARD", "TITLE_HI", "DESCRIPTION_HI", "BACKDROP"):
+        if not body and key in ("TITLE", "COVER", "DESCRIPTION", "HASHTAGS", "TAGS", "TITLE_BOARD", "TITLE_HI", "DESCRIPTION_HI", "TITLE_ES", "DESCRIPTION_ES", "COVER_ES", "BACKDROP"):
             head[key] = val; continue
         body = True
-        if key == "HI":
+        if key in ("HI", "ES"):
+            lang = key.lower()
             if not lines: probs.append(f"line {n}: 'HI:' must come right after the English line it translates"); continue
-            if lines[-1]["hi"]: probs.append(f"line {n}: two 'HI:' lines for one dialogue line"); continue
-            lines[-1]["hi"] = val; continue
+            if lines[-1][lang]: probs.append(f"line {n}: two {key}: lines for one dialogue line"); continue
+            lines[-1][lang] = val; continue
         if key not in CH["cast"]:
             probs.append(f"line {n}: speaker '{key}' is not a character of this channel (use {', '.join(sorted(CH['cast']))})"); continue
         txt, hint = (val.split("|", 1) + [""])[:2]
-        lines.append(dict(who=key, text=txt.strip(), hint=hint.strip(), hi="", ln=n))
+        lines.append(dict(who=key, text=txt.strip(), hint=hint.strip(), hi="", es="", ln=n))
     return head, lines, probs
 
 
@@ -132,16 +133,17 @@ def build(path):
     if not title: probs.append("TITLE: is missing (first line, e.g. 'TITLE: How Do Bees Make Honey? 🐝')")
     elif len(title) > 70: probs.append(f"TITLE is {len(title)} characters - keep it to 70")
     if not lines: probs.append("no dialogue lines found (after '---', lines like 'LEO: ...')")
-    if probs: return None, None, probs
+    if probs: return None, None, None, probs
     cast = list(dict.fromkeys(l["who"] for l in lines))
     if len(cast) > 2: probs.append(f"use 1 or 2 characters per video (found {', '.join(cast)})")
     # call-to-action: added automatically if the last line has none
     if not re.search(r"subscrib|follow", lines[-1]["text"], re.I):
         who = CH["host"] if CH["host"] in cast else cast[-1]
-        lines.append(dict(who=who, text=CH["cta"], hint="", hi=CH["cta_hi"] or "", ln=0, auto=True))
+        lines.append(dict(who=who, text=CH["cta"], hint="", hi=CH["cta_hi"] or "", es="Pídele a un adulto que se suscriba a The Curio Kids Club para descubrir más cosas.", ln=0, auto=True))
     if not 9 <= len(lines) <= 16:
         probs.append(f"{len(lines)} dialogue lines (incl. the Subscribe line) - use 9 to 16 (best 11-14)")
     use_hi = any(l["hi"] for l in lines if not l.get("auto"))
+    use_es = any(l["es"] for l in lines if not l.get("auto"))
     for l in lines:
         t = l["text"]; where = f"line {l['ln']}" if l["ln"] else "Subscribe line"
         if not t: probs.append(f"{where}: empty text")
@@ -153,13 +155,16 @@ def build(path):
             if not ic: probs.append(f"{where}: picture hint must start with an emoji, e.g. '| 🐝 Busy bees'")
             if len(ht) > 32: probs.append(f"{where}: board text '{ht[:20]}…' is {len(ht)} characters - max 32 (about 5 words)")
         if use_hi and not l["hi"]: probs.append(f"{where}: Hindi line missing - add 'HI: ...' after it (all lines need one, or none)")
+        if use_es and not l["es"]: probs.append(f"{where}: Spanish line missing - add 'ES: ...' after it (all lines need one, or none)")
     if use_hi and not KIDS: probs.append("Hindi (HI:) lines are only supported on the kids channel")
+    if use_es and not KIDS: probs.append("Spanish (ES:) lines are only supported on the kids channel")
     if use_hi and not head.get("TITLE_HI"): probs.append("TITLE_HI: is missing (needed for the Hindi version)")
+    if use_es and not head.get("TITLE_ES"): probs.append("TITLE_ES: is missing (needed for the Spanish version)")
     words = sum(len(re.sub(r"\[[^\]]*\]", "", l["text"]).split()) for l in lines)
     est = words / 2.6 + len(lines) * 0.75 + 1.5
     if est > 170: probs.append(f"too long: about {words} words ≈ {est:.0f} s - keep under ~180 words (Shorts max 180 s)")
     if est < 22: probs.append(f"too short: about {words} words ≈ {est:.0f} s - write at least ~50 words")
-    if probs: return None, None, probs
+    if probs: return None, None, None, probs
     # ---------------------------------------------------------------- episode
     q = re.sub(r"\s*(fun facts for kids|explained simply)\s*$", "", re.sub(r"[^\w\s?!',.:-]", "", title), flags=re.I).strip(" |-")
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
@@ -234,18 +239,35 @@ def build(path):
         names = sorted({f.rsplit("_", 1)[0] for f in os.listdir(os.path.join(ROOT, "assets", "art")) if f.endswith((".jpg", ".png"))}) \
             if os.path.isdir(os.path.join(ROOT, "assets", "art")) else []
         if bd != "none" and bd not in names:
-            return None, None, [f"BACKDROP: '{head['BACKDROP']}' is not a picture (use one of: {', '.join(names)}, or none)"]
+            return None, None, None, [f"BACKDROP: '{head['BACKDROP']}' is not a picture (use one of: {', '.join(names)}, or none)"]
         ep["backdrop"] = bd
     hi = None
     if use_hi:
-        hi = {"title_hi": head["TITLE_HI"], "description_hi": head.get("DESCRIPTION_HI") or lines[1]["hi"],
-              "lines": [l["hi"] for l in lines]}
-    return ep, hi, []
+        hi = {"title_hi": head["TITLE_HI"], "description_hi": head.get("DESCRIPTION_HI") or lines[1]["hi"], "lines": [l["hi"] for l in lines]}
+    es = None
+    if use_es:
+        def localize(board, spoken):
+            import copy
+            b = copy.deepcopy(board)
+            words = re.findall(r"[\wáéíóúüñÁÉÍÓÚÜÑ]+", spoken, re.UNICODE)
+            cue = next((w.lower() for w in words if len(w) >= 4), words[0].lower() if words else "")
+            def walk(x):
+                if isinstance(x, dict):
+                    for k, v in list(x.items()):
+                        if k in ("cue", "sub_cue"): x[k] = cue
+                        elif k in ("text", "title", "label", "subtitle"): x[k] = _short(spoken, 42)
+                        else: walk(v)
+                elif isinstance(x, list):
+                    for v in x: walk(v)
+            walk(b); return b
+        boards = {str(i): localize(l["board"], l["es"]) for i, l in enumerate(eps) if l.get("board") and i < len(lines)}
+        es = {"title_es": head["TITLE_ES"], "description_es": head.get("DESCRIPTION_ES") or lines[1]["es"], "cover_text_es": head.get("COVER_ES") or "NAVIDAD", "lines": [l["es"] for l in lines], "boards": boards}
+    return ep, hi, es, []
 
 
 def convert(path, out_root=None):
     """Write custom/<id>/episode.json (+ hi.json). Returns (episode file, problems)."""
-    ep, hi, probs = build(path)
+    ep, hi, es, probs = build(path)
     if probs: return None, probs
     d = os.path.join(out_root or os.path.join(ROOT, "custom"), ep["id"]); os.makedirs(d, exist_ok=True)
     f = os.path.join(d, "episode.json")
@@ -253,19 +275,25 @@ def convert(path, out_root=None):
     hp = os.path.join(d, "hi.json")
     if hi: json.dump(hi, open(hp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     elif os.path.exists(hp): os.remove(hp)
+    esp = os.path.join(d, "es.json")
+    if es: json.dump(es, open(esp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    elif os.path.exists(esp): os.remove(esp)
     sys.path.insert(0, os.path.join(ROOT, "pipeline"))
     from validate_episode import check
     errs = check(f)
     if hi:
         from validate_episode import check_hi
         errs += check_hi(f)
+    if es:
+        from validate_episode import check_es
+        errs += check_es(f)
     return f, ["episode check: " + e for e in errs]
 
 
 if __name__ == "__main__":
     p = sys.argv[1]
     if "--check" in sys.argv:
-        _, _, probs = build(p)
+        _, _, _, probs = build(p)
     else:
         f, probs = convert(p)
         if not probs: print("OK ->", os.path.relpath(f, ROOT))
