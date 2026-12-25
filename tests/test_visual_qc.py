@@ -104,7 +104,7 @@ class VisualQCTests(unittest.TestCase):
 
     @patch("visual_qc.run_tesseract", return_value=(
         "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
-        "5\t1\t1\t1\t1\t1\t200\t1050\t90\t30\t92.0\tcaption\n"
+        "5\t1\t1\t1\t1\t1\t200\t1680\t90\t30\t92.0\tcaption\n"
     ))
     @patch("visual_qc.decode_ocr_sample", return_value=b"png")
     @patch("visual_qc.decode_sample", return_value=bytes([64]) * (64 * 36))
