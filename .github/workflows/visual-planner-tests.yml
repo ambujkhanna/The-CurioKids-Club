@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "pipeline/visual_planner.py"
+      - "pipeline/visual_plan_audit.py"
+      - "tests/test_visual_plan_audit.py"
       - "pipeline/script2episode.py"
       - "pipeline/validate_episode.py"
       - "tests/test_visual_planner.py"
@@ -20,8 +22,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Syntax check
-        run: python -m py_compile pipeline/visual_planner.py pipeline/script2episode.py pipeline/validate_episode.py
+        run: python -m py_compile pipeline/visual_planner.py pipeline/script2episode.py pipeline/validate_episode.py pipeline/visual_plan_audit.py
       - name: Test topic-to-scene selection
         run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_planner.py' -v
+      - name: Test narration-to-visual audit
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_plan_audit.py' -v
       - name: Validate episode library
         run: python pipeline/validate_episode.py episodes/*/episode.json
