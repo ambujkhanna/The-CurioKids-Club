@@ -108,3 +108,11 @@
 - New growth task: audited pipeline/visual_planner.py, pipeline/script2episode.py, scripts/TEMPLATE.txt and scripts/README.md. The planner is deterministic/keyword-based; manual script picture hints override planner-generated boards. Selected rendered-but-unpublished EP113 “Who Discovered Electricity?” as the English-first pilot candidate. Current script includes a child-directed comment-section prompt that must be removed before the pilot.
 - Draft PR #72 adds an advisory script audit, unit tests and an EP113 search-intent/measurement brief. Growth engine tests passed (run 51782066231). Semantic query ideas are not search-volume claims. No script rewrite, queue/state/metadata change, upload, schedule, publishing or production rollout occurred.
 - PR #68 and PR #72 remain open/unmerged. No merge performed.
+
+
+## 2026-12-25T17:40:18+05:30 — growth pilot script and preview implementation
+
+- Draft PR #72 expanded: added the EP113 electricity pilot script, render-only GitHub Actions workflow, audit JSON artifact, and removed the comment-section instruction from the shared script template/guide. The script is isolated under scripts/growth-pilot and does not modify the production EP113 manifest.
+- Script parser validation passed; audit tests passed in the initial CI run. The pilot script includes topic-specific search phrases in natural metadata/narration, a factual lightning → battery → induction → generator sequence, a resolved factual payoff and one parent-facing CTA.
+- Render-only workflow run 51782543976 remains in its render step at this checkpoint; no preview artifact is yet available for human inspection. Latest exact-head checks and the rerun are pending after the final workflow/audit update.
+- No live episode state, queue, language strategy, metadata, credentials, upload, schedule or publication changed. PR #72 remains draft/unmerged.
