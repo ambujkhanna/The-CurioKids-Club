@@ -189,3 +189,36 @@ Phase 2 can proceed independently of API accounts. Phase 3 is local and should n
 ## 9. Status log
 
 - 2026-12-25T16:30:00+05:30 — Initial detailed plan created for both channel repositories. Candidate tools reviewed at a high level. No production code, credentials, model installations, paid calls or publishing settings changed.
+
+
+## 10. Owner inputs and execution adjustment — 2026-12-25
+
+The owner supplied the following implementation inputs:
+
+- **Channel monetization:** No. Record both channels as currently non-monetized based on the owner's statement. This supports prioritizing non-commercial/local evaluation, but does not override a tool's licence text or cover any future change in sponsorship, affiliate activity, revenue, or intended commercial use. Re-check the applicable licence before production deployment and whenever channel status changes.
+- **Workstation:** Windows 11 Enterprise, version 10.0.26100 (build 26100); Dell Pro Max 16 MC16250; x64; Intel processor reported at approximately 2.2 GHz; BIOS Dell 1.11.0 dated 2025-12-24. Exact CPU SKU, installed RAM, GPU model/VRAM, and available disk space remain unknown.
+- **Model preference:** Local-first. Do not create a MiniMax account, request an API key, call a cloud endpoint, or incur API charges as part of the current plan.
+
+### Revised task order
+
+1. Continue Phase 0 with a local hardware/software inventory and baseline capture.
+2. Implement Phase 1 harness, contracts, quality checks and regression tests without cloud dependencies.
+3. Implement Phase 2 diagram/visual improvements and validate outputs on both channel profiles.
+4. Run Phase 3 local voice feasibility only after exact CPU, RAM, GPU/VRAM and disk capacity are known, and after confirming current model licence terms. Prefer a small benchmark before any large model download.
+5. Re-scope Phase 4 to a survey of local/open-weight alternatives and existing local tools. MiniMax hosted API evaluation is out of scope unless the owner explicitly changes the local-only preference.
+6. Continue render-only pilots and measured rollout only after the relevant phase gates and owner reviews pass.
+
+### Local inventory required before model selection
+
+On the Windows workstation, collect the exact CPU, installed memory, GPU adapters and dedicated/shared GPU memory, and free space on the intended model drive. Suggested read-only PowerShell commands:
+
+```powershell
+Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed
+Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer,Model,@{N='RAM_GB';E={[math]::Round($_.TotalPhysicalMemory/1GB,1)}}
+Get-CimInstance Win32_VideoController | Select-Object Name,AdapterRAM,DriverVersion
+Get-Volume | Select-Object DriveLetter,FileSystemLabel,@{N='Free_GB';E={[math]::Round($_.SizeRemaining/1GB,1)}}
+```
+
+Treat GPU AdapterRAM as a preliminary indicator only; verify VRAM using the GPU vendor utility or Windows Task Manager because some adapters report incomplete or shared-memory values. Do not install drivers, download models, change system settings, or run sustained stress tests during inventory.
+
+**No production code, dependencies, model downloads, credentials, API calls, publishing settings, or channel defaults are changed by recording these inputs.**
