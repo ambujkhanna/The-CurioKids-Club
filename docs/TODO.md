@@ -213,3 +213,12 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discov
 - Expanded `.github/workflows/curiokids-growth-pilot-preview.yml` path filters to include `pipeline/cta.py` and `tests/test_cta_kids_safety.py`, committed as `1f8a3729fca2e0ab6c91fd4679697ac6c813d8ee`, and refreshed PR #72's validation notes.
 - Checked GitHub Actions run/status APIs for the latest head: no new workflow run/status is visible yet. The last successful EP113 artifact is pre-fix and is not acceptable as final output. Fresh CI and render remain a hard gate.
 - Current phase remains open. Do not send the final manual-review handoff until the latest renderer fix has a passing regression run, a new MP4 without any child-directed comment prompt, and the full review set has been validated.
+
+
+## 2026-12-26T00:06:20+05:30 — EP113 preview verified; regression test corrected; CI rerunning
+
+- Latest render-only preview run 51825064498 (PR #72 head `1f8a3729fca2e0ab6c91fd4679697ac6c813d8ee`) completed successfully. Artifact 17864286164 contains the MP4, thumbnail, sampled-frame/OCR QC JSON and growth-audit JSON.
+- MP4 metadata: 1080x1920, 24 fps, 48 kHz stereo, 67.456 seconds. Inspected the end-card sequence at 60/62/64/66 seconds and final frame: the kids-safe “Ask a grown-up to subscribe & like!” CTA is present; no “Drop a topic in the comments!” prompt appears. This validates the current default CurioKids bar style only, not every style.
+- The exact-head repository test run exposed a real test defect: the AST test expected three calls to `_topic_bubble`, but there are two. The legacy card is a separate implementation with an inline comment bubble. Hardened that legacy card with `and not kids`, corrected the call-site expectation, and added a regression test for the legacy inline prompt.
+- Latest fixes: renderer commit `b70e832feb184aeaff93a791019acc44852dda37`; test commit `d96a60ab5c1c74c1fc5f0b0ac4ab091e76dc64ac`. Fresh episode/queue validation and Growth engine test workflows are queued for the latest head; their results and a new preview render are still required.
+- PR #72 remains draft/unmerged. The prior preview artifact is accepted as a visual spot-check for default bar mode, not as final acceptance of all CTA styles. Full playback/audio-sync, factual/editorial review and all Phase 1 completion gates remain open. No merge, upload, schedule or publish action.
