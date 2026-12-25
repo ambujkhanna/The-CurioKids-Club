@@ -48,8 +48,11 @@ def probe_media(path: str, ffprobe: str = "ffprobe") -> dict:
 def sample_times(duration: float, interval: float, limit: int = 120) -> list[float]:
     if duration <= 0 or interval <= 0:
         return []
-    count = min(limit, max(1, int(math.ceil(duration / interval))))
-    return [round(min(duration - 0.001, i * interval + min(0.25, interval / 4)), 3)
+    requested = max(1, int(math.ceil(duration / interval)))
+    count = min(limit, requested)
+    step = duration / count if requested > limit else interval
+    offset = min(0.25, step / 4)
+    return [round(min(duration - 0.001, i * step + offset), 3)
             for i in range(count)]
 
 
