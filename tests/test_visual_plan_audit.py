@@ -26,6 +26,12 @@ class VisualPlanAuditTests(unittest.TestCase):
         episode = {"lines": [{"text": "Then what happens?"}]}
         self.assertEqual(audit_episode(episode), [])
 
+    def test_long_rhetorical_question_is_ignored(self):
+        episode = {"lines": [{
+            "text": "And next time someone asks... how does a tiny seed grow into a tree?"
+        }]}
+        self.assertEqual(audit_episode(episode), [])
+
     def test_long_labels_are_flagged(self):
         episode = {"lines": [{
             "text": "A useful fact.",
