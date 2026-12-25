@@ -99,3 +99,12 @@
 - CurioKids growth task from main TODO/roadmap has started independently. Selected unpublished candidate EP113 “Who Discovered Electricity?” (state records rendered, with no English publication URL). Its current script includes a child-directed comment-section prompt; remove this in the pilot before any future release. Search-intent suggestions are labelled semantic candidates, not verified search-volume data.
 - Opened draft PR #72: https://github.com/ambujkhanna/The-CurioKids-Club/pull/72. It adds an advisory script audit, tests and an EP113 pilot brief. It does not rewrite episodes or change queue, metadata, publishing, schedule, credentials or live channel state. CI pending.
 - No merge, upload, publication or production change performed.
+
+
+## 2026-12-25T17:35:29+05:30 — CurioKids baseline review complete; growth audit validated
+
+- Exact-head consolidated PR #68 CI passed, and render-only matrix run 51779035232 completed all five selected episodes: EP012, EP027, EP050, EP066 and EP070. All five MP4s and contact sheets have been inspected. EP050/EP070 OCR warnings were reviewed on the flagged full-resolution frames; “aaa” and “LOW.” are false-positive OCR detections, not clipped text. EP070's four Blender story assets are included in its artifact.
+- CurioKids visual baseline render evidence is now 5/5. This does not replace full playback/audio/narration-sync and editorial approval; Phase 1 Tasks 1.1–1.5 remain open until detailed review and fixes are complete.
+- New growth task: audited pipeline/visual_planner.py, pipeline/script2episode.py, scripts/TEMPLATE.txt and scripts/README.md. The planner is deterministic/keyword-based; manual script picture hints override planner-generated boards. Selected rendered-but-unpublished EP113 “Who Discovered Electricity?” as the English-first pilot candidate. Current script includes a child-directed comment-section prompt that must be removed before the pilot.
+- Draft PR #72 adds an advisory script audit, unit tests and an EP113 search-intent/measurement brief. Growth engine tests passed (run 51782066231). Semantic query ideas are not search-volume claims. No script rewrite, queue/state/metadata change, upload, schedule, publishing or production rollout occurred.
+- PR #68 and PR #72 remain open/unmerged. No merge performed.
