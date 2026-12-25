@@ -90,3 +90,12 @@
 - The first CurioKids matrix produced MP4s for all five episodes. EP070 rendered successfully after its Blender assets were generated, but post-render QC sampled beyond the final decodable frame and failed; the other four episode jobs succeeded.
 - PR #68 now uses the conservative final-frame sampling margin, and its QC test expectations have been updated. A fresh five-episode matrix and CI are running.
 - EP070 is not yet counted as accepted until automated QC passes and its artifact is inspected. No merge or publishing action performed.
+
+
+## 2026-12-25T17:33:40+05:30 — CurioKids baseline render and new growth-task kickoff
+
+- Latest exact-head CI on consolidated PR #68 passed: Growth engine, visual scene engine, episode/queue validation and language badges. Latest five-episode preview run 51779035232 has four successful render jobs (EP012/027/050/070); EP066 was still rendering at this checkpoint. The earlier rerun 51778976269 completed all five jobs, but the newer exact-head run is the acceptance candidate.
+- Downloaded and inspected actual MP4s/contact sheets for EP012/027/050/066? not yet available; EP012, EP027, EP050 and EP070 are inspected. They show clear child-friendly topic boards and stable Mia/Leo identity. Automated OCR raised one edge-margin warning each for EP050 and EP070; the flagged OCR strings (“aaa” and “LOW.”) need full-resolution review and are not yet classified as clipping.
+- CurioKids growth task from main TODO/roadmap has started independently. Selected unpublished candidate EP113 “Who Discovered Electricity?” (state records rendered, with no English publication URL). Its current script includes a child-directed comment-section prompt; remove this in the pilot before any future release. Search-intent suggestions are labelled semantic candidates, not verified search-volume data.
+- Opened draft PR #72: https://github.com/ambujkhanna/The-CurioKids-Club/pull/72. It adds an advisory script audit, tests and an EP113 pilot brief. It does not rewrite episodes or change queue, metadata, publishing, schedule, credentials or live channel state. CI pending.
+- No merge, upload, publication or production change performed.
