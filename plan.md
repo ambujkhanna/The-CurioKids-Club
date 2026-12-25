@@ -241,3 +241,12 @@ Do not continue polishing the static-card sequence as the final solution. Redesi
 - **Finding:** Spanish custom-script execution is blocked because the converter does not create the required `custom/<episode-id>/es.json`. Run [51767430515](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51767430515) confirms validation stops before rendering.
 - **New implementation task — ES custom-script support (not started):** extend `pipeline/script2episode.py` with Spanish header metadata and per-dialogue `ES:` translations; generate complete `es.json` in the schema expected by `pipeline/daily.py` and `pipeline/validate_episode.py`; include translated title, description, boards/cues and tags where supported; run existing Spanish validator; add converter tests and update script format documentation.
 - **Acceptance:** converter produces valid `episode.json` + `es.json`; Spanish dry-run completes render/QC and creates an MP4 artifact; inspect output before any publish. Work on a feature branch/PR; do not merge to `main` without owner approval.
+
+
+## 2026-12-25T15:43:53+05:30 — CKC-XMAS-001 Spanish fix implementation started
+- [x] Add custom-script Spanish metadata/dialogue parsing and `es.json` generation on a feature branch.
+- [x] Add Spanish translations to the Christmas script.
+- [x] Push implementation PR #69: https://github.com/ambujkhanna/The-CurioKids-Club/pull/69
+- [ ] Confirm CI checks and fix any failures.
+- [ ] Run Spanish dry-run; verify generated `es.json`, render and MP4 artifact.
+- [ ] Inspect video frame-by-frame plus audio/captions; only then proceed with publishing. No merge or publish without owner approval.
