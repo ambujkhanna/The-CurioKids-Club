@@ -1,0 +1,114 @@
+name: CurioKids Native Episode Preview (render-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Selected baseline episode to render"
+        required: true
+        type: choice
+        options:
+          - ep012
+          - ep027
+          - ep050
+          - ep066
+          - ep070
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curiokids-native-preview-${{ inputs.episode }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out selected source revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install system render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1
+
+      - name: Install Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Prepare free Kokoro voice models
+        env:
+          TTS_ENGINE: kokoro
+        run: python pipeline/setup_models.py
+
+      - name: Isolate runner-local episode state
+        env:
+          EPISODE_ID: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json, os
+          eid = os.environ["EPISODE_ID"]
+          matches = []
+          for path in glob.glob("episodes/*/episode.json"):
+              with open(path, encoding="utf-8") as f:
+                  episode = json.load(f)
+              if str(episode.get("id", "")).casefold() == eid.casefold():
+                  matches.append((path, episode))
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one {eid} manifest; found {len(matches)}")
+          path, episode = matches[0]
+          if episode.get("status") != "ready":
+              raise SystemExit(f"{eid} is not ready")
+          with open("episodes/state.json", "w", encoding="utf-8") as f:
+              json.dump({"episodes": {}}, f)
+          print(f"Previewing {eid}: {episode.get('title')} ({path})")
+          PY
+
+      - name: Render only — no publishing credentials
+        env:
+          EPISODE_ID: ${{ inputs.episode }}
+          TTS_ENGINE: kokoro
+          SELFCHECK: "off"
+          SUBS: "on"
+          SUBS_TRACKS: "2"
+          INTRO: "off"
+          OUTRO: "on"
+          PYTHONUNBUFFERED: "1"
+        run: python pipeline/daily.py --dry-run --episode "$EPISODE_ID"
+
+      - name: Run sampled-frame QC
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          if [ ${#videos[@]} -eq 0 ]; then
+            echo "::error::No MP4 preview was produced."
+            exit 1
+          fi
+          for video in "${videos[@]}"; do
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --json-out "$video.visual-qc.json"
+          done
+
+      - name: Upload review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curiokids-native-preview-${{ inputs.episode }}-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+            out/*.txt
+            out/*.visual-qc.json
+          retention-days: 7
+          if-no-files-found: ignore
