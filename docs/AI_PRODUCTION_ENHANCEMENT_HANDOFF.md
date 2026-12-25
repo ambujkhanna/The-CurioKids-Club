@@ -109,3 +109,24 @@ No downloads, installations, production code/settings changes, publishing action
 ## 9. Resume prompt
 
 > Pick up the AI Production Enhancement handoff. First check which work packages are free and do not overlap with my active tasks. Recommend the smallest useful package, wait for my selection if there is a conflict, then implement it on a timestamped feature branch. Update the plan, PROGRESS.md and CONVERSATION.md as you work. Run relevant tests, open/update the PR, and do not merge or change production defaults without my approval.
+
+
+## 10. Additional video-editing, shot-design, motion and audio references — 2026-12-25T23:10:00+05:30
+
+Owner-requested repositories added for research:
+
+1. **Herk Edit Kit:** https://github.com/nateherkai/herk-edit-kit — agent editing workflows, transcript-driven cuts, storytelling, B-roll, captions, motion graphics, music and sound effects.
+2. **ShotCraft / video-shotcraft:** https://github.com/Vincentwei1021/video-shotcraft — shot recipe library, storyboards, Remotion motion design, beat-synced cuts and sound design.
+3. **HyperFrames:** https://github.com/heygen-com/hyperframes — programmatic video composition and rendering.
+4. **GSAP:** https://github.com/greensock/GSAP — timeline-based animation, sequencing and easing.
+5. **Earshot:** https://github.com/Leonxlnx/earshot — local sound-effect creation/selection and audio analysis; not a music composer or speech generator.
+
+### How these references should inform the pipeline
+The goal is a visual/audio edit planner that decides **what appears, where, when and why**—not merely a renderer that places assets. Each scene should have an editable decision record covering narration interval, viewer takeaway, shot type, graphic/B-roll, screen position and scale, motion, cut/transition rationale, duration, music beat/cue, SFX cue, source/licence and fallback. Semantic clarity takes priority over beat-matching; music must not overpower narration. Generate storyboard/contact sheets and audio cue sheets for review before rendering.
+
+### New work packages
+- **WP0.7 — Editing-reference inventory:** inspect and pin revisions; verify licences, dependencies, OS/runtime compatibility, model/network requirements and feature coverage. Read-only; no installs.
+- **WP2.9 — Visual edit-decision schema:** define and validate shot, overlay placement, transition, motion, music and SFX cues.
+- **WP5.7 — Render-only editing pilot:** one representative sample per channel with storyboard, edit decision sheet, cue sheet, final render and human review. No publish.
+
+Treat all five as candidate references only. Do not install, copy wholesale, change renderers, download models/assets, incur costs or enable production behavior until the relevant review and approval gates are satisfied. Preserve AInation's technical style and CurioKids' established 3D/child-appropriate identity.
