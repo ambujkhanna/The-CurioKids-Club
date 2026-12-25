@@ -1,0 +1,87 @@
+name: CurioKids EP113 Growth Pilot Preview (render-only)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/growth-pilot-ep113-electricity.txt"
+      - "pipeline/growth_script_audit.py"
+      - ".github/workflows/curiokids-growth-pilot-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curiokids-growth-pilot-preview
+  cancel-in-progress: false
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1 tesseract-ocr
+          pip install -r pipeline/requirements.txt
+
+      - name: Prepare free Kokoro voice models
+        env:
+          TTS_ENGINE: kokoro
+        run: python pipeline/setup_models.py
+
+      - name: Validate pilot script
+        run: python pipeline/script2episode.py scripts/growth-pilot-ep113-electricity.txt --check
+
+      - name: Render only — no publishing credentials
+        env:
+          SCRIPT_IN: scripts/growth-pilot-ep113-electricity.txt
+          TTS_ENGINE: kokoro
+          SELFCHECK: "off"
+          STOCK: "off"
+          INTRO: "off"
+          OUTRO: "on"
+          SUBS: "on"
+          SUBS_TRACKS: "2"
+          CAM_STYLE: steady
+          BOARD_BRIDGE: "on"
+          PYTHONUNBUFFERED: "1"
+        run: python pipeline/daily.py --dry-run --script "$SCRIPT_IN"
+
+      - name: Run sampled-frame and OCR QC
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          if [ ${#videos[@]} -eq 0 ]; then
+            echo "::error::No pilot MP4 was produced."
+            exit 1
+          fi
+          for video in "${videos[@]}"; do
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --ocr-interval 8 --safe-margin 0.01 --json-out "$video.visual-qc.json"
+          done
+
+      - name: Upload render-only pilot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curiokids-growth-pilot-ep113-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*_thumbnail.jpg
+            out/*.visual-qc.json
+            out/pasted-*.txt
+          retention-days: 7
+          if-no-files-found: ignore
