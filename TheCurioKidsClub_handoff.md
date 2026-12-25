@@ -186,3 +186,10 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - New task from main: audit the script planner/template and choose one unpublished pilot. Reviewed CurioKids visual_planner.py and script2episode.py; selected EP113 (Who Discovered Electricity?) as the English-first pilot candidate. Current script has a child-directed comment-section CTA; remove it before any pilot render/release.
 - Draft PR #72: https://github.com/ambujkhanna/The-CurioKids-Club/pull/72. Advisory audit/tests and topic-specific search-intent/measurement brief added. Growth engine unit-test run 51782066231 passed. PR remains unmerged; no script/queue/metadata/live channel state or publishing behavior changed.
 - Next: revise EP113 pilot script on a feature branch, add natural search-intent phrasing and B.O.R.E./H.V.C. structure, render only, inspect at phone size, then prepare matched-cohort measurement plan. Keep all publishing and rollout gates owner-controlled.
+
+
+## 2026-12-25T17:40:18+05:30 — EP113 pilot script/render handoff
+- PR #72 now carries scripts/growth-pilot-ep113-electricity.txt, a PR-triggered render-only preview workflow, and audit JSON output alongside the script-quality audit/tests and pilot brief.
+- Updated the shared script template/guide to remove the old comment-section prompt. The pilot uses natural topic phrases in title/description/tags and narration; search phrases remain semantic candidates, not volume-verified rankings.
+- Script parser validation passed. Initial render-only run 51782543976 is still in the rendering step; inspect the eventual MP4/contact sheet and QC/audit JSON before acceptance. Final exact-head checks and preview rerun are pending.
+- Do not upload, schedule, publish or change the release queue. No merge performed.
