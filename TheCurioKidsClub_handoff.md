@@ -108,3 +108,13 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - **Execution status:** file committed only. No Actions workflow was dispatched, no dry-run artifact exists, and no publishing was initiated. GitHub connection exposed no workflow-dispatch action in this session.
 - **Next operator steps:** in GitHub Actions → Daily Curio Kids Short, run the script path above as EN dry-run; review output; repeat as HI dry-run; only then choose a publishing action. Check the resulting run summary and platform links.
 - Timestamp: 2026-12-25T14:48:00+05:30.
+
+
+## 2026-12-25T16:05:00+05:30 — CKC-XMAS-001 Spanish run handoff
+- **Run:** [51767430515](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51767430515), job `160036605312`.
+- **Branch/SHA:** `modern-visual-engine-latest` / `6f83ba0c69baee235c53f66d21fb3c039bc50b8f`.
+- **Inputs:** `LANG_IN=es`; `SCRIPT_IN=scripts/scripts/what-is-christmas-santa-kindness.txt`.
+- **Failure:** `Episode file invalid - not rendering: ['no es.json (Spanish version) for this episode']`. The script was found and episode ID resolved, but localization validation halted before rendering.
+- **Code finding:** `pipeline/script2episode.py` only handles `HI:` dialogue translations and writes `hi.json`; it has no `ES:` parsing or `es.json` generation. This confirms the existing custom-script converter limitation.
+- **Outcome:** no render, MP4 artifact, upload or publish. Setup steps passing do not imply video generation.
+- **Next:** implement Spanish metadata/dialogue/board localization generation and validation in a dedicated feature branch, add regression tests and update the script guide. Then run Spanish dry-run, inspect the resulting MP4 and only publish after explicit review/approval.
