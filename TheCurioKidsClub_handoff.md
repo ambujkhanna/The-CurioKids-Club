@@ -237,3 +237,11 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - The exact-head repository test run exposed a real test defect: the AST test expected three calls to `_topic_bubble`, but there are two. The legacy card is a separate implementation with an inline comment bubble. Hardened that legacy card with `and not kids`, corrected the call-site expectation, and added a regression test for the legacy inline prompt.
 - Latest fixes: renderer commit `b70e832feb184aeaff93a791019acc44852dda37`; test commit `d96a60ab5c1c74c1fc5f0b0ac4ab091e76dc64ac`. Fresh episode/queue validation and Growth engine test workflows are queued for the latest head; their results and a new preview render are still required.
 - PR #72 remains draft/unmerged. The prior preview artifact is accepted as a visual spot-check for default bar mode, not as final acceptance of all CTA styles. Full playback/audio-sync, factual/editorial review and all Phase 1 completion gates remain open. No merge, upload, schedule or publish action.
+
+
+## 2026-12-26T00:07:34+05:30 — regression-test matcher corrected; latest validation pending
+
+- First full CI on the new renderer/test commits caught an error in the new AST regression test itself: its selector looked for a direct `kids` name, while the actual guard is represented as `not kids`. The renderer guard is present; the test failed with `StopIteration`, not a renderer/runtime failure.
+- Corrected the AST matcher to assert the exact legacy-card condition `u > 1.2 and not kids` in commit `d64e6a086fa311f0518484cb1cba11dcefd4749f`. Awaiting fresh repository CI on this latest head.
+- Render-only preview run 51830243424 is still rendering the previous renderer/test head; it must complete QC/upload and a new render must run after the latest test-only commit if workflow trigger coverage does not include it.
+- PR #72 remains draft/unmerged. No merge, upload, schedule or publish action.
