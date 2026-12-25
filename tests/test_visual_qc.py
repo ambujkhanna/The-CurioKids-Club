@@ -20,9 +20,10 @@ class VisualQCTests(unittest.TestCase):
         self.assertEqual([word["text"] for word in words], ["Caption"])
 
     def test_ocr_sampling_skips_opening_transition_and_is_lower_frequency(self):
-        self.assertEqual(ocr_sample_times(20.0, 8.0), [2.0, 10.0, 18.0])
+        self.assertEqual(ocr_sample_times(20.0, 8.0), [2.0, 10.0, 18.0, 19.0])
         self.assertEqual(ocr_sample_times(1.0, 8.0), [0.5])
         self.assertEqual(ocr_sample_times(0.0, 8.0), [])
+        self.assertEqual(ocr_sample_times(20.0, 0.0), [])
 
     def test_ocr_safe_area_flags_text_near_edges(self):
         words = [
