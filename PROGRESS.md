@@ -514,3 +514,11 @@
 - Pilot script validation passed in the initial preview run. Advisory audit unit tests passed; latest Growth engine unit tests and episode/queue validation passed. A second exact-head CI set is running after the final template/payoff changes.
 - Render-only preview run 51782543976 is still executing its render step; no MP4/QC artifact is available for inspection yet. A subsequent exact-head run is queued after the workflow/audit integration update.
 - No production episode manifest, language route, queue, state, metadata, credentials or live channel settings were changed. No upload or publishing action.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement plan
+- [x] Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on branch `docs/ai-production-enhancement-plan-2026-12-25`.
+- [x] Added six implementation phases: baseline/licensing, ECC-inspired harness, Diagram Design, Mimvox voice benchmark, optional MiniMax API benchmark, channel pilots and measured rollout.
+- [x] Recorded personal-use vs commercial-use licensing check, consent/privacy rules, cost gates, feature flags, no-publish guardrails and owner approval requirements.
+- [ ] Review and approve the plan PR before implementation begins.
+- **No production code, dependencies, API keys, paid services, voice models, schedules or publishing settings were changed.**
