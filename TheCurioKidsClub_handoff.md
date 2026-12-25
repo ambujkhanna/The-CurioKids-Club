@@ -133,3 +133,16 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Follow-up correction on PR #69: Spanish board cue tokenization now recognizes full Unicode Spanish words (including accents), rather than relying on an ASCII-only token pattern.
 - PR branch head: `73646dcac7beeb71a7aac26bd13c49302c3d396d`. Re-checks for this newest head have not yet appeared; previous `planner-checks` passed and `test` was still running on the preceding head.
 - Render/MP4, visual review, upload and publish remain unverified.
+
+
+## 2026-12-25T15:49:00+05:30 — CurioKids watch-time and discovery handoff
+- Canonical plan: [docs/GROWTH_ROADMAP.md](docs/GROWTH_ROADMAP.md), new section “Watch-time, discovery and family-audience growth expansion”.
+- Canonical next task: audit the existing script planner/template and pilot an advisory search-intent + retention checklist on one unpublished, child-safe episode.
+- Required frameworks: B.O.R.E. and H.V.C.; P.A.S. only for a genuine child-relevant problem; seamless loop only when natural, accurate and still gives a complete ending.
+- Discovery: answer natural child/parent questions in the spoken lesson and on-screen text. Water-cycle examples include “Where does rain come from?”, “How does the water cycle work?”, “Water cycle for kids” and “Why does it rain?”. Generate relevant phrases per topic; do not keyword-stuff.
+- Add first-frame/silent 3-second clarity, simple open loop, escalating cause/effect visuals, concise factual payoff, phone-size packaging/captions and clean native platform exports.
+- Made for Kids guardrail: do not use child-directed comment/pinned-comment/DM prompts, request personal details or push children off-platform. Prefer parent-facing description/profile links or related educational content only where allowed.
+- Keep Mia, Leo and Dad; preserve the approved English/Hindi/Spanish strategy. No new language, visual identity change or production setting change is authorized.
+- Measure Shorts and long-form separately, by language/topic/age cohort. Do not infer Stayed-to-watch from engaged views or use generic 70% targets as guarantees.
+- No implementation, publishing, schedule, metadata, credential or live channel changes were made. Owner approval remains required for production changes.
+- Timestamp: 2026-12-25T15:49:00+05:30.
