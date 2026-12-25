@@ -50,7 +50,7 @@ class KidsCtaSafetyTests(unittest.TestCase):
             if isinstance(node, ast.If)
             and isinstance(node.test, ast.BoolOp)
             and isinstance(node.test.op, ast.And)
-            and ast.unparse(node.test) == "u > 1.2 and not kids"
+            and ast.unparse(node.test) == "u > 1.2 and (not kids)"
         )
         self.assertTrue(
             any(isinstance(value, ast.UnaryOp)
