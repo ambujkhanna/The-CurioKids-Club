@@ -7,10 +7,12 @@ approval. Requires ffprobe and ffmpeg on PATH.
 """
 from __future__ import annotations
 import argparse
+import csv
 import json
 import math
 import statistics
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -92,9 +94,74 @@ def frame_delta(previous: bytes, current: bytes) -> float:
     return statistics.fmean(abs(a - b) for a, b in zip(previous, current))
 
 
+def parse_ocr_tsv(tsv: str, min_confidence: float = 30.0) -> list[dict]:
+    """Parse Tesseract TSV into confident word boxes."""
+    words = []
+    reader = csv.DictReader(tsv.splitlines(), delimiter="\t")
+    for row in reader:
+        if row.get("level") != "5":
+            continue
+        text = (row.get("text") or "").strip()
+        try:
+            confidence = float(row.get("conf") or -1)
+            box = {
+                "left": int(row["left"]), "top": int(row["top"]),
+                "width": int(row["width"]), "height": int(row["height"]),
+            }
+        except (KeyError, TypeError, ValueError):
+            continue
+        if text and confidence >= min_confidence:
+            words.append({"text": text, "confidence": round(confidence, 1), **box})
+    return words
+
+
+def edge_text_boxes(words: list[dict], width: int, height: int,
+                    safe_margin: float = 0.03) -> list[dict]:
+    """Return OCR words whose bounding boxes enter the frame's unsafe edge margin."""
+    margin_x = int(width * safe_margin)
+    margin_y = int(height * safe_margin)
+    return [
+        word for word in words
+        if word["left"] < margin_x or word["top"] < margin_y
+        or word["left"] + word["width"] > width - margin_x
+        or word["top"] + word["height"] > height - margin_y
+    ]
+
+
+def ocr_sample(path: str, at: float, width: int, height: int,
+               ffmpeg: str = "ffmpeg", tesseract: str = "tesseract",
+               language: str = "eng", safe_margin: float = 0.03) -> dict:
+    """Run optional full-resolution OCR on one frame and check text safe areas."""
+    handle = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+    image_path = handle.name
+    handle.close()
+    try:
+        subprocess.run([
+            ffmpeg, "-v", "error", "-ss", str(at), "-i", path,
+            "-frames:v", "1", "-y", image_path,
+        ], check=True, capture_output=True, timeout=30)
+        result = subprocess.run([
+            tesseract, image_path, "stdout", "-l", language, "--psm", "11", "tsv",
+        ], check=True, capture_output=True, text=True, timeout=30)
+        words = parse_ocr_tsv(result.stdout)
+        edge = edge_text_boxes(words, width, height, safe_margin)
+        return {
+            "time_seconds": at,
+            "word_count": len(words),
+            "edge_text_box_count": len(edge),
+            "edge_text": [word["text"] for word in edge[:12]],
+        }
+    finally:
+        try:
+            import os
+            os.unlink(image_path)
+        except OSError:
+            pass
+
+
 def inspect_video(path: str, sample_interval: float = 2.0,
                   expected_size: tuple[int, int] | None = None,
-                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg") -> dict:
+                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg",\n                  enable_ocr: bool = False, ocr_lang: str = "eng",\n                  safe_margin: float = 0.03, tesseract: str = "tesseract") -> dict:
     media = probe_media(path, ffprobe=ffprobe)
     errors: list[str] = []
     warnings: list[str] = []
@@ -141,6 +208,25 @@ def inspect_video(path: str, sample_interval: float = 2.0,
         )
     if not samples:
         errors.append("no frames could be sampled")
+
+    ocr_samples = []
+    if enable_ocr:
+        if not 0 <= safe_margin < 0.2:
+            errors.append("safe margin must be between 0 and 0.2")
+        else:
+            for at in sample_times(media["duration_seconds"], sample_interval):
+                ocr = ocr_sample(
+                    path, at, media["width"], media["height"],
+                    ffmpeg=ffmpeg, tesseract=tesseract,
+                    language=ocr_lang, safe_margin=safe_margin,
+                )
+                ocr_samples.append(ocr)
+            edge_count = sum(s["edge_text_box_count"] for s in ocr_samples)
+            if edge_count:
+                warnings.append(
+                    "%d OCR text box(es) enter the %.0f%% frame-edge safe margin; inspect sampled frames" %
+                    (edge_count, safe_margin * 100)
+                )
     return {
         "file": str(Path(path)),
         "status": "fail" if errors else ("warning" if warnings else "pass"),
