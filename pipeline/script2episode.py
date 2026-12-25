@@ -249,7 +249,7 @@ def build(path):
         def localize(board, spoken):
             import copy
             b = copy.deepcopy(board)
-            words = re.findall(r"[\\wáéíóúüñÁÉÍÓÚÜÑ]+", spoken, re.UNICODE)
+            words = re.findall(r"[\wáéíóúüñÁÉÍÓÚÜÑ]+", spoken, re.UNICODE)
             cue = next((w.lower() for w in words if len(w) >= 4), words[0].lower() if words else "")
             def walk(x):
                 if isinstance(x, dict):
