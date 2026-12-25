@@ -248,3 +248,11 @@
 - Update the plan/task status, progress log and handoff together when a milestone changes shared project state. Include task ID, timestamp, implementation branch/PR, relevant commit SHA, CI/workflow run and artifact links, validation performed, outstanding checks and next action as applicable.
 - If a concurrent PR or main-branch update changes a document, refetch the latest content and reapply the new timestamped entry; never force-push or overwrite another update to resolve a documentation conflict.
 - A feature PR may link to the canonical docs on `main`, but should not carry a competing edited copy of those tracking documents. Update documentation on `main` independently of whether the implementation PR is merged; clearly mark implementation as pending/unmerged until verified.
+
+
+## 2026-12-25T14:48:00+05:30 — Christmas custom-script episode (CKC-XMAS-001)
+- Added the owner-requested Christmas explainer + Santa Claus kindness story at [scripts/what-is-christmas-santa-kindness.txt](https://github.com/ambujkhanna/The-CurioKids-Club/blob/main/scripts/what-is-christmas-santa-kindness.txt).
+- Main commit: `f248aa0e0c59c31513588a0d3ae64eec894da83f`. The script follows `SCRIPT_GUIDE_kids.md`: Mia/Leo dialogue, 9–16-line format, visual cues, child-friendly framing, and paired Hindi translations after every English dialogue line.
+- Script is committed and ready for a manual workflow run. No render, upload or social post has been performed in this session.
+- Language limitation verified from the current workflow guide and channel reference: the custom-script workflow currently documents only `en` and `hi`. Russian and Spanish (Mexico) are not currently exposed as supported language choices for this workflow; do not claim those versions are ready. The wider multilingual rollout remains a separate planned/analytics-led task.
+- Next: run Daily Curio Kids Short with script path `scripts/what-is-christmas-santa-kindness.txt`, language `en`, action `Dry run (render only, nothing uploaded)`; inspect the MP4; then run the Hindi version with language `hi` (the file includes complete HI lines). Publishing must be a separate explicit workflow action after review.
