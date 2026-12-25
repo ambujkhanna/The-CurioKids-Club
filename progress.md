@@ -270,3 +270,11 @@
 - Script is committed and ready for a manual workflow run. No render, upload or social post has been performed in this session.
 - Language limitation verified from the current workflow guide and channel reference: the custom-script workflow currently documents only `en` and `hi`. Russian and Spanish (Mexico) are not currently exposed as supported language choices for this workflow; do not claim those versions are ready. The wider multilingual rollout remains a separate planned/analytics-led task.
 - Next: run Daily Curio Kids Short with script path `scripts/what-is-christmas-santa-kindness.txt`, language `en`, action `Dry run (render only, nothing uploaded)`; inspect the MP4; then run the Hindi version with language `hi` (the file includes complete HI lines). Publishing must be a separate explicit workflow action after review.
+
+
+## 2026-12-25T16:05:00+05:30 — CKC-XMAS-001 Spanish custom-script run diagnosis
+- Inspected [workflow run 51767430515](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51767430515), job `160036605312`, from branch `modern-visual-engine-latest` at commit `6f83ba0c69baee235c53f66d21fb3c039bc50b8f`. Workflow input was `LANG_IN=es` and script path was `scripts/scripts/what-is-christmas-santa-kindness.txt`.
+- Job reached `pipeline/daily.py` and identified episode `s-what-is-christmas-santa-kindness`, then stopped before rendering with exact validation error: `no es.json (Spanish version) for this episode`.
+- Root cause confirmed in `pipeline/script2episode.py` on that branch: parser recognizes `HI:` only; converter writes `episode.json` and optional `hi.json`, but does not parse `ES:` or generate `es.json`. Spanish pipeline is therefore not usable for this custom-script input yet.
+- All dependency/model setup steps completed, but render/QC/upload did not run; no MP4 artifact was produced and nothing was uploaded.
+- Next implementation task: add complete Spanish localization support to the custom-script converter (headers, per-line translations, generated `es.json`, validation, tests and guide), then run Spanish dry-run and inspect the video before any publish. Keep implementation on a feature branch/PR; no merge without owner approval.
