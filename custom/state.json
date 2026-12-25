@@ -241,7 +241,24 @@
       "status": "invalid",
       "problems": [
         "no es.json (Spanish version) for this episode"
-      ]
+      ],
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0915\u094d\u0930\u093f\u0938\u092e\u0938 \u0914\u0930 \u0938\u093e\u0902\u0924\u093e \u0915\u0940 \u0915\u0939\u093e\u0928\u0940 | What Is Christmas? \ud83c\udf84 Santa's Kindness Story for Kids",
+        "rendered_at": "2026-12-25T15:47:22+05:30",
+        "duration_s": 107.78,
+        "publish_at_ist": "2026-12-25T15:47+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "skipped (not chosen in 'Where to post')",
+        "instagram": "failed: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"mes",
+        "status": "uploaded",
+        "video_id": "FewjtmWcDrE",
+        "url": "https://www.youtube.com/shorts/FewjtmWcDrE",
+        "uploaded_at": "2026-12-25T15:54:00+05:30"
+      }
     }
   }
 }
