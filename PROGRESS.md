@@ -558,3 +558,10 @@
 - [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
 - [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
 - No downloads, installations, production changes, publishing actions or merges.
+
+
+## 2026-12-25T18:08:00+05:30 — EP113 QC repair and new AI plan review
+- EP113 first render completed, but QC failed due to missing `pipeline/visual_qc.py` in the growth branch. Added the exact module from the CurioKids Phase 1 implementation (commit d76eb1ea8babbb3260d1514bc0967a9005fd687b).
+- Fresh preview run 51786543755 is in progress and now includes script audit, sampled-frame/OCR QC and artifact upload. MP4/audit/QC inspection remains pending.
+- Reviewed newly merged AI Production Enhancement plan #73. Recommended WP0.1 read-only pipeline inventory first, then WP0.2 licence/dependency/security register and WP0.5 acceptance rubric. This work package has not been selected or started.
+- MiniMax excluded; local-first/free-first. No model downloads, installs, paid/cloud calls, production defaults or publishing changes.
