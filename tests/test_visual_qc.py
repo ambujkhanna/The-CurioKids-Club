@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from visual_qc import frame_delta, frame_stats, inspect_video, parse_frame_rate, sample_times
+from visual_qc import frame_delta, frame_stats, inspect_video, near_edge_text_boxes, parse_frame_rate, sample_times
 
 
 class VisualQCTests(unittest.TestCase):
@@ -84,6 +84,37 @@ class VisualQCTests(unittest.TestCase):
         report = inspect_video("sample.mp4", sample_interval=2.0, expected_size=(1920, 1080))
         self.assertEqual(report["status"], "warning")
         self.assertTrue(any("expected 1920x1080" in warning for warning in report["warnings"]))
+
+
+    def test_near_edge_text_boxes_flags_bottom_edge_text(self):
+        tsv = (
+            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
+            "5\\t1\\t1\\t1\\t1\\t1\\t200\\t1050\\t90\\t30\\t92.0\\tcaption\\n"
+        )
+        boxes = near_edge_text_boxes(tsv, 960, 1080, margin_ratio=0.02)
+        self.assertEqual(len(boxes), 1)
+        self.assertEqual(boxes[0]["text"], "caption")
+
+    def test_near_edge_text_boxes_ignores_safe_area_text(self):
+        tsv = (
+            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
+            "5\\t1\\t1\\t1\\t1\\t1\\t200\\t500\\t90\\t30\\t92.0\\tcaption\\n"
+        )
+        self.assertEqual(near_edge_text_boxes(tsv, 960, 1080, margin_ratio=0.02), [])
+
+    @patch("visual_qc.run_tesseract", return_value=(
+        "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
+        "5\\t1\\t1\\t1\\t1\\t1\\t200\\t1050\\t90\\t30\\t92.0\\tcaption\\n"
+    ))
+    @patch("visual_qc.decode_ocr_sample", return_value=b"png")
+    @patch("visual_qc.decode_sample", return_value=bytes([64]) * (64 * 36))
+    @patch("visual_qc.probe_media")
+    def test_inspect_video_ocr_warns_on_near_edge_text(self, probe, _decode, _png, _ocr):
+        probe.return_value = self._media()
+        report = inspect_video("sample.mp4", sample_interval=5.0, ocr=True)
+        self.assertEqual(report["status"], "warning")
+        self.assertTrue(any("near-edge text" in warning for warning in report["warnings"]))
+        self.assertIn("near_edge_text_boxes", report["samples"][0])
 
 
 if __name__ == "__main__":
