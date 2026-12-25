@@ -249,7 +249,7 @@ The owner supplied additional workstation details:
 See [AI Production Enhancement Execution Handoff](AI_PRODUCTION_ENHANCEMENT_HANDOFF.md) for selectable work packages, dependencies, process, validation, rollback, approval gates and the resume prompt. Implementation has not started.
 
 
-## 11. Video editing, shot planning, motion and audio references — 2026-12-25T23:10:00+05:30
+## 11. Video editing, shot planning, motion and audio references — 2026-12-25T23:06:00+05:30
 
 The owner asked to include these public GitHub projects as research references for improving where graphics appear, shot choice and sequencing, cut points, video editing, motion graphics, beat synchronization, sound effects and audio finishing. They are candidates to inspect and selectively adapt, not approved dependencies or automatic installs.
 
