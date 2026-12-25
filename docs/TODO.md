@@ -156,7 +156,7 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 
 ## 2026-12-25T15:49:00+05:30 — Next growth task: watch time + discovery (CurioKids)
 Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discovery and family-audience growth expansion”.
-- [ ] **Next task:** audit the current CurioKids script planner/template and select one unpublished, age-appropriate pilot; preserve the current language strategy and Made for Kids requirements.
+- [x] **Completed audit/selection:** reviewed pipeline/visual_planner.py, pipeline/script2episode.py, the script template/guide and episode state. Selected unpublished EP113 “Who Discovered Electricity?” as the English-first pilot; preserve English/Hindi/Spanish and Made for Kids requirements. Advisory implementation is in PR #72.
 - [ ] Build topic-specific search-intent briefs and weave natural child/parent questions into narration and on-screen text (e.g. “Where does rain come from?”, “How does the water cycle work?”, “Water cycle for kids”, “Why does it rain?”). No generic keyword stuffing.
 - [ ] Add advisory B.O.R.E. and H.V.C. script checks; use P.A.S. only for genuine child-relevant problems and seamless loops only when the ending remains clear and truthful.
 - [ ] Add first-frame/silent 3-second clarity, simple open loop, cause-and-effect visual beats, concise payoff and age-suitability checks.
@@ -165,3 +165,10 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discov
 - [ ] Extend analytics recommendations with language/topic/format/age-matched retention and CTR where available; do not infer unavailable Stayed-to-watch metrics.
 - [ ] Run one controlled pilot and document baseline, hypothesis, sample size, observation window and outcome before rollout.
 - [ ] Update progress and handoff at each milestone. No publishing, schedule, metadata, credentials or live channel changes without approval.
+
+
+## 2026-12-25T17:35:29+05:30 — growth-task audit and pilot selection
+- [x] Audited the deterministic regex-based visual planner and the script-to-episode converter; manual hints take precedence over automatic board planning, and neither currently audits full narrative retention/search intent.
+- [x] Selected EP113 “Who Discovered Electricity?” (rendered/ready; no English publication URL in repository state) as the unpublished pilot candidate. The episode script currently contains a child-directed comment-section request; the pilot must remove it.
+- [ ] Remaining growth work stays open: natural topic-specific search intent, B.O.R.E./H.V.C. checks, first-frame clarity, cause/effect visuals, packaging, platform-safe exports and matched-cohort measurement.
+- Draft PR #72 adds an advisory audit, tests and the EP113 brief; latest Growth engine unit-test run 51782066231 passed. No episode content or live state was changed.
