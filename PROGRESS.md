@@ -531,3 +531,12 @@
 - [x] Preference recorded as **local-first**; MiniMax cloud account/API key/endpoints and billable tests deferred unless explicitly re-authorized.
 - [x] Execution order clarified: Phase 0 inventory → Phase 1 local harness → Phase 2 diagram/visual work → Phase 3 gated local voice feasibility → Phase 4 local/open-weight survey only → render-only pilots.
 - No production code, dependencies, model downloads, credentials, cloud API calls, publishing settings or channel defaults changed.
+
+
+## 2026-12-25 — Hardware details received
+- [x] CPU confirmed: Intel Core Ultra 7 265H, 16 cores / 16 logical processors.
+- [x] System RAM confirmed: 32.0 GB.
+- [x] GPU identified: Intel Arc 140T; reported 16 GB is pending dedicated/shared-memory verification. MirrorOp Virtual Graphics Adaptor is not the target compute GPU.
+- [ ] Confirm free disk space on the intended model drive and verify GPU memory details before model selection.
+- [x] Local-model planning can now focus on small/quantized models, CPU fallback and Windows/Intel-supported runtimes; do not assume CUDA support.
+- No model downloads, driver changes, code changes, API calls or production settings changed.
