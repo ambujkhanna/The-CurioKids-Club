@@ -1,8 +1,14 @@
 import unittest
-from visual_qc import frame_delta, frame_stats, sample_times
+from visual_qc import frame_delta, frame_stats, parse_frame_rate, sample_times
 
 
 class VisualQCTests(unittest.TestCase):
+    def test_frame_rate_parser_handles_valid_and_invalid_values(self):
+        self.assertEqual(parse_frame_rate("24/1"), 24.0)
+        self.assertEqual(parse_frame_rate("30000/1001"), 30000 / 1001)
+        self.assertEqual(parse_frame_rate("0/0"), 0.0)
+        self.assertEqual(parse_frame_rate("N/A"), 0.0)
+
     def test_sample_times_are_bounded_and_inside_duration(self):
         self.assertEqual(sample_times(5.0, 2.0), [0.25, 2.25, 4.25])
         self.assertTrue(all(0 <= value < 5.0 for value in sample_times(5.0, 2.0)))
