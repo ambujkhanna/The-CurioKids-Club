@@ -540,3 +540,12 @@
 - [ ] Confirm free disk space on the intended model drive and verify GPU memory details before model selection.
 - [x] Local-model planning can now focus on small/quantized models, CPU fallback and Windows/Intel-supported runtimes; do not assume CUDA support.
 - No model downloads, driver changes, code changes, API calls or production settings changed.
+
+
+## 2026-12-25 — MiniMax decision and disk inventory
+- [x] Owner explicitly chose to avoid MiniMax because API access is not available on the free tier. Removed the MiniMax API benchmark from the implementation roadmap; no account, key, cloud call, or paid endpoint will be used unless the owner reopens the decision.
+- [x] Intended model drive identified: C: has 618.8 GB free.
+- [x] Secondary volume reports 8.8 GB free with no drive letter; it is not the selected model-storage volume.
+- [ ] Verify whether Intel Arc 140T's reported 16 GB is dedicated or shared graphics memory before GPU model sizing.
+- [ ] Proceed with a cautious local model/runtime shortlist; check model size, license, Windows/Intel support, and CPU fallback before any download or installation.
+- No downloads, installs, API calls, code changes, driver changes, or production settings changed.
