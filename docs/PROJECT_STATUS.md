@@ -145,3 +145,11 @@
 - The AST regression logic was checked independently; however, GitHub currently reports no workflow run or commit status for the latest PR head. Do not treat this as CI validation. Fresh workflow execution and a new EP113 render/contact-sheet review are still required.
 - Baseline evidence remains: AInation and CurioKids each rendered all five selected episodes successfully with technical QC. This does not close Phase 1: full playback/audio-sync review, visual readability fixes, and regression validation remain outstanding. AInation EP049/EP069/EP089 mobile card readability remains a known issue.
 - No PR merged, no publishing/upload/schedule, no production defaults changed. AI Production Enhancement work packages remain unselected.
+
+
+## 2026-12-25T23:55:00+05:30 — preview trigger coverage corrected
+
+- Reviewed the EP113 preview workflow path filter and found it only watched the pilot script, audit module and workflow file. The renderer fix/test changes alone would not trigger the preview.
+- Expanded `.github/workflows/curiokids-growth-pilot-preview.yml` path filters to include `pipeline/cta.py` and `tests/test_cta_kids_safety.py`, committed as `1f8a3729fca2e0ab6c91fd4679697ac6c813d8ee`, and refreshed PR #72's validation notes.
+- Checked GitHub Actions run/status APIs for the latest head: no new workflow run/status is visible yet. The last successful EP113 artifact is pre-fix and is not acceptable as final output. Fresh CI and render remain a hard gate.
+- Current phase remains open. Do not send the final manual-review handoff until the latest renderer fix has a passing regression run, a new MP4 without any child-directed comment prompt, and the full review set has been validated.
