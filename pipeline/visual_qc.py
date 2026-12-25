@@ -7,6 +7,8 @@ approval. Requires ffprobe and ffmpeg on PATH.
 """
 from __future__ import annotations
 import argparse
+import csv
+import io
 import json
 import math
 import statistics
@@ -92,9 +94,68 @@ def frame_delta(previous: bytes, current: bytes) -> float:
     return statistics.fmean(abs(a - b) for a, b in zip(previous, current))
 
 
+
+def decode_ocr_sample(path: str, at: float, ffmpeg: str = "ffmpeg",
+                      width: int = 960) -> bytes:
+    """Decode a readable PNG sample for optional OCR screening."""
+    command = [
+        ffmpeg, "-v", "error", "-ss", str(at), "-i", path,
+        "-frames:v", "1", "-vf", "scale=" + str(width) + ":-2",
+        "-f", "image2pipe", "-vcodec", "png", "pipe:1",
+    ]
+    result = subprocess.run(command, check=True, capture_output=True, timeout=30)
+    if not result.stdout:
+        raise ValueError("OCR frame sample at %.3fs is empty" % at)
+    return result.stdout
+
+
+def run_tesseract(image_png: bytes, tesseract: str = "tesseract") -> str:
+    result = subprocess.run(
+        [tesseract, "stdin", "stdout", "tsv"],
+        input=image_png, check=True, capture_output=True, text=True, timeout=30,
+    )
+    return result.stdout
+
+
+def near_edge_text_boxes(tsv: str, image_width: int, image_height: int,
+                         margin_ratio: float = 0.02,
+                         min_confidence: float = 30.0) -> list[dict]:
+    """Return OCR word boxes too close to the frame edge for safe-area comfort."""
+    if not 0 <= margin_ratio < 0.5:
+        raise ValueError("margin_ratio must be between 0 and 0.5")
+    margin_x = image_width * margin_ratio
+    margin_y = image_height * margin_ratio
+    findings = []
+    rows = csv.DictReader(io.StringIO(tsv), delimiter="\\t")
+    for row in rows:
+        text = (row.get("text") or "").strip()
+        if not text:
+            continue
+        try:
+            confidence = float(row.get("conf", "-1"))
+            left = int(row.get("left", "0"))
+            top = int(row.get("top", "0"))
+            width = int(row.get("width", "0"))
+            height = int(row.get("height", "0"))
+        except (TypeError, ValueError):
+            continue
+        if confidence < min_confidence:
+            continue
+        if (left <= margin_x or top <= margin_y
+                or left + width >= image_width - margin_x
+                or top + height >= image_height - margin_y):
+            findings.append({
+                "text": text, "confidence": round(confidence, 1),
+                "left": left, "top": top, "width": width, "height": height,
+            })
+    return findings
+
+
 def inspect_video(path: str, sample_interval: float = 2.0,
                   expected_size: tuple[int, int] | None = None,
-                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg") -> dict:
+                  ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg",
+                  ocr: bool = False, ocr_margin_ratio: float = 0.02,
+                  tesseract: str = "tesseract") -> dict:
     media = probe_media(path, ffprobe=ffprobe)
     errors: list[str] = []
     warnings: list[str] = []
@@ -119,6 +180,20 @@ def inspect_video(path: str, sample_interval: float = 2.0,
         frame = decode_sample(path, at, ffmpeg=ffmpeg)
         stats = frame_stats(frame)
         sample = {"time_seconds": at, **stats}
+        if ocr:
+            png = decode_ocr_sample(path, at, ffmpeg=ffmpeg)
+            scaled_width = 960
+            scaled_height = max(2, int(media["height"] * scaled_width / media["width"]) // 2 * 2)
+            boxes = near_edge_text_boxes(
+                run_tesseract(png, tesseract=tesseract), scaled_width, scaled_height,
+                margin_ratio=ocr_margin_ratio,
+            )
+            if boxes:
+                sample["near_edge_text_boxes"] = boxes
+                warnings.append(
+                    "possible near-edge text at %.3fs (%d OCR word box(es)); inspect the frame"
+                    % (at, len(boxes))
+                )
         if stats["near_black_ratio"] >= 0.98 and stats["std_luma"] < 5:
             sample["near_black"] = True
         if previous is not None:
@@ -166,6 +241,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json-out")
     parser.add_argument("--strict", action="store_true",
                         help="return non-zero for warnings as well as errors")
+    parser.add_argument("--ocr", action="store_true", help="screen sampled frames for text near the frame edges (requires Tesseract)")
+    parser.add_argument("--ocr-margin-ratio", type=float, default=0.02)
+    parser.add_argument("--tesseract", default="tesseract")
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args(argv)
@@ -177,6 +255,8 @@ def main(argv: list[str] | None = None) -> int:
             expected_size=(args.expect_width, args.expect_height)
             if args.expect_width is not None else None,
             ffprobe=args.ffprobe, ffmpeg=args.ffmpeg,
+            ocr=args.ocr, ocr_margin_ratio=args.ocr_margin_ratio,
+            tesseract=args.tesseract,
         )
     except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
         report = {"file": args.video, "status": "fail", "errors": [str(exc)], "warnings": []}
