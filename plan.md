@@ -269,3 +269,11 @@ Do not continue polishing the static-card sequence as the final solution. Redesi
 - Created a clean hotfix branch from current `main`, applied the corrected board comprehension, and opened PR #70: https://github.com/ambujkhanna/The-CurioKids-Club/pull/70 (commit `f4c5740eb2872d68be3f6764e837985fa0fa667b`).
 - PR #70 changes only the failing lookup: use the board from generated `eps[i]` and the Spanish spoken text from parsed `lines[i]['es']`. This removes the reported `KeyError: 'es'` cause.
 - PR #70 is open and unmerged. CI and a fresh Spanish dry-run are still required. Do not publish until the render and MP4 are verified.
+
+## 2026-12-25T16:36:00+05:30 — Spanish custom-script upload guard follow-up
+- Inspected manual workflow run #242 / Actions run `51774182622` (job `160058736037`). It checked out `main` commit `7c6f332683031cc6e6278dd8e611c9ada504772d`, which includes PR #70. The previous `KeyError: 'es'` did not recur.
+- The run used `LANG_IN=es` and `SCRIPT_IN=scripts/what-is-christmas-santa-kindness.txt`, then stopped before rendering at `already uploaded: s-what-is-christmas-santa-kindness`. No MP4 artifact was produced.
+- Root cause: the custom-script duplicate guard checked the top-level English upload record for Spanish runs (and only had a special case for Hindi). English being uploaded therefore incorrectly blocked Spanish even though language progress is stored separately under `es`.
+- Opened PR #71: https://github.com/ambujkhanna/The-CurioKids-Club/pull/71. It selects the language-specific state record (`en` top-level, `hi` nested, `es` nested) and adds regression tests. Branch `fix/custom-script-spanish-upload-guard`; current head `19d4d383310f76e34245bb9dea1bc755576c57d6`.
+- PR #71 is open and unmerged; CI is pending. The failed run did not render or upload anything. English and Hindi uploads remain as they were; Spanish has not yet been rendered/uploaded. After PR checks pass and the owner approves merge, rerun the Spanish workflow with the same script and language `es`.
+- No scheduled workflow configuration was changed. Do not claim Spanish completion until the new run produces and verifies an MP4 and the Spanish upload state is confirmed.
