@@ -1561,7 +1561,7 @@
         "video_id": "XBI-Pj8jd-Y",
         "url": "https://www.youtube.com/shorts/XBI-Pj8jd-Y",
         "uploaded_at": "2026-12-24T07:30:21+05:30",
-        "thumbnail_checked": "2026-12-24T21:42+05:30 set"
+        "thumbnail_checked": "2026-12-25T07:35+05:30 set"
       }
     },
     "ep113": {
@@ -1614,7 +1614,27 @@
         "status": "uploaded",
         "video_id": "avwQNjk5MBc",
         "url": "https://www.youtube.com/shorts/avwQNjk5MBc",
-        "uploaded_at": "2026-12-24T21:41:47+05:30"
+        "uploaded_at": "2026-12-24T21:41:47+05:30",
+        "thumbnail_checked": "2026-12-25T07:34+05:30 set"
+      }
+    },
+    "ep048": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo hace tu nariz para oler las cosas? | How Does Your Nose Smell Things? \ud83d\udc43",
+        "rendered_at": "2026-12-25T07:26:47+05:30",
+        "duration_s": 82.11,
+        "publish_at_ist": "2026-12-26T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1180808211589371), cover set",
+        "instagram": "posted (reel 17874302835660475) with the 1.5 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "qKVsRGaRHpk",
+        "url": "https://www.youtube.com/shorts/qKVsRGaRHpk",
+        "uploaded_at": "2026-12-25T07:34:00+05:30"
       }
     }
   }
