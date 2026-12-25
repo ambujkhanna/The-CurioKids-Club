@@ -135,3 +135,52 @@ The growth brief now generates conservative Short-to-long-form candidates using 
 - Validate the actual publish timestamps in episode state against YouTube before treating age-matched cohorts as authoritative.
 - Review Instagram profile bios, channel links and link-in-bio CTAs; no profile mutation is automated.
 - Run controlled creative experiments (opening hook/first frame/visual sequence/loop) and evaluate matched-age retention. No scripts or published assets are automatically changed.
+
+
+## 2026-12-25T15:49:00+05:30 — Watch-time, discovery and family-audience growth expansion
+
+**Objective:** improve discovery, click-through, learning retention and repeat viewing while preserving CurioKids' child-friendly educational identity, age-appropriate storytelling, factual accuracy and Made for Kids constraints. This is a planning addition; implementation and publishing behaviour remain unchanged.
+
+### A. Search-intent and parent discovery
+- [ ] Build a topic-specific query brief from YouTube search suggestions, trend/radar data, viewer/parent questions and channel analytics where available. Cover the child's simple question plus parent-facing “how/why/for kids/beginners” intent without turning narration into a keyword list.
+- [ ] Work the most useful search phrases naturally into the spoken explanation, first-frame text, title and description. Examples for a water-cycle episode: “Where does rain come from?”, “How does the water cycle work?”, “Water cycle for kids”, “Why does it rain?” and “Water cycle explained for beginners”. Generate topic-appropriate variants; do not copy a fixed keyword block into every episode.
+- [ ] Explain the core concept in simple language, then add a memorable example, surprising fact, safe real-world connection and a satisfying answer. Keep the vocabulary age-appropriate and avoid overloading a Short with adult SEO phrases.
+- [ ] Make title/thumbnail promise clear to both a child and a co-viewing parent. The video must fulfil the promise immediately and accurately.
+
+### B. Retention-first child-friendly storytelling
+- [ ] Apply **B.O.R.E.** in an age-appropriate way: Build Curiosity with a visual question/surprise from frame one; Open a simple learning loop (“watch what happens when…”); Reveal through clear steps and visible cause/effect; End Strong by answering the opening question with a memorable payoff.
+- [ ] Apply **H.V.C.**: immediate hook, fast useful/fun learning value, and one gentle, appropriate next-step CTA. Avoid repeated subscribe interruptions.
+- [ ] Use **P.A.S.** only when a genuine child-relevant problem exists (e.g. why a plant wilts → what it needs → how it recovers); do not manufacture fear or anxiety.
+- [ ] Use a **seamless loop** only when the final line and visual connect naturally to the opening and the explanation remains complete. Do not sacrifice clarity or create a confusing ending to chase replay metrics.
+- [ ] Add a script audit for first-frame clarity, curiosity, simple open loop, one concept per beat, escalating discovery, factual payoff, age suitability and concise ending. Remove long greetings, repeated explanations and filler.
+- [ ] Preserve the existing Mia, Leo and Dad roles and CurioKids' playroom/living-room/board identity. Keep Leo's question or child point-of-view central where it fits; do not make hosts dominate the actual learning visual.
+
+### C. Visual storytelling and sound
+- [ ] Plan a meaningful visual change every few seconds when narration supports it: character action, object transformation, close-up, comparison, labelled diagram, real-world cutaway or camera framing. This is a creative review heuristic, not a mandatory cut timer.
+- [ ] Show cause and effect rather than decorative icon swaps: objects should transform or move through the process being explained; maintain continuity and narration sync.
+- [ ] Make the first three seconds understandable with sound off: clear topic/question, readable on-screen words and a visual that demonstrates the subject.
+- [ ] Improve child-readable captions, phrase timing, emphasis and safe margins; use sound effects/music shifts sparingly and never let them obscure narration.
+- [ ] Keep visuals calm enough for comprehension; pattern interrupts should clarify the lesson, not create sensory overload.
+
+### D. Packaging, playlists and distribution
+- [ ] Design the title/thumbnail/topic promise before final production and check that the opening pays it off. Keep language badges, topic text and character branding legible on a phone.
+- [ ] Build topic/language clusters and relevant playlists; keep Shorts-to-long-form Related Video suggestions review-only until owner approval.
+- [ ] Prepare clean watermark-free exports and platform-native versions for YouTube, Instagram and Facebook. Adapt framing, caption safe areas, copy and audio to each platform; do not carry another platform's watermark.
+- [ ] Respect Made for Kids and platform feature restrictions: do not script comment prompts, pinned-comment tactics, direct messages, or child-directed requests to share/save where comments or those engagement features are disabled/inappropriate. Use a gentle parent-facing description/profile link or a related educational video CTA where permitted.
+- [ ] Keep platform distribution and profile changes owner-reviewed; no automatic publishing or live metadata changes are authorized by this plan.
+
+### E. Measurement and controlled experiments
+- [ ] Establish separate Shorts/long-form baselines by language, topic pillar and publication-age cohort. Use available views/engaged views, average view duration, average percentage viewed, retention curves, subscribers gained and country/language data; use impressions/CTR and Stayed-to-watch only where the source exposes them.
+- [ ] Distinguish YouTube Analytics API, Reporting API and Studio-only metrics. Never infer Shorts Viewed vs Swiped Away from engaged views. Mark unavailable values and small sample sizes clearly.
+- [ ] Compare English, Hindi and Spanish performance independently; use country/language evidence and sample size before proposing any expansion. Keep the approved language strategy; no new language or workflow migration without owner approval.
+- [ ] Run one controlled experiment at a time (hook, first frame, pacing, title/thumbnail or visual sequence) using matched publication-age cohorts. Record hypothesis, sample size, time window and outcome.
+- [ ] Create review-only historical-video opportunities: strong retention/low impressions, high impressions/weak CTR, early retention drop, search-query gap and suitable long-form follow-up. Owner reviews any action.
+- [ ] Do not use generic “70% viewed” as a guaranteed target; establish realistic channel- and format-specific baselines from Studio data.
+
+### F. Child-safety and editorial guardrails
+- [ ] Keep every claim age-appropriate, accurate, non-frightening and educational; avoid unsafe challenges, dangerous demonstrations, manipulative urgency or misleading hooks.
+- [ ] Keep child privacy and Made for Kids requirements central. No requests for children's personal details, contact, comments or off-platform interaction.
+- [ ] Preserve CurioKids' unique Mia, Leo and Dad identity and visual style. Do not import AInation's technical studio, host or diagram style.
+- [ ] No upload, schedule, visibility, OAuth/secret, queue/state, live playlist or metadata changes without explicit owner approval.
+
+**Exit gate:** each pilot has a child-safe search-intent brief, B.O.R.E./H.V.C.-structured script, accurate title/thumbnail promise, cause-and-effect visual beat plan, safe render-only review and a matched-cohort measurement plan.
