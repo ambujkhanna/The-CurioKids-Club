@@ -59,8 +59,11 @@ def sample_times(duration: float, interval: float, limit: int = 120) -> list[flo
     count = min(limit, requested)
     step = duration / count if requested > limit else interval
     offset = min(0.25, step / 4)
-    return [round(min(duration - 0.001, i * step + offset), 3)
-            for i in range(count)]
+    # Avoid seeking into the encoder's final incomplete GOP/frame interval.
+    # ffprobe duration may extend a fraction beyond the final decodable frame.
+    safe_end = max(0.0, duration - min(1.0, max(0.25, step)))
+    values = [round(min(safe_end, i * step + offset), 3) for i in range(count)]
+    return sorted(set(values))
 
 
 def ocr_sample_times(duration: float, interval: float = 8.0) -> list[float]:
@@ -72,7 +75,7 @@ def ocr_sample_times(duration: float, interval: float = 8.0) -> list[float]:
     while current < duration:
         times.append(round(current, 3))
         current += interval
-    final_sample = round(max(0.0, duration - 1.0), 3)
+    final_sample = round(max(0.0, duration - 1.5), 3)
     if times and times[-1] < final_sample:
         times.append(final_sample)
     return times
