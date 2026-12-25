@@ -133,13 +133,13 @@ def build(path):
     if not title: probs.append("TITLE: is missing (first line, e.g. 'TITLE: How Do Bees Make Honey? 🐝')")
     elif len(title) > 70: probs.append(f"TITLE is {len(title)} characters - keep it to 70")
     if not lines: probs.append("no dialogue lines found (after '---', lines like 'LEO: ...')")
-    if probs: return None, None, probs
+    if probs: return None, None, None, probs
     cast = list(dict.fromkeys(l["who"] for l in lines))
     if len(cast) > 2: probs.append(f"use 1 or 2 characters per video (found {', '.join(cast)})")
     # call-to-action: added automatically if the last line has none
     if not re.search(r"subscrib|follow", lines[-1]["text"], re.I):
         who = CH["host"] if CH["host"] in cast else cast[-1]
-        lines.append(dict(who=who, text=CH["cta"], hint="", hi=CH["cta_hi"] or "", ln=0, auto=True))
+        lines.append(dict(who=who, text=CH["cta"], hint="", hi=CH["cta_hi"] or "", es="Pídele a un adulto que se suscriba a The Curio Kids Club para descubrir más cosas.", ln=0, auto=True))
     if not 9 <= len(lines) <= 16:
         probs.append(f"{len(lines)} dialogue lines (incl. the Subscribe line) - use 9 to 16 (best 11-14)")
     use_hi = any(l["hi"] for l in lines if not l.get("auto"))
@@ -239,7 +239,7 @@ def build(path):
         names = sorted({f.rsplit("_", 1)[0] for f in os.listdir(os.path.join(ROOT, "assets", "art")) if f.endswith((".jpg", ".png"))}) \
             if os.path.isdir(os.path.join(ROOT, "assets", "art")) else []
         if bd != "none" and bd not in names:
-            return None, None, [f"BACKDROP: '{head['BACKDROP']}' is not a picture (use one of: {', '.join(names)}, or none)"]
+            return None, None, None, [f"BACKDROP: '{head['BACKDROP']}' is not a picture (use one of: {', '.join(names)}, or none)"]
         ep["backdrop"] = bd
     hi = None
     if use_hi:
