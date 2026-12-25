@@ -44,7 +44,7 @@ EMOJI = {  # keyword -> picture, for boards the script didn't specify
 }
 
 
-HEAD_KEYS = ("TITLE_BOARD", "TITLE_HI", "TITLE", "COVER", "DESCRIPTION_HI", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "BACKDROP")
+HEAD_KEYS = ("TITLE_BOARD", "TITLE_HI", "TITLE_ES", "TITLE", "COVER", "COVER_ES", "DESCRIPTION_HI", "DESCRIPTION_ES", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "BACKDROP")
 
 
 def from_pasted(text):
