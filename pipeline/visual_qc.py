@@ -123,8 +123,11 @@ def parse_ocr_tsv(tsv: str, min_confidence: float = 60.0,
             }
         except (KeyError, TypeError, ValueError):
             continue
-        if (text and confidence >= min_confidence
-                and box["width"] >= min_width and box["height"] >= min_height):
+        normalized_text = "".join(char for char in text if char.isalnum())
+        aspect_ratio = box["width"] / max(1, box["height"])
+        if (len(normalized_text) >= 3 and confidence >= min_confidence
+                and box["width"] >= min_width and box["height"] >= min_height
+                and aspect_ratio >= 1.5):
             words.append({"text": text, "confidence": round(confidence, 1), **box})
     return words
 
