@@ -298,3 +298,10 @@
 - User-reported Spanish dry-run traceback identified a `KeyError: 'es'` in `pipeline/script2episode.py` while building localized board data. Root cause: the comprehension read `l['es']` from generated episode-line objects (`eps`), which contain only English dialogue/board data; Spanish text lives in the parsed source `lines` array.
 - Fixed on `fix/spanish-custom-script-christmas`: board localization now uses `lines[i]['es']` for the matching dialogue index while reading the board from `eps[i]`. Commit: `14f117f495814de2adfd2bc5b7ad1e3922c25a5a`.
 - This directly addresses the reported traceback. Awaiting fresh GitHub checks and another Spanish dry-run; no successful render, MP4 review, upload or publish is claimed.
+
+
+## 2026-12-25T16:05:00+05:30 — Spanish KeyError hotfix PR #70
+- Important status correction: PR #69 was merged by the repository owner, but the subsequent one-line KeyError correction had been pushed to its branch after the merge and was therefore NOT included in `main`.
+- Created a clean hotfix branch from current `main`, applied the corrected board comprehension, and opened PR #70: https://github.com/ambujkhanna/The-CurioKids-Club/pull/70 (commit `f4c5740eb2872d68be3f6764e837985fa0fa667b`).
+- PR #70 changes only the failing lookup: use the board from generated `eps[i]` and the Spanish spoken text from parsed `lines[i]['es']`. This removes the reported `KeyError: 'es'` cause.
+- PR #70 is open and unmerged. CI and a fresh Spanish dry-run are still required. Do not publish until the render and MP4 are verified.
