@@ -282,3 +282,13 @@ Owner approved fixing the existing CurioKids analytics pipeline and generating f
 
 
 Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement initiative
+
+- Owner requested a detailed task-by-task, phased implementation plan using Mimvox, MiniMax AI, Diagram Design, ECC/ECC Tools and selected AI agent harness patterns.
+- Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on `docs/ai-production-enhancement-plan-2026-12-25`.
+- Plan sequence: baseline and safeguards → ECC-inspired agent/quality harness → Diagram Design and geometry validation → local Mimvox voice benchmark → optional MiniMax API benchmark → render-only channel pilots → controlled rollout and analytics measurement.
+- Cost policy: local/free-first; no paid subscription, API usage or purchase without explicit owner approval. API keys, if later required, belong only in local environment/GitHub Actions Secrets.
+- Licence clarification: Mimvox README states free personal use and a one-time commercial licence for paid work. Channel ownership alone does not settle whether monetized/sponsored/affiliate video production is commercial; confirm before production use. Personal/non-commercial local evaluation can proceed subject to current terms.
+- Preserve existing channel defaults, voice rights/consent, visual identities, publishing settings and owner review gates. No production code or settings changed in this planning session.
