@@ -67,3 +67,11 @@
 - Replaced stale QC PR #62 with clean PR #66 (based on current main): https://github.com/ambujkhanna/The-CurioKids-Club/pull/66. All four checks passed. It includes the final ffprobe/ffmpeg checker, optional Tesseract safe-area OCR, tests/docs and a manual English render-only preview workflow. PR #62 was closed as superseded; no code merged.
 - PR #63 (storyboard audit) remains open with all four checks passed. CurioKids selected baseline manifest audit currently reports no warnings under the conservative rules.
 - No merge or publishing action performed.
+
+
+## 2026-12-25T16:05:00+05:30 — consolidated CurioKids Phase 1 PR and baseline render matrix
+
+- Created consolidated draft PR #67: https://github.com/ambujkhanna/The-CurioKids-Club/pull/67. It combines sampled-frame/OCR QC, storyboard-plan audit, tests/docs and a render-only matrix for all five selected episodes (EP012/027/050/066/070) in English.
+- CI and the five-episode render matrix are starting. Each preview uses Kokoro, --dry-run, runner-local state, no publishing credentials and uploads MP4 + QC JSON for seven days.
+- This consolidated PR supersedes smaller CurioKids Phase 1 PRs #63/#66 once CI and renders complete. They remain open until then.
+- No merge or publishing action performed.
