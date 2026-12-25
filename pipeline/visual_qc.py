@@ -19,6 +19,15 @@ def _run_json(command: list[str]) -> dict:
     return json.loads(result.stdout)
 
 
+def parse_frame_rate(value: str) -> float:
+    try:
+        numerator, denominator = str(value).split("/", 1)
+        denominator = float(denominator)
+        return float(numerator) / denominator if denominator else 0.0
+    except (ValueError, ZeroDivisionError):
+        return 0.0
+
+
 def probe_media(path: str, ffprobe: str = "ffprobe") -> dict:
     data = _run_json([ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", path])
     streams = data.get("streams", [])
@@ -28,11 +37,7 @@ def probe_media(path: str, ffprobe: str = "ffprobe") -> dict:
         raise ValueError("no video stream found")
     duration = float(video.get("duration") or data.get("format", {}).get("duration") or 0)
     rate = video.get("avg_frame_rate") or video.get("r_frame_rate") or "0/1"
-    try:
-        numerator, denominator = rate.split("/", 1)
-        fps = float(numerator) / float(denominator) if float(denominator) else 0.0
-    except (ValueError, ZeroDivisionError):
-        fps = 0.0
+    fps = parse_frame_rate(rate)
     return {
         "duration_seconds": round(duration, 3),
         "width": int(video.get("width") or 0),
@@ -99,7 +104,9 @@ def inspect_video(path: str, sample_interval: float = 2.0,
         errors.append("video dimensions are invalid")
     if not media["audio_present"]:
         errors.append("audio stream is missing")
-    if media["fps"] and media["fps"] < 20:
+    if media["fps"] <= 0:
+        errors.append("frame rate is missing or invalid")
+    elif media["fps"] < 20:
         warnings.append("low frame rate: %.3f fps" % media["fps"])
     if expected_size and (media["width"], media["height"]) != tuple(expected_size):
         warnings.append(
