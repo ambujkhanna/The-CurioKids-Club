@@ -1,0 +1,180 @@
+name: CurioKids Phase 1 Baseline Previews (render-only)
+
+on:
+  pull_request:
+    paths:
+      - "pipeline/daily.py"
+      - "pipeline/visual_qc.py"
+      - "pipeline/visual_plan_audit.py"
+      - "episodes/**/episode.json"
+      - "tests/test_visual_qc.py"
+      - "tests/test_visual_plan_audit.py"
+      - ".github/workflows/curiokids-phase1-baseline-preview.yml"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "One baseline episode or all five"
+        required: true
+        type: choice
+        options:
+          - all
+          - ep012
+          - ep027
+          - ep050
+          - ep066
+          - ep070
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curiokids-phase1-baseline-${{ github.event.pull_request.number || github.event.inputs.episode || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    outputs:
+      episodes: ${{ steps.request.outputs.episodes }}
+    steps:
+      - name: Resolve baseline episodes
+        id: request
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_EPISODE: ${{ github.event.inputs.episode }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" || "$INPUT_EPISODE" == "all" ]]; then
+            echo 'episodes=["ep012","ep027","ep050","ep066","ep070"]' >> "$GITHUB_OUTPUT"
+          else
+            [[ "$INPUT_EPISODE" =~ ^ep[0-9]{3}$ ]] || { echo "::error::Episode must match epNNN."; exit 1; }
+            printf 'episodes=["%s"]\n' "$INPUT_EPISODE" >> "$GITHUB_OUTPUT"
+          fi
+
+  render-preview:
+    needs: resolve
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        episode: ${{ fromJSON(needs.resolve.outputs.episodes) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install system render and OCR dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1 tesseract-ocr
+
+      - name: Install Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Prepare free Kokoro voice models
+        env:
+          TTS_ENGINE: kokoro
+        run: python pipeline/setup_models.py
+
+      - name: Isolate runner-local episode state
+        env:
+          EPISODE_ID: ${{ matrix.episode }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json, os
+          eid = os.environ["EPISODE_ID"]
+          matches = []
+          for path in glob.glob("episodes/*/episode.json"):
+              with open(path, encoding="utf-8") as f:
+                  episode = json.load(f)
+              if str(episode.get("id", "")).casefold() == eid.casefold():
+                  matches.append((path, episode))
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one {eid} manifest; found {len(matches)}")
+          path, episode = matches[0]
+          if episode.get("status") != "ready":
+              raise SystemExit(f"{eid} is not ready")
+          with open("episodes/state.json", "w", encoding="utf-8") as f:
+              json.dump({"episodes": {}}, f)
+          print(f"Previewing {eid}: {episode.get('title')} ({path})")
+          PY
+
+      - name: Install Blender runtime for EP070 story assets
+        if: matrix.episode == 'ep070'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libegl-mesa0 libgl1-mesa-dri libgbm1 libx11-6 libxext6 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6
+
+      - name: Generate EP070 Blender story assets
+        if: matrix.episode == 'ep070'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          EGL_PLATFORM: surfaceless
+        run: |
+          mkdir -p out/blender/story
+          blender --background --threads 2 --python pipeline/blender/create_story_assets.py -- --output-dir out/blender/story --resolution 1080
+
+      - name: Render only — no publishing credentials
+        env:
+          EPISODE_ID: ${{ matrix.episode }}
+          TTS_ENGINE: kokoro
+          SELFCHECK: "off"
+          STOCK: "off"
+          ICON_STYLE: house
+          LIST_STYLE: tiles
+          CTA_STYLE: bar
+          CHAR_STYLE: doodle
+          THUMB_STYLE: punch
+          ART: "on"
+          ART_AUTO: "on"
+          SUBS: "on"
+          SUBS_TRACKS: "2"
+          CAM_STYLE: steady
+          BOARD_BRIDGE: "on"
+          INTRO: "off"
+          OUTRO: "on"
+          HI_TTS_ENGINE: kokoro
+          PYTHONUNBUFFERED: "1"
+        run: python pipeline/daily.py --dry-run --episode "$EPISODE_ID"
+
+      - name: Run sampled-frame and OCR QC
+        env:
+          EPISODE_ID: ${{ matrix.episode }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          if [ ${#videos[@]} -eq 0 ]; then
+            echo "::error::No MP4 preview was produced."
+            exit 1
+          fi
+          for video in "${videos[@]}"; do
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --ocr-interval 8 --safe-margin 0.01 --json-out "$video.visual-qc.json"
+          done
+
+      - name: Upload render-only review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curiokids-baseline-${{ matrix.episode }}-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*_thumbnail.jpg
+            out/*.jpg
+            out/*.txt
+            out/*.visual-qc.json
+            out/blender/story/*.png
+          retention-days: 7
+          if-no-files-found: ignore
