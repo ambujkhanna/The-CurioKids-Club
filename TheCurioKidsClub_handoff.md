@@ -84,3 +84,13 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Update the plan/task status, progress log and handoff together when a milestone changes shared project state. Include task ID, timestamp, implementation branch/PR, relevant commit SHA, CI/workflow run and artifact links, validation performed, outstanding checks and next action as applicable.
 - If a concurrent PR or main-branch update changes a document, refetch the latest content and reapply the new timestamped entry; never force-push or overwrite another update to resolve a documentation conflict.
 - A feature PR may link to the canonical docs on `main`, but should not carry a competing edited copy of those tracking documents. Update documentation on `main` independently of whether the implementation PR is merged; clearly mark implementation as pending/unmerged until verified.
+
+
+## 2026-12-25T14:48:00+05:30 — CKC-XMAS-001 Christmas episode handoff
+- **Script:** [what-is-christmas-santa-kindness.txt](https://github.com/ambujkhanna/The-CurioKids-Club/blob/main/scripts/what-is-christmas-santa-kindness.txt)
+- **Commit:** `f248aa0e0c59c31513588a0d3ae64eec894da83f` on `main`.
+- **Content:** explains Christmas as a Christian celebration commemorating Jesus' birth while acknowledging varied family traditions; presents Saint Nicholas as a historical inspiration for the Santa Claus tradition; closes on kindness, sharing and helping others.
+- **Localization:** English + full Hindi line pairs included. Current custom workflow documentation lists only `en` and `hi`; Russian and Mexican Spanish are not presently available in this workflow. Do not silently label the episode multilingual beyond EN/HI.
+- **Execution status:** file committed only. No Actions workflow was dispatched, no dry-run artifact exists, and no publishing was initiated. GitHub connection exposed no workflow-dispatch action in this session.
+- **Next operator steps:** in GitHub Actions → Daily Curio Kids Short, run the script path above as EN dry-run; review output; repeat as HI dry-run; only then choose a publishing action. Check the resulting run summary and platform links.
+- Timestamp: 2026-12-25T14:48:00+05:30.
