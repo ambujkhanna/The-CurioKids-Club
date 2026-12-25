@@ -137,3 +137,8 @@ CurioKids EP048 Spanish was also inspected as a preliminary sample from [run #51
 - [ ] Complete the full five-episode comparison and regression review.
 
 Task 1.1 is now **1/5 episode IDs rendered** (Spanish variant only), not complete.
+
+
+## Storyboard-plan audit — 2026-12-25T15:21:00+05:30
+
+The latest CI audit of the five selected manifests reports zero warnings under the refined rules. Cue-driven steps boards and relevant image-backed hero art are accepted; short dialogue questions are excluded. This is a structural storyboard check, not a claim that every rendered frame has passed visual review.
