@@ -250,3 +250,9 @@ Do not continue polishing the static-card sequence as the final solution. Redesi
 - [ ] Confirm CI checks and fix any failures.
 - [ ] Run Spanish dry-run; verify generated `es.json`, render and MP4 artifact.
 - [ ] Inspect video frame-by-frame plus audio/captions; only then proceed with publishing. No merge or publish without owner approval.
+
+
+## 2026-12-25T15:44:26+05:30 — Spanish cue matching refinement
+- Follow-up correction on PR #69: Spanish board cue tokenization now recognizes full Unicode Spanish words (including accents), rather than relying on an ASCII-only token pattern.
+- PR branch head: `73646dcac7beeb71a7aac26bd13c49302c3d396d`. Re-checks for this newest head have not yet appeared; previous `planner-checks` passed and `test` was still running on the preceding head.
+- Render/MP4, visual review, upload and publish remain unverified.
