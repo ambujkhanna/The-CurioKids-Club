@@ -14,6 +14,7 @@ class VisualQCTests(unittest.TestCase):
             "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
             "5\t1\t1\t1\t1\t1\t10\t50\t100\t30\t95.0\tCaption\n"
             "5\t1\t1\t1\t1\t2\t100\t200\t80\t25\t12.0\tnoise\n"
+            "5\t1\t1\t1\t1\t3\t473\t0\t32\t45\t95.0\t4\n"
         )
         words = parse_ocr_tsv(tsv)
         self.assertEqual([word["text"] for word in words], ["Caption"])
