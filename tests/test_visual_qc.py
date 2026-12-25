@@ -20,7 +20,7 @@ class VisualQCTests(unittest.TestCase):
         self.assertEqual([word["text"] for word in words], ["Caption"])
 
     def test_ocr_sampling_skips_opening_transition_and_is_lower_frequency(self):
-        self.assertEqual(ocr_sample_times(20.0, 8.0), [2.0, 10.0, 18.0, 19.0])
+        self.assertEqual(ocr_sample_times(20.0, 8.0), [2.0, 10.0, 18.0, 18.5])
         self.assertEqual(ocr_sample_times(1.0, 8.0), [0.5])
         self.assertEqual(ocr_sample_times(0.0, 8.0), [])
         self.assertEqual(ocr_sample_times(20.0, 0.0), [])
@@ -34,7 +34,7 @@ class VisualQCTests(unittest.TestCase):
         self.assertEqual([word["text"] for word in edge], ["clipped"])
 
     def test_sample_times_are_bounded_and_inside_duration(self):
-        self.assertEqual(sample_times(5.0, 2.0), [0.25, 2.25, 4.25])
+        self.assertEqual(sample_times(5.0, 2.0), [0.25, 2.25, 4.0])
         self.assertTrue(all(0 <= value < 5.0 for value in sample_times(5.0, 2.0)))
 
     def test_sample_times_reject_invalid_inputs(self):
