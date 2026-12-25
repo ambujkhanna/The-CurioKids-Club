@@ -116,3 +116,12 @@
 - Script parser validation passed; audit tests passed in the initial CI run. The pilot script includes topic-specific search phrases in natural metadata/narration, a factual lightning → battery → induction → generator sequence, a resolved factual payoff and one parent-facing CTA.
 - Render-only workflow run 51782543976 remains in its render step at this checkpoint; no preview artifact is yet available for human inspection. Latest exact-head checks and the rerun are pending after the final workflow/audit update.
 - No live episode state, queue, language strategy, metadata, credentials, upload, schedule or publication changed. PR #72 remains draft/unmerged.
+
+
+## 2026-12-25T18:08:00+05:30 — EP113 preview QC workflow repair; AI enhancement plan reviewed
+
+- First EP113 pilot render completed successfully and produced an MP4 artifact (run 51782543976, artifact 17847662324). Post-render QC failed because PR #72's isolated branch did not contain `pipeline/visual_qc.py`; this was a missing-module integration failure, not a video render failure.
+- Added the exact sampled-frame/OCR QC module from the CurioKids Phase 1 branch to the growth-pilot branch (commit d76eb1ea8babbb3260d1514bc0967a9005fd687b). Fresh preview run 51786543755 is now running and includes advisory script audit, sampled-frame/OCR QC and artifact upload. No acceptance claim until it passes and the MP4/report are inspected.
+- Read the newly merged AI Production Enhancement plan (PR #73) and execution handoff. Owner decisions recorded there: local-first, MiniMax excluded, no paid/cloud usage, no downloads/installations or production-default changes without approval; workstation inventory is 32 GB RAM / Core Ultra 7 265H / Intel Arc 140T, with reported 16 GB graphics memory still unverified as dedicated/shared and 618.8 GB free on C:.
+- Recommendation for that separate initiative when selected: start with WP0.1, a read-only inventory of both channel pipelines; then WP0.2 licence/dependency/security register and WP0.5 acceptance rubric. This is the lowest-risk prerequisite before harness or diagram changes. Do not begin Mimvox/model downloads until licence and Intel GPU memory/runtime checks are complete. No WP has been assigned or started.
+- PR #68 (CurioKids), PR #68 (AInation) and PR #72 remain unmerged. No upload, scheduling or publishing action.
