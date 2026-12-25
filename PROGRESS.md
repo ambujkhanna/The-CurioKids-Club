@@ -499,3 +499,11 @@
 - Next task is an advisory script-planner audit and one unpublished, child-safe pilot. Existing Mia/Leo/Dad identity and approved language strategy remain unchanged.
 - Planning/documentation only. No code, scripts, episodes, workflow, upload, schedule, credentials, metadata or live channel state changed. No implementation or performance outcome is claimed.
 - Timestamp: 2026-12-25T15:49:00+05:30.
+
+
+## 2026-12-25T17:35:29+05:30 — Phase 1 baseline review + CurioKids growth pilot kickoff
+- AInation consolidated PR #68 exact-head CI passed; render matrix run 51779032043 completed all five selected renders (EP004/035/049/069/089). Actual MP4s and contact sheets were inspected. Preliminary visual issues: blank/underused opening boards, host/room competing with technical teaching content, and undersized/dense technical diagrams. Baseline remains open for detailed playback/audio/sync review.
+- CurioKids consolidated PR #68 exact-head CI passed; matrix run 51779035232 completed all five selected renders (EP012/027/050/066/070). All five MP4s and contact sheets were inspected. QC warnings on EP050/EP070 were traced to OCR strings “aaa” and “LOW.”; full-resolution frames show these are false-positive detections, not edge-clipped text. EP066 QC passes.
+- Started the new main-branch growth task. Audited pipeline/visual_planner.py, pipeline/script2episode.py, scripts/TEMPLATE.txt and scripts/README.md; selected unpublished/rendered EP113 as the pilot candidate. Found an existing child-directed comment-section prompt that must be removed in the pilot.
+- Draft PR #72 adds advisory script audit + tests + EP113 search-intent/retention brief. Growth unit tests passed in run 51782066231. Search terms are semantic candidates, not demand-ranked. No script/episode was rewritten, no queue or live state changed, no publishing action performed.
+- PR #68 remains unmerged; PR #72 remains draft/unmerged. No production changes.
