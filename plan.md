@@ -235,3 +235,9 @@ Do not continue polishing the static-card sequence as the final solution. Redesi
 - EN and HI are included in the same source file using the established per-line `HI:` format.
 - Current supported custom workflow language options documented: `en`, `hi`. Russian and Mexican Spanish are not yet supported by the documented custom-script workflow. The top-language expansion remains subject to the separate audience-led localization plan and should not be implied as completed.
 - Publishing remains gated on EN/HI dry-run review; no workflow run or upload was started here.
+
+
+## 2026-12-25T16:05:00+05:30 — CKC-XMAS-001 localization task update
+- **Finding:** Spanish custom-script execution is blocked because the converter does not create the required `custom/<episode-id>/es.json`. Run [51767430515](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51767430515) confirms validation stops before rendering.
+- **New implementation task — ES custom-script support (not started):** extend `pipeline/script2episode.py` with Spanish header metadata and per-dialogue `ES:` translations; generate complete `es.json` in the schema expected by `pipeline/daily.py` and `pipeline/validate_episode.py`; include translated title, description, boards/cues and tags where supported; run existing Spanish validator; add converter tests and update script format documentation.
+- **Acceptance:** converter produces valid `episode.json` + `es.json`; Spanish dry-run completes render/QC and creates an MP4 artifact; inspect output before any publish. Work on a feature branch/PR; do not merge to `main` without owner approval.
