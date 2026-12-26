@@ -1627,7 +1627,7 @@
       "video_id": "hP23VSOHGSc",
       "url": "https://www.youtube.com/shorts/hP23VSOHGSc",
       "uploaded_at": "2026-12-25T21:46:01+05:30",
-      "thumbnail_checked": "2026-12-26T07:24+05:30 set"
+      "thumbnail_checked": "2026-12-26T20:57+05:30 set"
     },
     "ep048": {
       "es": {
@@ -1647,6 +1647,23 @@
         "url": "https://www.youtube.com/shorts/qKVsRGaRHpk",
         "uploaded_at": "2026-12-25T07:34:00+05:30",
         "thumbnail_checked": "2026-12-25T16:54+05:30 set"
+      },
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0928\u093e\u0915 \u091a\u0940\u091c\u093c\u094b\u0902 \u0915\u094b \u0915\u0948\u0938\u0947 \u0938\u0942\u0901\u0918\u0924\u0940 \u0939\u0948? | How Does Your Nose Smell Things? \ud83d\udc43",
+        "rendered_at": "2026-12-26T20:54:12+05:30",
+        "duration_s": 106.41,
+        "publish_at_ist": "2026-12-27T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 2289647021960546), cover set",
+        "instagram": "posted (reel 18039058529911301), designed cover",
+        "status": "uploaded",
+        "video_id": "W9ZvoCFKkZc",
+        "url": "https://www.youtube.com/shorts/W9ZvoCFKkZc",
+        "uploaded_at": "2026-12-26T20:57:07+05:30"
       }
     },
     "ep038": {
@@ -1665,7 +1682,8 @@
         "status": "uploaded",
         "video_id": "F3hC79Xhwx4",
         "url": "https://www.youtube.com/shorts/F3hC79Xhwx4",
-        "uploaded_at": "2026-12-26T07:24:29+05:30"
+        "uploaded_at": "2026-12-26T07:24:29+05:30",
+        "thumbnail_checked": "2026-12-26T20:57+05:30 set"
       }
     }
   }
