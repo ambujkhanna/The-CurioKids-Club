@@ -1626,7 +1626,8 @@
       "instagram": "posted (reel 18344226997302597) with the 1.5 Mbps copy, designed cover",
       "video_id": "hP23VSOHGSc",
       "url": "https://www.youtube.com/shorts/hP23VSOHGSc",
-      "uploaded_at": "2026-12-25T21:46:01+05:30"
+      "uploaded_at": "2026-12-25T21:46:01+05:30",
+      "thumbnail_checked": "2026-12-26T07:24+05:30 set"
     },
     "ep048": {
       "es": {
@@ -1646,6 +1647,25 @@
         "url": "https://www.youtube.com/shorts/qKVsRGaRHpk",
         "uploaded_at": "2026-12-25T07:34:00+05:30",
         "thumbnail_checked": "2026-12-25T16:54+05:30 set"
+      }
+    },
+    "ep038": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo giran tanto la cabeza los b\u00fahos? | How Can Owls Turn Their Heads So Far? \ud83e\udd89 Kids Facts",
+        "rendered_at": "2026-12-26T07:22:10+05:30",
+        "duration_s": 78.21,
+        "publish_at_ist": "2026-12-27T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1179011337829557), cover set",
+        "instagram": "posted (reel 17984396199157720), designed cover",
+        "status": "uploaded",
+        "video_id": "F3hC79Xhwx4",
+        "url": "https://www.youtube.com/shorts/F3hC79Xhwx4",
+        "uploaded_at": "2026-12-26T07:24:29+05:30"
       }
     }
   }
