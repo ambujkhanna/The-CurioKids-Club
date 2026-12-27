@@ -32,3 +32,9 @@
 - Wording polish for any next revision: answer “Who discovered electricity?” with “No single person discovered it” rather than “No one person invented it”; the script's final line already makes the intended distinction.
 - The visual beats progress through lightning, Franklin, battery, moving magnets, generators and everyday uses. This sampled review does not certify word-level narration/audio synchronization or replace a full human listen-through.
 - Remaining gates: full playback/listen-through, word-level or phrase-level audio-sync review, owner editorial approval and final decision on the opening learning-loop payoff. PR #72 remains draft/unmerged; no upload, schedule or publish.
+
+
+## 2026-12-27T13:10:00+05:30 — EP113 stream-level audio check
+
+- Latest EP113 MP4 has H.264 video and AAC stereo audio at 48 kHz. Both streams start at 0.000 s; video duration is 67.4167 s and audio duration is 67.4560 s (39 ms difference).
+- This confirms an audio track is present and stream durations align closely. It does **not** verify narration-to-caption or narration-to-scene timing; phrase-level synchronization and full listen-through remain open.
