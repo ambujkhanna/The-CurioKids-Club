@@ -58,3 +58,11 @@
 - Preview artifact `17866506145` is available through 2027-01-01. Sampled-frame/OCR QC reports zero errors, zero warnings and zero edge-text boxes; this is an automated technical screen, not a substitute for full editorial playback.
 - Existing visual/factual review and stream-level audio checks remain as previously recorded. Outstanding gate: full human listen-through and phrase-level narration/caption/scene synchronization, followed by owner editorial approval.
 - PR #72 remains open/draft/unmerged; no upload, schedule or publishing action.
+
+
+## 2026-12-27T19:05:00+05:30 — downloaded EP113 artifact review
+
+- Downloaded the PR #72 EP113 render artifact and inspected 12 timeline samples across the 67.456-second video. The sampled sequence covers the opening question, lightning, Franklin/early battery, Volta/Faraday/moving magnets, generators, everyday uses and parent-facing end card. No obvious sampled-frame clipping or edge-text issue was found; automated QC remains zero errors/warnings/edge-text boxes.
+- Media container is 1080x1920 H.264 at 24 fps with AAC stereo 48 kHz. This confirms format/stream presence only, not spoken-word quality or phrase-level synchronization.
+- Remaining acceptance blocker: full human listen-through and phrase-level narration/caption/scene synchronization. No trustworthy local speech-recognition/transcription engine is available in this runtime, and no audio was sent to an external transcription service. Do not mark audio/editorial acceptance complete.
+- PR #72 remains open/draft/unmerged. No upload, scheduling or publishing action.
