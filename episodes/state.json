@@ -1663,7 +1663,8 @@
         "status": "uploaded",
         "video_id": "W9ZvoCFKkZc",
         "url": "https://www.youtube.com/shorts/W9ZvoCFKkZc",
-        "uploaded_at": "2026-12-26T20:57:07+05:30"
+        "uploaded_at": "2026-12-26T20:57:07+05:30",
+        "thumbnail_checked": "2026-12-27T06:50+05:30 set"
       }
     },
     "ep038": {
@@ -1683,7 +1684,26 @@
         "video_id": "F3hC79Xhwx4",
         "url": "https://www.youtube.com/shorts/F3hC79Xhwx4",
         "uploaded_at": "2026-12-26T07:24:29+05:30",
-        "thumbnail_checked": "2026-12-26T20:57+05:30 set"
+        "thumbnail_checked": "2026-12-27T06:51+05:30 set"
+      }
+    },
+    "ep039": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 se nos pone la piel de gallina? | Why Do We Get Goosebumps? \ud83e\udd76",
+        "rendered_at": "2026-12-27T06:47:31+05:30",
+        "duration_s": 80.08,
+        "publish_at_ist": "2026-12-28T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1725622122248368), cover set",
+        "instagram": "posted (reel 18126484946076261), designed cover",
+        "status": "uploaded",
+        "video_id": "MUw0eGKTN2o",
+        "url": "https://www.youtube.com/shorts/MUw0eGKTN2o",
+        "uploaded_at": "2026-12-27T06:49:46+05:30"
       }
     }
   }
