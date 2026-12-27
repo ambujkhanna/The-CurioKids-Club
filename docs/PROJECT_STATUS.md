@@ -44,3 +44,9 @@
 
 - Manually checked the pilot script against the opening question and ending: it explicitly resolves “Who discovered electricity?” with the answer that no single person discovered it, then explains the contributions of Franklin, Volta and Faraday. The learning-loop payoff is present; the audit's `OPEN_LOOP_REVIEW` is a human-review flag, not an unanswered question.
 - Remaining editorial gates are full listen-through, phrase-level narration/caption/scene synchronization and owner approval. No script change or rerender is needed solely to resolve the opening question.
+
+
+## 2026-12-27T13:35:00+05:30 — EP113 audio continuity screening
+
+- FFmpeg screening found no silence interval of 1 second or longer at `-45 dB`. Mean audio level is `-20.3 dB`, peak `-1.7 dB`.
+- This supports basic audio continuity and level consistency only; it does not verify narration accuracy or phrase-level synchronization with captions/scenes.
