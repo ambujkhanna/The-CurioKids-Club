@@ -1664,8 +1664,27 @@
         "video_id": "W9ZvoCFKkZc",
         "url": "https://www.youtube.com/shorts/W9ZvoCFKkZc",
         "uploaded_at": "2026-12-26T20:57:07+05:30",
-        "thumbnail_checked": "2026-12-27T06:50+05:30 set"
-      }
+        "thumbnail_checked": "2026-12-27T21:36+05:30 set"
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.985,
+        "ok": true
+      },
+      "title": "How Does Your Nose Smell Things? \ud83d\udc43 Fun Facts for Kids",
+      "rendered_at": "2026-12-27T21:26:24+05:30",
+      "duration_s": 69.18,
+      "publish_at_ist": "2026-12-28T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1725393102465645), cover set",
+      "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "j37QPSO-nyk",
+      "url": "https://www.youtube.com/shorts/j37QPSO-nyk",
+      "uploaded_at": "2026-12-27T21:34:57+05:30"
     },
     "ep038": {
       "es": {
@@ -1703,7 +1722,8 @@
         "status": "uploaded",
         "video_id": "MUw0eGKTN2o",
         "url": "https://www.youtube.com/shorts/MUw0eGKTN2o",
-        "uploaded_at": "2026-12-27T06:49:46+05:30"
+        "uploaded_at": "2026-12-27T06:49:46+05:30",
+        "thumbnail_checked": "2026-12-27T21:35+05:30 set"
       }
     }
   }
