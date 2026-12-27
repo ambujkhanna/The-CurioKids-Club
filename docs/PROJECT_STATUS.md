@@ -50,3 +50,11 @@
 
 - FFmpeg screening found no silence interval of 1 second or longer at `-45 dB`. Mean audio level is `-20.3 dB`, peak `-1.7 dB`.
 - This supports basic audio continuity and level consistency only; it does not verify narration accuracy or phrase-level synchronization with captions/scenes.
+
+
+## 2026-12-27T18:42:00+05:30 — CurioKids EP113 latest-head automated validation confirmed
+
+- PR #72 head `ca395bf507733474abe3a5c69870cef6eaa7af5c` has successful latest-head render-only preview run 51830636211, episode/queue validation run 51830636220, growth engine tests run 51830636205 and language badge checks run 51830636265.
+- Preview artifact `17866506145` is available through 2027-01-01. Sampled-frame/OCR QC reports zero errors, zero warnings and zero edge-text boxes; this is an automated technical screen, not a substitute for full editorial playback.
+- Existing visual/factual review and stream-level audio checks remain as previously recorded. Outstanding gate: full human listen-through and phrase-level narration/caption/scene synchronization, followed by owner editorial approval.
+- PR #72 remains open/draft/unmerged; no upload, schedule or publishing action.
