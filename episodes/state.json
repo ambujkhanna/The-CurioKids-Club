@@ -1685,7 +1685,7 @@
       "video_id": "j37QPSO-nyk",
       "url": "https://www.youtube.com/shorts/j37QPSO-nyk",
       "uploaded_at": "2026-12-27T21:34:57+05:30",
-      "thumbnail_checked": "2026-12-28T07:19+05:30 set"
+      "thumbnail_checked": "2026-12-29T01:12+05:30 set"
     },
     "ep038": {
       "es": {
@@ -1705,6 +1705,23 @@
         "url": "https://www.youtube.com/shorts/F3hC79Xhwx4",
         "uploaded_at": "2026-12-26T07:24:29+05:30",
         "thumbnail_checked": "2026-12-27T06:51+05:30 set"
+      },
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0909\u0932\u094d\u0932\u0942 \u0905\u092a\u0928\u093e \u0938\u093f\u0930 \u0907\u0924\u0928\u093e \u0915\u0948\u0938\u0947 \u0918\u0941\u092e\u093e\u0924\u093e \u0939\u0948? | How Can Owls Turn Their Heads So Far? \ud83e\udd89 Kids Facts",
+        "rendered_at": "2026-12-29T01:07:25+05:30",
+        "duration_s": 103.77,
+        "publish_at_ist": "2026-12-29T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1177527101673516), cover set",
+        "instagram": "posted (reel 18125564954119170) with the 3 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "2EqsgokJxR8",
+        "url": "https://www.youtube.com/shorts/2EqsgokJxR8",
+        "uploaded_at": "2026-12-29T01:11:49+05:30"
       }
     },
     "ep039": {
@@ -1743,7 +1760,8 @@
         "status": "uploaded",
         "video_id": "ZVREoICs4IE",
         "url": "https://www.youtube.com/shorts/ZVREoICs4IE",
-        "uploaded_at": "2026-12-28T07:18:54+05:30"
+        "uploaded_at": "2026-12-28T07:18:54+05:30",
+        "thumbnail_checked": "2026-12-29T01:12+05:30 set"
       }
     }
   }
