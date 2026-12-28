@@ -1684,7 +1684,8 @@
       "status": "uploaded",
       "video_id": "j37QPSO-nyk",
       "url": "https://www.youtube.com/shorts/j37QPSO-nyk",
-      "uploaded_at": "2026-12-27T21:34:57+05:30"
+      "uploaded_at": "2026-12-27T21:34:57+05:30",
+      "thumbnail_checked": "2026-12-28T07:19+05:30 set"
     },
     "ep038": {
       "es": {
@@ -1723,7 +1724,26 @@
         "video_id": "MUw0eGKTN2o",
         "url": "https://www.youtube.com/shorts/MUw0eGKTN2o",
         "uploaded_at": "2026-12-27T06:49:46+05:30",
-        "thumbnail_checked": "2026-12-27T21:35+05:30 set"
+        "thumbnail_checked": "2026-12-28T07:19+05:30 set"
+      }
+    },
+    "ep040": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo quita el jab\u00f3n los g\u00e9rmenes? | How Does Soap Wash Away Germs? \ud83e\uddfc Science for Kids",
+        "rendered_at": "2026-12-28T07:17:03+05:30",
+        "duration_s": 79.21,
+        "publish_at_ist": "2026-12-29T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 3440071483048619), cover set",
+        "instagram": "posted (reel 18154606852492868), designed cover",
+        "status": "uploaded",
+        "video_id": "ZVREoICs4IE",
+        "url": "https://www.youtube.com/shorts/ZVREoICs4IE",
+        "uploaded_at": "2026-12-28T07:18:54+05:30"
       }
     }
   }
