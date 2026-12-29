@@ -342,3 +342,8 @@ Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 te
 ## 2026-12-29T23:30:00+05:30 — owner asked to complete remaining visual tasks
 
 Execution has started on CurioKids EP113 and AInation PR #35. CurioKids code changes on PR #72 branch preserve pinned portrait boards from the text-script path and wrap long board text within measured safe widths. Regression tests and workflow triggers were added. Next gates are exact-head CI, fresh preview artifact inspection, and substantive before/after visual comparison. AInation still requires 16:9 render review, RAG layout/animation improvements and a true Remotion render comparison. Keep PRs draft/unmerged and do not publish or change production defaults.
+
+
+## 2026-12-29T23:42:00+05:30 — visual acceptance implementation handoff
+
+Owner asked to complete the remaining video-content tasks and review all outputs together. PR #72 branch now contains width-safe board text wrapping, structured PHOTO directives and pinned Franklin/Volta/Faraday portraits, cue-validated SCENE directives, a magnet→current→light flow board, and the sunrise visual-layer setting in the actual render step. All five exact-head validation workflows passed on commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. Latest render-only preview run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) is running. A superseded run's logs confirm all three pinned images were eventually downloaded (Faraday succeeded after one 429 retry), but that run was canceled before artifact upload. Do not ask owner to review until a complete artifact exists and full timeline/phone-size checks are done.
