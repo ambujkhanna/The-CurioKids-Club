@@ -347,3 +347,9 @@ Execution has started on CurioKids EP113 and AInation PR #35. CurioKids code cha
 ## 2026-12-29T23:42:00+05:30 — visual acceptance implementation handoff
 
 Owner asked to complete the remaining video-content tasks and review all outputs together. PR #72 branch now contains width-safe board text wrapping, structured PHOTO directives and pinned Franklin/Volta/Faraday portraits, cue-validated SCENE directives, a magnet→current→light flow board, and the sunrise visual-layer setting in the actual render step. All five exact-head validation workflows passed on commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. Latest render-only preview run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) is running. A superseded run's logs confirm all three pinned images were eventually downloaded (Faraday succeeded after one 429 retry), but that run was canceled before artifact upload. Do not ask owner to review until a complete artifact exists and full timeline/phone-size checks are done.
+
+
+## 2026-12-29T23:59:30+05:30 — science-lab render validation
+
+- Corrected the unsupported `BACKDROP: science_lab` header after the first attempt failed script validation. The script now omits that image-asset field; the render-only environment supplies `BG=science_lab` through the new daily.py override.
+- Exact-head checks passed on commit `90a4ba069dda82f4658157b7c75266351b0b16c2`, including text-fit regression, scene engine and episode validation. Fresh render run [52585762678](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52585762678) is now rendering with the science-lab backdrop, intact title labels and 3% OCR edge screening.
