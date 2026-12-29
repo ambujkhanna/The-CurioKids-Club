@@ -316,3 +316,9 @@ All items remain unaccepted until their render evidence is reviewed. No merge, p
 ## 2026-12-29T23:39:00+05:30 — timestamp correction
 
 The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day too late. Their content is valid; treat their local timestamp as 2026-12-29T23:39+05:30 instead.
+
+
+## 2026-12-29T23:40:00+05:30 — portrait fetch checkpoint
+
+- [x] Confirm logs from superseded run 52578833988 show Franklin and Volta pinned photos downloaded, and Faraday downloaded successfully after an HTTP 429 retry.
+- [ ] Confirm all three portraits are visible and legible in the completed latest artifact; the earlier run was canceled before upload.
