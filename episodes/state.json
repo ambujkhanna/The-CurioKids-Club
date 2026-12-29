@@ -1721,7 +1721,8 @@
         "status": "uploaded",
         "video_id": "2EqsgokJxR8",
         "url": "https://www.youtube.com/shorts/2EqsgokJxR8",
-        "uploaded_at": "2026-12-29T01:11:49+05:30"
+        "uploaded_at": "2026-12-29T01:11:49+05:30",
+        "thumbnail_checked": "2026-12-29T09:40+05:30 set"
       }
     },
     "ep039": {
@@ -1761,7 +1762,26 @@
         "video_id": "ZVREoICs4IE",
         "url": "https://www.youtube.com/shorts/ZVREoICs4IE",
         "uploaded_at": "2026-12-28T07:18:54+05:30",
-        "thumbnail_checked": "2026-12-29T01:12+05:30 set"
+        "thumbnail_checked": "2026-12-29T09:40+05:30 set"
+      }
+    },
+    "ep043": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 las serpientes cambian de piel? | Why Do Snakes Shed Their Skin? \ud83d\udc0d Kids Facts",
+        "rendered_at": "2026-12-29T09:37:59+05:30",
+        "duration_s": 79.94,
+        "publish_at_ist": "2026-12-30T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1147209981257439), cover set",
+        "instagram": "posted (reel 17964201711325772), designed cover",
+        "status": "uploaded",
+        "video_id": "lkoIdiGJu3c",
+        "url": "https://www.youtube.com/shorts/lkoIdiGJu3c",
+        "uploaded_at": "2026-12-29T09:39:56+05:30"
       }
     }
   }
