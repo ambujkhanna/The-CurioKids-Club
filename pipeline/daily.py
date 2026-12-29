@@ -219,7 +219,7 @@ def remake_thumb(eid, epf, lang="en"):
         [sys.executable, os.path.join(PIPE, "episode_engine.py"), "x"],
         {
             "EPISODE": epf,
-            "BG": "kids",
+            "BG": os.environ.get("BG", "kids"),
             "DOODLE": "chars",
             "FORMAT": "long" if LONG else "short",
             "THUMB_ONLY": "1",
