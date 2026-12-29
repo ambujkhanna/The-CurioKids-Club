@@ -571,7 +571,7 @@ def main():
         import shutil; shutil.rmtree(frames, ignore_errors=True)
         if os.path.exists(THUMB): os.remove(THUMB)  # never upload an older video's thumbnail
         sh([sys.executable, os.path.join(PIPE, "tts.py")], {"EPISODE": epf, **VOICE_ENV, "TTS_LANG": "hi" if HI else "es" if ES else "en", **voice_env})
-        sh([sys.executable, os.path.join(PIPE, "episode_engine.py"), frames], {"EPISODE": epf, "BG": "kids", "DOODLE": "chars", "FORMAT": "long" if LONG else "short", "THUMB_LANG": "hi" if HI else "es" if ES else "en"}, cwd=PIPE)
+        sh([sys.executable, os.path.join(PIPE, "episode_engine.py"), frames], {"EPISODE": epf, "BG": os.environ.get("BG", "kids"), "DOODLE": "chars", "FORMAT": "long" if LONG else "short", "THUMB_LANG": "hi" if HI else "es" if ES else "en"}, cwd=PIPE)
         sh([sys.executable, os.path.join(PIPE, "finish.py"), frames, "24", mp4], {"EPISODE": epf, "FORMAT": "long" if LONG else "short"})
     render({})
     if not HI and not ES and json.load(open(os.path.join(PIPE, "build", "timing.json"))).get("engine") == "chatterbox" and \
