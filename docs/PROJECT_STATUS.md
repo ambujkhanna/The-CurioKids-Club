@@ -131,3 +131,10 @@
 - Updated EP113 narration to explain the magnet → electric current → light process and authored a 3-stage flow board so the viewer sees the physical process rather than another static icon/title card.
 - Enabled the existing topic-aware `sunrise` visual-layer palette for the EP113 preview, adding a clearly differentiated warm gradient environment behind the board while retaining the channel's characters and existing renderer.
 - Code/test/workflow changes are on PR #72 branch; exact-head CI and new render pending. The current earlier render run 52578833988 is superseded by the new commits and should not be treated as acceptance evidence.
+
+
+## 2026-12-30T00:31:00+05:30 — CurioKids latest render queued with final visual settings
+
+- Confirmed the EP113 render step itself must receive `CURIO_VISUAL_STYLE=sunrise`; added the missing environment variable to the actual render step (not merely the workflow path filter).
+- Latest exact-head preview run: [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663), commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. It supersedes earlier run 52580338996. Latest validation workflows are also running on the same commit.
+- Expected output now includes the three pinned inventor portraits, the cue-driven magnet→current→light flow, sunrise backdrop and width-safe board text. Do not accept until MP4 and image-download logs confirm these are visible.
