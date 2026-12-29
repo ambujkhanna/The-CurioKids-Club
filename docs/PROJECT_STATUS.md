@@ -88,3 +88,10 @@
 - Compared the AInation #68 renderer files with CurioKids main. The repositories have materially different renderer/TTS implementations and child-specific styling; AInation's background/voice/renderer patches are not safe to copy wholesale. CurioKids #68 already contains its own storyboard audit and sampled-frame/OCR QC implementation; #72 adds the latest EP113 pilot, child-safe CTA renderer guard and an isolated render-only Kokoro preview.
 - Added a workflow-file refresh marker on PR #72 branch; commit `effaf2b545d2953fd45496ba47ef14ca3cb6d0e4`. The only available run, 51830636211, is still tied to earlier head `ca395bf507733474abe3a5c69870cef6eaa7af5c`; its success/artifact do not validate the new head. A fresh dispatch/sync run is still required.
 - No CurioKids renderer parity code was copied from AInation, because the differences are channel-specific and require a compatibility-tested port. No merge, upload, schedule or publishing action performed.
+
+
+## 2026-12-29T23:40:00+05:30 — manual CurioKids preview dispatch enabled
+
+- Added a `workflow_dispatch` entry to `.github/workflows/curiokids-growth-pilot-preview.yml` on PR #72 branch, with an explicit render-only confirmation input. Commit: `992041a678176d2877fc2b1d013d562c394b8ffa`.
+- The GitHub connector available in this session has no workflow-dispatch mutation action, so it cannot start this manual run. The workflow is ready to be dispatched from the Actions UI on branch `feat/curiokids-watchtime-script-audit-20261225`; select the confirmation input. Existing run 51830636211 is for the earlier head and is not accepted as validation of the updated branch.
+- No merge or publishing action performed.
