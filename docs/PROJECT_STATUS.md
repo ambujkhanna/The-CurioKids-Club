@@ -107,3 +107,13 @@
 - Required next work, in order: (1) implement robust text wrapping/fit and a conservative title/caption safe area, with long-string and phone-frame regression fixtures; (2) connect pinned inventor portraits to the exact render path and validate download, attribution/licence, presence and legibility in MP4 frames; (3) deliver a visibly differentiated, child-appropriate visual treatment with purposeful scene changes, process-led motion, improved 3D depth/lighting/backgrounds and character/graphic composition; (4) produce before/after samples against a published baseline using the same topic/script where possible; (5) rerender, run automated QC plus full timeline/contact-sheet and manual phone-size review.
 - PR #72 and PR #68 remain draft/unmerged. No upload, schedule, publishing or production-default change. Keep visual acceptance blocked until the owner can verify all three findings are fixed.
 - Task-list correction: PR #54 was merged on 2026-12-24 (merge commit `430e0090688eb30bdb9597652f8623aebc7e857c`); older TODO text describing it as open/unmerged is stale. The AI Production Enhancement WP0.1/WP0.2/WP0.5 work packages remain separate planning tasks and are not substitutes for these immediate render defects.
+
+
+## 2026-12-29T23:30:00+05:30 — CurioKids visual acceptance fixes in progress
+
+- Extended the existing PR #72 feature branch `feat/curiokids-watchtime-script-audit-20261225` with a structured `PHOTO:` directive in `pipeline/script2episode.py`. It validates a pinned image URL and cue, then preserves the photo board in the generated custom episode instead of reducing the line to an emoji board.
+- Added pinned Franklin, Volta and Faraday portrait metadata to `scripts/growth-pilot-ep113-electricity.txt`. The normal render path already calls `stock.prefetch()`; `STOCK=off` still permits explicit pinned portraits and does not enable general stock search.
+- Added font-independent `pipeline/text_fit.py` wrapping, integrated it into the board renderer, and added tests for long phrases and unbroken long tokens.
+- Expanded the EP113 preview and visual-scene workflow path filters so changes to the conversion/render/text-fit code trigger validation and a fresh preview.
+- New code commits are on the PR #72 feature branch; CI and fresh MP4 evidence are pending. Do not mark fixes complete until the exact-head workflows pass and the new artifact visibly contains all three portraits and safe text margins.
+- AInation PR #35 remains a separate acceptance track: 16:9 caption render, RAG overlap/clipping, narration-driven animation and true Remotion-vs-Python comparison remain pending. No merge or publish.
