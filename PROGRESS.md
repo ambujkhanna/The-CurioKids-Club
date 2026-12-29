@@ -651,3 +651,8 @@ Implemented on the PR #72 feature branch: structured PHOTO directive with pin/cu
 ## 2026-12-29T23:53:00+05:30 — CurioKids code validation
 
 PR #72 head `a932c5d295fb9c1935a528d412122cba8d25223c` passes all five code/validation workflows. Fresh EP113 render-only preview run 52578833988 is in progress; output inspection remains required before claiming portraits or text layout fixed.
+
+
+## 2026-12-30T00:08:00+05:30 — EP113 process-led visual upgrade
+
+PR #72 branch now supports cue-validated structured scene directives. The electricity script includes an animated 3-step magnet/current/light flow board, and the preview enables the existing topic-aware sunrise palette. Exact-head tests and a new render are pending. Previous render run 52578833988 predates these additions and is superseded.
