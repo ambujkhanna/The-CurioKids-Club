@@ -73,6 +73,7 @@ jobs:
           SUBS_TRACKS: "2"
           CAM_STYLE: steady
           BOARD_BRIDGE: "on"
+          CURIO_VISUAL_STYLE: sunrise
           PYTHONUNBUFFERED: "1"
         run: python pipeline/daily.py --dry-run --script "$SCRIPT_IN"
 
