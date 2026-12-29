@@ -656,3 +656,8 @@ PR #72 head `a932c5d295fb9c1935a528d412122cba8d25223c` passes all five code/vali
 ## 2026-12-30T00:08:00+05:30 — EP113 process-led visual upgrade
 
 PR #72 branch now supports cue-validated structured scene directives. The electricity script includes an animated 3-step magnet/current/light flow board, and the preview enables the existing topic-aware sunrise palette. Exact-head tests and a new render are pending. Previous render run 52578833988 predates these additions and is superseded.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest CurioKids progress checkpoint stamped `2026-12-30T00:08+05:30` was dated one day too late. Its content remains valid; the correct local timestamp is approximately 2026-12-29T23:39+05:30.
