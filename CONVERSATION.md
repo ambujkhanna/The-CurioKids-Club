@@ -337,3 +337,8 @@ Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 te
 - Technical diagnosis: the preview renders `scripts/growth-pilot-ep113-electricity.txt` via `script2episode.py`; that route builds board scenes from emoji/short text hints and does not import the pinned Franklin/Volta/Faraday photo-board metadata from the merged EP113 catalogue JSON. The text/OCR QC samples sparsely and explicitly does not certify clipping or aesthetics.
 - Next sequence: (1) robust safe-area text fit/wrapping and tests; (2) connect pinned inventor portraits to the preview route and verify visible output/provenance; (3) meaningful CurioKids-specific visual redesign and process animation; (4) same-topic before/after baseline comparison; (5) rerender and full human review including phone-size and narration sync.
 - PR #72 and PR #68 remain draft/unmerged. No publish/schedule/default changes. PR #54 was merged 2026-12-24; older TODO status is stale.
+
+
+## 2026-12-29T23:30:00+05:30 — owner asked to complete remaining visual tasks
+
+Execution has started on CurioKids EP113 and AInation PR #35. CurioKids code changes on PR #72 branch preserve pinned portrait boards from the text-script path and wrap long board text within measured safe widths. Regression tests and workflow triggers were added. Next gates are exact-head CI, fresh preview artifact inspection, and substantive before/after visual comparison. AInation still requires 16:9 render review, RAG layout/animation improvements and a true Remotion render comparison. Keep PRs draft/unmerged and do not publish or change production defaults.
