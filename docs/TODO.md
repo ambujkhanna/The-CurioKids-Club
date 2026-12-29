@@ -293,3 +293,14 @@ All items remain unaccepted until their render evidence is reviewed. No merge, p
 - [ ] EP113 render-only run 52578833988 and artifact review pending; confirm pinned portrait fetch and rendered visibility.
 - [ ] Phone-size safe-area and full-timeline visual review pending.
 - [ ] Substantial before/after visual comparison pending.
+
+
+## 2026-12-30T00:08:00+05:30 — CurioKids EP113 visual differentiation update
+
+- [x] Add structured cue-validated process-scene directive to the script converter.
+- [x] Add a narrated magnet → current → light flow scene to EP113.
+- [x] Enable topic-aware sunrise environment for the EP113 render-only pilot.
+- [ ] Pass exact-head converter/scene/visual tests.
+- [ ] Verify all three inventor portraits download and render in the fresh MP4.
+- [ ] Review phone-size safe margins and whether the visual treatment is noticeably stronger than the old videos.
+- [ ] Compare before/after samples and record the evidence.
