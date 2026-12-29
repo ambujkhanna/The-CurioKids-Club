@@ -4,7 +4,6 @@ DESCRIPTION: Who discovered electricity? Learn what electricity is, where people
 HASHTAGS: #Electricity #ScienceForKids #FunFacts
 TAGS: who discovered electricity, what is electricity for kids, how does electricity work, electricity explained for kids, science for children
 TITLE_BOARD: ⚡ Lightning -> 💡 Electricity
-BACKDROP: science_lab
 ---
 LEO: Mia, who discovered electricity?
 MIA: No one person invented it. Electricity is a kind of energy found in nature, like lightning. | ⚡ Nature's energy
