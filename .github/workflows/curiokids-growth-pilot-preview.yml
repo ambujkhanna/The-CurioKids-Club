@@ -91,3 +91,5 @@ jobs:
             out/pasted-*.txt
           retention-days: 7
           if-no-files-found: ignore
+
+# Re-run marker: 2026-12-29 — refresh preview against the latest reviewed PR head.
