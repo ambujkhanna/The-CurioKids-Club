@@ -138,3 +138,8 @@
 - Confirmed the EP113 render step itself must receive `CURIO_VISUAL_STYLE=sunrise`; added the missing environment variable to the actual render step (not merely the workflow path filter).
 - Latest exact-head preview run: [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663), commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. It supersedes earlier run 52580338996. Latest validation workflows are also running on the same commit.
 - Expected output now includes the three pinned inventor portraits, the cue-driven magnet→current→light flow, sunrise backdrop and width-safe board text. Do not accept until MP4 and image-download logs confirm these are visible.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest checkpoints appended during this session that were stamped `2026-12-30T00:xx+05:30` were entered with an incorrect local-date rollover. The actual local date/time for those updates was still 2026-12-29 (approximately 23:39 +05:30). Their content remains valid; this correction supersedes the displayed timestamp values for those entries.
