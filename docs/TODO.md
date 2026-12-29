@@ -327,3 +327,9 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 ## 2026-12-29T23:44:00+05:30 — baseline episode review package
 
 The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP027, EP050, EP066, EP070) are still awaiting the owner's manual review. Their prior artifacts came from run 51779035232 and expire 2027-01-01 UTC. After the EP113 visual fixes are validated, rerender these same five episodes on the updated text-fit renderer and include them in the same final review package, rather than asking for a separate review now.
+
+
+## 2026-12-29T23:47:00+05:30 — EP113 render completed; QC finishing
+
+- Latest render-only run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) successfully completed the MP4 render and growth-script audit on head `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. The sampled-frame/OCR QC step is still running; artifact upload follows it.
+- The rendered output includes the new PHOTO/SCENE route and the sunrise palette in the render-step environment. Final visual acceptance still requires reviewing the completed artifact, not merely the render exit code.
