@@ -17,7 +17,7 @@ LEO: How do magnets help make electricity?
 MIA: Michael Faraday showed that changing magnetic fields can produce electric current. Here is his portrait. | 🧲 Moving magnets
 PHOTO: {"type":"photo","query":"Michael Faraday historical portrait","caption":"Michael Faraday","cue":"Michael","source":"openverse","icon":"⚡","pin":{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Faraday.png","title":"Michael Faraday portrait","source":"Wikimedia Commons","creator":"John Watkins; Wellcome Collection","licence":"CC BY 4.0","landing":"https://commons.wikimedia.org/wiki/File:Michael_Faraday.png","credit":"Wellcome Collection / CC BY 4.0"}}
 MIA: When a magnet moves near a coil of wire, it can make electric current. A generator uses this idea to power a light. | ⚙️ How generators work
-SCENE: {"type":"flow","title":"HOW A GENERATOR MAKES ELECTRICITY","items":[{"label":"Move a magnet","icon":"🧲","cue":"magnet"},{"label":"Create current","icon":"⚡","cue":"current"},{"label":"Power a light","icon":"💡","cue":"light"}],"packet":"⚡"}
+SCENE: {"type":"flow","title":"HOW A GENERATOR MAKES ELECTRICITY","items":[{"label":"Move a magnet","icon":"🧲","cue":"magnet"},{"label":"Create current","icon":"⚡","cue":"current"},{"label":"Power a light","icon":"💡","cue":"generator"}],"packet":"⚡"}
 LEO: How does electricity help us today?
 MIA: It powers lights, computers and hospital machines when it is used safely. | 💡 Everyday uses
 LEO: So who discovered electricity?
