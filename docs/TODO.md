@@ -245,3 +245,21 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, discov
 - The corrected Made-for-Kids regression suite is included in the passing Growth and episode/queue test runs. Earlier failures at commits `d96a60a` and `d64e6a0` were the test's AST matcher, now corrected.
 - Fresh render-only preview run 51830636211 is queued with no job started yet. An earlier preview run 51830243424 is still in its render step and has not reached audit/QC/artifact upload. The previous successful artifact is a good visual spot-check for the default bar style, but it predates the final legacy-card guard.
 - Keep PR #72 draft/unmerged until the latest-head preview finishes, QC passes, artifact is reviewed, and the owner completes editorial/audio-sync review. No merge, upload, schedule or publish action.
+
+
+## 2026-12-29T23:07:00+05:30 — owner visual review: EP113 preview rejected for visual acceptance
+
+Run evidence: [52573579004](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52573579004) and [52573759053 / render-preview job 162676114292](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52573759053/job/162676114292). Latest head: `992041a678176d2877fc2b1d013d562c394b8ffa`; artifact: [18169085115](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52573759053/artifacts/18169085115).
+
+**Owner findings — all remain open/blocking:**
+- [ ] Long text must wrap/fit inside a defined safe area; no touching edges or clipping. Add long-title, long-caption and multi-line phone-frame regression cases.
+- [ ] Show the actual pinned inventor photographs for Benjamin Franklin, Alessandro Volta and Michael Faraday. The current growth-pilot script path rebuilds an episode from emoji/label hints and does not consume the portrait boards already present in the merged catalogue EP113 JSON. Wire the pinned images into this path or render the catalogue episode; verify licence/source credits and visible MP4 frames.
+- [ ] Make the visual upgrade unmistakable versus older published videos. Improve purposeful 3D scene composition, lighting/depth/shadows, background detail, meaningful process animation, camera/shot variation and transitions while preserving Leo/Mia and the CurioKids identity.
+- [ ] Prepare before/after samples against an older published baseline; compare on a phone-sized frame and document concrete differences.
+- [ ] Rerender and perform full timeline/contact-sheet, phone-size, factual/editorial and narration-sync review. Owner re-review required.
+
+**Important QC limitation:** run 52573759053 passed its workflow and OCR sampled checks (0 edge boxes), but samples are every 2 seconds and OCR every 8 seconds at 1% safe margin. The QC report explicitly excludes text-clipping verification, aesthetics, topic relevance, factual accuracy and narration synchronization. Green CI is not visual acceptance.
+
+**Implementation order:** safe text layout → portrait asset wiring → substantive visual redesign → same-topic before/after render → automated + human review. Keep PR #72 and PR #68 draft/unmerged; no publishing, scheduling or production-default changes.
+
+**Correction to older task note:** PR #54 is merged (2026-12-24; merge commit `430e0090688eb30bdb9597652f8623aebc7e857c`), so the older section F wording that says it remains open/unmerged is stale. Its pinned EP113 portrait metadata is in the merged catalogue entry, but the custom growth-pilot render path is not using it.
