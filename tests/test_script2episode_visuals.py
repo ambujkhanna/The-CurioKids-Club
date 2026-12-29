@@ -42,6 +42,8 @@ MIA: A magnet moves near a coil and creates current. A generator uses that curre
 SCENE: {"type":"flow","title":"HOW A GENERATOR WORKS","items":[{"label":"Move a magnet","icon":"🧲","cue":"magnet"},{"label":"Create current","icon":"⚡","cue":"current"},{"label":"Power a light","icon":"💡","cue":"generator"}],"packet":"⚡"}
 LEO: Where do we use electricity?
 MIA: We use it for lights, computers and helpful machines.
+LEO: Can a battery store electricity?
+MIA: Yes. A battery can supply current when it is connected in a safe circuit.
 LEO: Is electricity always safe?
 MIA: No. Never touch outlets or loose wires.
 MIA: Ask a grown-up to subscribe to The CurioKids Club for more science!
