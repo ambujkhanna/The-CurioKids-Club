@@ -74,3 +74,10 @@
 - Owner's latest manual acceptance applies to the five AInation baseline episodes only; CurioKids baseline and growth/discovery editorial gates remain independently tracked.
 - Pilot implementation/validation is in progress. No production workflow, renderer, publishing schedule, queue, credentials or channel settings changed. No local installation required.
 - Intended pilot boundary: manual dispatch against explicitly selected existing video artifacts, technical/visual/audio/subtitle inspection and report artifacts only; no media modification or upload/publishing.
+
+
+## 2026-12-29T22:00:00+05:30 — CurioKids baseline outputs ready for owner review
+
+- Latest consolidated baseline render run for PR #68: 51779035232, on head `5839e63b35d6ce35851c3cbf77ca41a25e3a8ba8`. All five associated CI workflows passed: baseline preview, Growth engine tests, Visual scene engine checks, episode/queue validation and language badge checks.
+- Five episode artifacts are available: EP012 artifact 17846796310; EP027 artifact 17846522800; EP050 artifact 17846921279; EP066 artifact 17846662154; EP070 artifact 17847570050. GitHub artifact retention expires 2027-01-01 (UTC); owner was provided direct download links for manual review.
+- This confirms successful render/CI and artifact availability only. CurioKids visual/editorial acceptance, full playback and narration/audio-sync review remain pending owner review. PR #68 remains draft/unmerged; no upload, scheduling or publishing action.
