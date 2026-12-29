@@ -6,6 +6,9 @@ on:
       - "scripts/growth-pilot-ep113-electricity.txt"
       - "pipeline/growth_script_audit.py"
       - "pipeline/cta.py"
+      - "pipeline/script2episode.py"
+      - "pipeline/stock.py"
+      - "tests/test_script2episode_visuals.py"
       - "tests/test_cta_kids_safety.py"
       - ".github/workflows/curiokids-growth-pilot-preview.yml"
   workflow_dispatch:
