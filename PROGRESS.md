@@ -674,3 +674,11 @@ The latest CurioKids progress checkpoint stamped `2026-12-30T00:08+05:30` was da
 - Downloaded and inspected the completed artifact from run 52581465663. Video: 74.125s, 1080×1920, 24fps, H.264/AAC. The three inventor portrait boards are visible; the magnet→current→light flow board progresses across all three stages. Growth-script audit passed advisory screening. OCR sampled 10 points and found zero text boxes inside the 1% edge warning margin; report explicitly does not prove clipping-free layout.
 - Manual contact-sheet inspection found two remaining visual issues: the title-card word "ELECTRICITY" is broken with an orphan final letter at the 46px minimum, and the playroom environment still resembles the old channel look too closely. The title-board labels now shrink further to 28px to keep the word intact, with a regression test. A topic-specific electricity science-lab backdrop has been added, including a cool daylight window, glassware, copper induction coil, horseshoe magnet, battery, glowing bulb, glossy bench, soft contact shadows and floor reflections.
 - The renderer now accepts a render-only `BG` override through `daily.py`; the EP113 workflow sets `BG=science_lab` plus the sunrise board palette. A fresh render is required to validate these changes before final review.
+
+
+## 2026-12-29T23:52:00+05:30 — second EP113 visual pass queued
+
+- Fixed the title-board orphan-letter issue by allowing title labels to shrink to 28px before wrapping; added a regression test for "ELECTRICITY" staying intact.
+- Added the electricity-specific science-lab background and wired the render-only `BG=science_lab` override through both thumbnail and final render subprocesses. The workflow now sets `BG=science_lab` and retains the sunrise board palette.
+- Tightened OCR edge-proximity screening to every 2 seconds with a 3% safe margin and a post-check that fails if text boxes enter that margin. This is stricter edge screening, not a substitute for visual review.
+- Latest changes are on PR #72; a new exact-head render and scene tests have been triggered. The prior artifact from run 52581465663 is retained as the pre-science-lab reference only.
