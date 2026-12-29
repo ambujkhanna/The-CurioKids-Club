@@ -378,3 +378,8 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - Manual inspection of the first science-lab attempt showed the generated-art background took precedence over the code backdrop, so the output still displayed the old playroom. Moved the `SCIENCE_LAB` branch ahead of the art-background branch and explicitly set `ART=off` for this render-only pilot. Pinned PHOTO assets remain handled by the stock-photo path.
 - The same inspection found the flow scene displayed only two of its three stages before the dialogue line ended. Changed the final stage cue from the last word `light` to the earlier, narration-accurate `generator` and added a parser regression test asserting all three items/cues survive.
 - The title label now requires a single line (font may shrink to 28px), preventing the orphan "Y" seen in the earlier render. Fresh preview run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) is running on commit `b751baa1e5a1c17ea2f3497c2dce7ea5f882c852`; visual-scene and growth tests passed on that head.
+
+
+## 2026-12-30T00:30:00+05:30 — flow-scene regression fixture corrected
+
+- The new three-stage flow parser test initially failed only because its fixture had 7 dialogue lines; the repository's script validator correctly requires 9–16. Added two natural dialogue lines to the test fixture (no production script change). The production render run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) continues on the preceding code head; the updated test is being revalidated separately.
