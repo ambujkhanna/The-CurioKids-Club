@@ -66,3 +66,11 @@
 - Media container is 1080x1920 H.264 at 24 fps with AAC stereo 48 kHz. This confirms format/stream presence only, not spoken-word quality or phrase-level synchronization.
 - Remaining acceptance blocker: full human listen-through and phrase-level narration/caption/scene synchronization. No trustworthy local speech-recognition/transcription engine is available in this runtime, and no audio was sent to an external transcription service. Do not mark audio/editorial acceptance complete.
 - PR #72 remains open/draft/unmerged. No upload, scheduling or publishing action.
+
+
+## 2026-12-29T21:10:00+05:30 — FFmpeg Skill QA pilot kickoff
+
+- Created separate branch `feat/ffmpeg-skill-qa-pilot-20261229` from current `main` for evaluating the FFmpeg Skill as a read-only GitHub Actions QA layer.
+- Owner's latest manual acceptance applies to the five AInation baseline episodes only; CurioKids baseline and growth/discovery editorial gates remain independently tracked.
+- Pilot implementation/validation is in progress. No production workflow, renderer, publishing schedule, queue, credentials or channel settings changed. No local installation required.
+- Intended pilot boundary: manual dispatch against explicitly selected existing video artifacts, technical/visual/audio/subtitle inspection and report artifacts only; no media modification or upload/publishing.
