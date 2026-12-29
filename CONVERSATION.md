@@ -328,3 +328,12 @@ Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 te
 - Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
 - Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
 - No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-29T23:07:00+05:30 — latest owner review and handoff
+
+- Owner reviewed the CurioKids EP113 preview links for runs 52573579004 and 52573759053 (job 162676114292). Latest render head is `992041a678176d2877fc2b1d013d562c394b8ffa`; artifact 18169085115 is available until 2027-01-05 UTC.
+- Owner feedback: long text touches/cuts off at screen edges, inventor photographs are missing, and the video does not look meaningfully different from older channel videos. Treat these as acceptance blockers despite the green render/QC result.
+- Technical diagnosis: the preview renders `scripts/growth-pilot-ep113-electricity.txt` via `script2episode.py`; that route builds board scenes from emoji/short text hints and does not import the pinned Franklin/Volta/Faraday photo-board metadata from the merged EP113 catalogue JSON. The text/OCR QC samples sparsely and explicitly does not certify clipping or aesthetics.
+- Next sequence: (1) robust safe-area text fit/wrapping and tests; (2) connect pinned inventor portraits to the preview route and verify visible output/provenance; (3) meaningful CurioKids-specific visual redesign and process animation; (4) same-topic before/after baseline comparison; (5) rerender and full human review including phone-size and narration sync.
+- PR #72 and PR #68 remain draft/unmerged. No publish/schedule/default changes. PR #54 was merged 2026-12-24; older TODO status is stale.
