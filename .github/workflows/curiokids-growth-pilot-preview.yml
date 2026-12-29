@@ -9,6 +9,7 @@ on:
       - "pipeline/script2episode.py"
       - "pipeline/stock.py"
       - "pipeline/episode_engine.py"
+      - "pipeline/bg_line.py"
       - "pipeline/visual_layers.py"
       - "pipeline/text_fit.py"
       - "tests/test_visual_text_fit.py"
@@ -74,6 +75,7 @@ jobs:
           CAM_STYLE: steady
           BOARD_BRIDGE: "on"
           CURIO_VISUAL_STYLE: sunrise
+          BG: science_lab
           PYTHONUNBUFFERED: "1"
         run: python pipeline/daily.py --dry-run --script "$SCRIPT_IN"
 
