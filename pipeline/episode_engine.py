@@ -198,39 +198,33 @@ def cue_t(i, item, default):
     return default
 
 
-def big_text(c, s, x, y, size, color, maxw, tf=FONT_XB, min_size=46, lines=2, outline=None):
-    """Fit text in maxw: shrink a little, then wrap to 2 lines, then shrink more. Centred on (x, y)."""
-    words = s.split()
+def big_text(c, s, x, y, size, color, maxw, tf=FONT_XB, min_size=46, lines=3, outline=None):
+    """Draw centred, width-safe text; wrap all content before it can touch the board edge."""
     import deva
-    class _F:  # measure Hindi with HarfBuzz, everything else with skia
-        def __init__(self, sz): self.sz = sz; self.f = skia.Font(tf, sz)
-        def measureText(self, t): return deva.measure(t, self.sz) if deva.has(t) else self.f.measureText(t)
-    for sz in range(size, min_size - 1, -2):
-        f = _F(sz)
-        if f.measureText(s) <= maxw:
-            rows = [s]; break
-        if lines >= 2 and len(words) > 1 and sz <= size * 0.9:
-            best = min(range(1, len(words)), key=lambda k: max(f.measureText(" ".join(words[:k])), f.measureText(" ".join(words[k:]))))
-            rows = [" ".join(words[:best]), " ".join(words[best:])]
-            if max(f.measureText(r) for r in rows) <= maxw: break
-    else:  # still too wide at min_size: keep shrinking until it fits - text must never leave the board
-        sz = min_size; f = _F(sz); rows = [s]
-        if lines >= 2 and len(words) > 1:
-            best = min(range(1, len(words)), key=lambda k: max(f.measureText(" ".join(words[:k])), f.measureText(" ".join(words[k:]))))
-            rows = [" ".join(words[:best]), " ".join(words[best:])]
-        while max(f.measureText(r) for r in rows) > maxw and sz > 18:
-            sz -= 2; f = _F(sz)
-    lh = sz * 1.08; y0 = y - lh * (len(rows) - 1) / 2
-    for r_ in rows:
-        if outline and deva.has(r_):
-            p = skia.Paint(AntiAlias=True, Color=K.hexc(outline)); p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(sz * 0.16)
-            p.setStrokeJoin(skia.Paint.kRound_Join); deva.draw(c, r_, x, y0, sz, p)
+    from text_fit import wrap_fit
+
+    def measure(value, font_size):
+        return deva.measure(value, font_size) if deva.has(value) else skia.Font(tf, font_size).measureText(value)
+
+    size, rows = wrap_fit(s, measure, maxw, size, min_size=min_size, max_lines=max(2, lines))
+    line_height = size * 1.08
+    y0 = y - line_height * (len(rows) - 1) / 2
+    for row in rows:
+        if outline and deva.has(row):
+            paint = skia.Paint(AntiAlias=True, Color=K.hexc(outline))
+            paint.setStyle(skia.Paint.kStroke_Style)
+            paint.setStrokeWidth(size * 0.16)
+            paint.setStrokeJoin(skia.Paint.kRound_Join)
+            deva.draw(c, row, x, y0, size, paint)
         elif outline:
-            p = skia.Paint(AntiAlias=True, Color=K.hexc(outline)); p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(sz * 0.16)
-            p.setStrokeJoin(skia.Paint.kRound_Join)
-            w_ = f.measureText(r_); c.drawString(r_, x - w_ / 2, y0 + sz * 0.36, f.f, p)
-        text(c, r_, x, y0, sz, color, tf)
-        y0 += lh
+            paint = skia.Paint(AntiAlias=True, Color=K.hexc(outline))
+            paint.setStyle(skia.Paint.kStroke_Style)
+            paint.setStrokeWidth(size * 0.16)
+            paint.setStrokeJoin(skia.Paint.kRound_Join)
+            width = measure(row, size)
+            c.drawString(row, x - width / 2, y0 + size * 0.36, skia.Font(tf, size), paint)
+        text(c, row, x, y0, size, color, tf)
+        y0 += line_height
 
 
 def pill(c, x, y, label, col, size=46):
