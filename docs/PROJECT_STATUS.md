@@ -123,3 +123,11 @@
 
 - Exact PR #72 head `a932c5d295fb9c1935a528d412122cba8d25223c` now passes Growth engine tests (run 52578833949), visual-scene/text-fit checks (52578833851), visual planner checks (52578834012), episode/queue validation (52578833920), and language badge checks (52578833831).
 - Fresh EP113 preview run 52578833988 is rendering from that exact head. Its artifact and logs must confirm pinned Franklin/Volta/Faraday images download and appear before the portrait fix is accepted. Human phone-size review and substantial visual-difference review remain open.
+
+
+## 2026-12-30T00:08:00+05:30 — CurioKids visual differentiation expanded
+
+- Added structured `SCENE:` JSON directives to the growth-script converter for supported cue-driven process scenes (flow/transform/lifecycle/water-cycle/plant-growth), with validation that each scene cue is actually spoken in the preceding dialogue line.
+- Updated EP113 narration to explain the magnet → electric current → light process and authored a 3-stage flow board so the viewer sees the physical process rather than another static icon/title card.
+- Enabled the existing topic-aware `sunrise` visual-layer palette for the EP113 preview, adding a clearly differentiated warm gradient environment behind the board while retaining the channel's characters and existing renderer.
+- Code/test/workflow changes are on PR #72 branch; exact-head CI and new render pending. The current earlier render run 52578833988 is superseded by the new commits and should not be treated as acceptance evidence.
