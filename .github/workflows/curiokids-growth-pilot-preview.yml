@@ -92,8 +92,21 @@ jobs:
             exit 1
           fi
           for video in "${videos[@]}"; do
-            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --ocr-interval 8 --safe-margin 0.01 --json-out "$video.visual-qc.json"
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --ocr-interval 2 --safe-margin 0.03 --json-out "$video.visual-qc.json"
           done
+          python - <<'PY'
+          import glob, json, sys
+          failed = False
+          for path in glob.glob("out/*.visual-qc.json"):
+              report = json.load(open(path, encoding="utf-8"))
+              edges = sum(sample.get("edge_text_box_count", 0) for sample in report.get("ocr_samples", []))
+              print(f"{path}: OCR edge-proximity boxes at 3% margin = {edges}")
+              if edges:
+                  failed = True
+          if failed:
+              print("::error::Text was detected inside the 3% safe-edge margin.")
+              sys.exit(1)
+          PY
 
       - name: Upload render-only pilot artifact
         if: always()
