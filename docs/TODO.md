@@ -304,3 +304,10 @@ All items remain unaccepted until their render evidence is reviewed. No merge, p
 - [ ] Verify all three inventor portraits download and render in the fresh MP4.
 - [ ] Review phone-size safe margins and whether the visual treatment is noticeably stronger than the old videos.
 - [ ] Compare before/after samples and record the evidence.
+
+
+## 2026-12-30T00:31:00+05:30 — final CurioKids render settings
+
+- [x] Ensure `CURIO_VISUAL_STYLE=sunrise` is set in the actual render step.
+- [ ] Latest preview run 52581465663 (commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`) must finish; verify photo download/render logs and output artifact.
+- [ ] Confirm text safe margins, photo legibility and process animation from the final MP4.
