@@ -389,3 +389,9 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - The flow-scene fixture now meets the script validator's 9-line minimum; the new three-stage flow regression test passes. Growth engine tests, visual scene engine checks, automatic visual planner checks, and episode/queue validation all passed on head `8f209c9b9c1ca63e42fdacca23433d3b0a85c5e7`.
 - The authoritative EP113 preview run [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is now in progress with: science-lab branch prioritized ahead of generated art, `ART=off`, `BG=science_lab`, one-line title label fit, and generator cue for the third flow stage. Do not use artifacts from the superseded science-lab attempt as final.
+
+
+## 2026-12-30T00:38:00+05:30 — science-lab runtime constant and render override fixed
+
+- The next exact-head render exposed a runtime NameError: `SCIENCE_LAB` was referenced before its module constant was defined, and `daily.py` still hard-coded `BG=kids` in the final episode-engine subprocess (the thumbnail subprocess had already been updated). Both are corrected: `BG_MODE` now defines `SCIENCE_LAB`/KIDS consistently, and the final render subprocess receives the workflow's `BG=science_lab` override.
+- New exact-head render [52589468246](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589468246) is queued on commit `3c65f0bb4e3151ef2e75ee02c4decaca622f63ce`. Prior failed attempt [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is superseded; no artifact was produced.
