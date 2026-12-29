@@ -646,3 +646,8 @@
 ## 2026-12-29T23:30:00+05:30 — CurioKids EP113 implementation checkpoint
 
 Implemented on the PR #72 feature branch: structured PHOTO directive with pin/cue validation; Franklin, Volta and Faraday portrait metadata in the pilot script; width-bounded board text wrapping; unit tests; preview workflow path-filter updates. The normal dry-run pipeline prefetches pinned photos even with general STOCK search disabled. Exact-head CI and render evidence are pending. AInation #35 remains open for its separate 16:9, RAG layout, process-animation and actual Remotion comparison gates. No PR merge or publishing.
+
+
+## 2026-12-29T23:53:00+05:30 — CurioKids code validation
+
+PR #72 head `a932c5d295fb9c1935a528d412122cba8d25223c` passes all five code/validation workflows. Fresh EP113 render-only preview run 52578833988 is in progress; output inspection remains required before claiming portraits or text layout fixed.
