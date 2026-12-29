@@ -372,3 +372,9 @@ Owner asked to complete the remaining video-content tasks and review all outputs
 - Manual inspection of the first science-lab attempt showed the generated-art background took precedence over the code backdrop, so the output still displayed the old playroom. Moved the `SCIENCE_LAB` branch ahead of the art-background branch and explicitly set `ART=off` for this render-only pilot. Pinned PHOTO assets remain handled by the stock-photo path.
 - The same inspection found the flow scene displayed only two of its three stages before the dialogue line ended. Changed the final stage cue from the last word `light` to the earlier, narration-accurate `generator` and added a parser regression test asserting all three items/cues survive.
 - The title label now requires a single line (font may shrink to 28px), preventing the orphan "Y" seen in the earlier render. Fresh preview run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) is running on commit `b751baa1e5a1c17ea2f3497c2dce7ea5f882c852`; visual-scene and growth tests passed on that head.
+
+
+## 2026-12-30T00:34:00+05:30 — final EP113 candidate rerun and tests
+
+- The flow-scene fixture now meets the script validator's 9-line minimum; the new three-stage flow regression test passes. Growth engine tests, visual scene engine checks, automatic visual planner checks, and episode/queue validation all passed on head `8f209c9b9c1ca63e42fdacca23433d3b0a85c5e7`.
+- The authoritative EP113 preview run [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is now in progress with: science-lab branch prioritized ahead of generated art, `ART=off`, `BG=science_lab`, one-line title label fit, and generator cue for the third flow stage. Do not use artifacts from the superseded science-lab attempt as final.
