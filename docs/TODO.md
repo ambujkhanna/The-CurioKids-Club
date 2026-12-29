@@ -322,3 +322,8 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 
 - [x] Confirm logs from superseded run 52578833988 show Franklin and Volta pinned photos downloaded, and Faraday downloaded successfully after an HTTP 429 retry.
 - [ ] Confirm all three portraits are visible and legible in the completed latest artifact; the earlier run was canceled before upload.
+
+
+## 2026-12-29T23:44:00+05:30 — baseline episode review package
+
+The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP027, EP050, EP066, EP070) are still awaiting the owner's manual review. Their prior artifacts came from run 51779035232 and expire 2027-01-01 UTC. After the EP113 visual fixes are validated, rerender these same five episodes on the updated text-fit renderer and include them in the same final review package, rather than asking for a separate review now.
