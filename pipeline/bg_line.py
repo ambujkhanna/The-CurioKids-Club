@@ -219,7 +219,7 @@ def _science_lab(c, t):
     glass = P("#D8F2FF")
     glass.setShader(skia.GradientShader.MakeLinear([skia.Point(45, 830), skia.Point(250, 1180)],
         [hexc("#A9DDF5"), hexc("#F5FCFF"), hexc("#9CC7E1")], None, skia.TileMode.kClamp))
-    c.drawRRect(rrp(48, 833, 209, 338, 17), glass)
+    c.drawPath(rrp(48, 833, 209, 338, 17), glass)
     c.drawLine(151, 840, 151, 1165, P("#FFFFFF", 9, a=.72))
     c.drawLine(55, 1000, 250, 1000, P("#FFFFFF", 8, a=.62))
     reflection = P("#FFFFFF", a=.18)
@@ -245,11 +245,11 @@ def _science_lab(c, t):
     bench = P("#9A704F")
     bench.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 1360), skia.Point(0, 1485)],
         [hexc("#C99A6C"), hexc("#80563D")], None, skia.TileMode.kClamp))
-    c.drawRRect(rrp(160, 1360, 760, 112, 25), bench)
-    c.drawRRect(rrp(160, 1352, 760, 26, 13), P("#D7B28A"))
+    c.drawPath(rrp(160, 1360, 760, 112, 25), bench)
+    c.drawPath(rrp(160, 1352, 760, 26, 13), P("#D7B28A"))
     c.drawLine(195, 1360, 880, 1360, P("#FFF0D7", 7, a=.45))
-    c.drawRRect(rrp(205, 1465, 34, 155, 10), P("#72503D"))
-    c.drawRRect(rrp(835, 1465, 34, 155, 10), P("#72503D"))
+    c.drawPath(rrp(205, 1465, 34, 155, 10), P("#72503D"))
+    c.drawPath(rrp(835, 1465, 34, 155, 10), P("#72503D"))
 
     # Copper induction coil and horseshoe magnet.
     coil_shadow = P("#3D2B24", a=.24)
@@ -267,7 +267,7 @@ def _science_lab(c, t):
 
     # Battery and copper leads.
     ink(c, rrp(625, 1270, 74, 128, 15), "#DCE7F0", 6)
-    c.drawRRect(rrp(643, 1252, 38, 20, 6), P("#8798A6"))
+    c.drawPath(rrp(643, 1252, 38, 20, 6), P("#8798A6"))
     c.drawLine(645, 1310, 678, 1310, P("#7A8C9B", 6))
     c.drawLine(661, 1294, 661, 1326, P("#7A8C9B", 6))
     wire1 = skia.Path()
