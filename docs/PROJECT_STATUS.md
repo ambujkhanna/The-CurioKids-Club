@@ -149,3 +149,8 @@ The latest checkpoints appended during this session that were stamped `2026-12-3
 
 - The superseded run 52578833988 (later canceled while rendering) logged successful pinned downloads for Benjamin Franklin and Alessandro Volta. Michael Faraday first received HTTP 429, then the retry succeeded and logged the pinned Wikimedia Commons image before the renderer reached 1,619 frames.
 - This confirms the structured PHOTO route and retry path are functioning, but that run was canceled before QC/artifact upload. Final acceptance still depends on the complete latest render 52581465663 and visual inspection.
+
+
+## 2026-12-29T23:44:00+05:30 — baseline episode review package
+
+The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP027, EP050, EP066, EP070) are still awaiting the owner's manual review. Their prior artifacts came from run 51779035232 and expire 2027-01-01 UTC. After the EP113 visual fixes are validated, rerender these same five episodes on the updated text-fit renderer and include them in the same final review package, rather than asking for a separate review now.
