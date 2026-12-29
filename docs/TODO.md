@@ -285,3 +285,11 @@ AInation PR #35:
 - [ ] Re-run exact-head CI and provide a consolidated review package.
 
 All items remain unaccepted until their render evidence is reviewed. No merge, publishing, scheduling or production-default change.
+
+
+## 2026-12-29T23:53:00+05:30 — CurioKids exact-head validation update
+
+- [x] Exact-head unit/syntax/episode validation workflows pass on `a932c5d295fb9c1935a528d412122cba8d25223c` (Growth, visual scene/text-fit, planner, episode/queue and language checks).
+- [ ] EP113 render-only run 52578833988 and artifact review pending; confirm pinned portrait fetch and rendered visibility.
+- [ ] Phone-size safe-area and full-timeline visual review pending.
+- [ ] Substantial before/after visual comparison pending.
