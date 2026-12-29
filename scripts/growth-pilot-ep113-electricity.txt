@@ -9,11 +9,14 @@ BACKDROP: playroom
 LEO: Mia, who discovered electricity?
 MIA: No one person invented it. Electricity is a kind of energy found in nature, like lightning. | ⚡ Nature's energy
 LEO: So where did people learn about it?
-MIA: Benjamin Franklin studied lightning and electricity. | 🪁 Studying lightning
+MIA: Benjamin Franklin studied lightning and electricity. Here is his portrait. | 🪁 Studying lightning
+PHOTO: {"type":"photo","query":"Benjamin Franklin historical portrait","caption":"Benjamin Franklin","cue":"Benjamin","source":"openverse","icon":"⚡","pin":{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/Franklin-Benjamin-LOC.jpg","title":"Benjamin Franklin portrait engraving","source":"Wikimedia Commons","creator":"Henry Bryan Hall, engraving after Joseph-Siffred Duplessis","licence":"Public domain","landing":"https://commons.wikimedia.org/wiki/File:Franklin-Benjamin-LOC.jpg","credit":"Wikimedia Commons / Public domain"}}
 LEO: Did he make a battery?
-MIA: No. Alessandro Volta built an early battery that could provide a steady electric current. | 🔋 Early battery
+MIA: No. Alessandro Volta built an early battery that could provide a steady electric current. Here is his portrait. | 🔋 Early battery
+PHOTO: {"type":"photo","query":"Alessandro Volta historical portrait","caption":"Alessandro Volta","cue":"Alessandro","source":"openverse","icon":"⚡","pin":{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/Volta%20A.jpg","title":"Alessandro Volta portrait","source":"Wikimedia Commons","creator":"Giovita Garavaglia / Gaetano Bonatti","licence":"Public domain","landing":"https://commons.wikimedia.org/wiki/File:Volta_A.jpg","credit":"Wikimedia Commons / Public domain"}}
 LEO: How do magnets help make electricity?
-MIA: Michael Faraday showed that changing magnetic fields can produce electric current. | 🧲 Moving magnets
+MIA: Michael Faraday showed that changing magnetic fields can produce electric current. Here is his portrait. | 🧲 Moving magnets
+PHOTO: {"type":"photo","query":"Michael Faraday historical portrait","caption":"Michael Faraday","cue":"Michael","source":"openverse","icon":"⚡","pin":{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Faraday.png","title":"Michael Faraday portrait","source":"Wikimedia Commons","creator":"John Watkins; Wellcome Collection","licence":"CC BY 4.0","landing":"https://commons.wikimedia.org/wiki/File:Michael_Faraday.png","credit":"Wellcome Collection / CC BY 4.0"}}
 MIA: That idea helped people build generators, which make electric current. | ⚙️ Generators
 LEO: How does electricity help us today?
 MIA: It powers lights, computers and hospital machines when it is used safely. | 💡 Everyday uses
