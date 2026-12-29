@@ -117,3 +117,9 @@
 - Expanded the EP113 preview and visual-scene workflow path filters so changes to the conversion/render/text-fit code trigger validation and a fresh preview.
 - New code commits are on the PR #72 feature branch; CI and fresh MP4 evidence are pending. Do not mark fixes complete until the exact-head workflows pass and the new artifact visibly contains all three portraits and safe text margins.
 - AInation PR #35 remains a separate acceptance track: 16:9 caption render, RAG overlap/clipping, narration-driven animation and true Remotion-vs-Python comparison remain pending. No merge or publish.
+
+
+## 2026-12-29T23:53:00+05:30 — CurioKids visual fix CI checkpoint
+
+- Exact PR #72 head `a932c5d295fb9c1935a528d412122cba8d25223c` now passes Growth engine tests (run 52578833949), visual-scene/text-fit checks (52578833851), visual planner checks (52578834012), episode/queue validation (52578833920), and language badge checks (52578833831).
+- Fresh EP113 preview run 52578833988 is rendering from that exact head. Its artifact and logs must confirm pinned Franklin/Volta/Faraday images download and appear before the portrait fix is accepted. Human phone-size review and substantial visual-difference review remain open.
