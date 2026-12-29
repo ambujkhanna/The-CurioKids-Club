@@ -10,6 +10,8 @@ on:
       - "pipeline/stock.py"
       - "pipeline/episode_engine.py"
       - "pipeline/bg_line.py"
+      - "pipeline/daily.py"
+      - "pipeline/scenes.py"
       - "pipeline/visual_layers.py"
       - "pipeline/text_fit.py"
       - "tests/test_visual_text_fit.py"
