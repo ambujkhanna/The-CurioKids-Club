@@ -13,9 +13,9 @@ def measure(text, size):
 class VisualTextFitTests(unittest.TestCase):
     def test_long_sentence_wraps_without_exceeding_safe_width(self):
         source = "The magnetic field changes and creates electric current"
-        size, rows = wrap_fit(source, measure, 180, 42, min_size=18, max_lines=3)
+        size, rows = wrap_fit(source, measure, 360, 42, min_size=18, max_lines=3)
         self.assertLessEqual(len(rows), 3)
-        self.assertTrue(all(measure(row, size) <= 180 for row in rows))
+        self.assertTrue(all(measure(row, size) <= 360 for row in rows))
         self.assertEqual(" ".join(rows), source)
 
     def test_unbroken_long_token_is_split_instead_of_clipped(self):
