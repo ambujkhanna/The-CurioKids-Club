@@ -44,7 +44,7 @@ EMOJI = {  # keyword -> picture, for boards the script didn't specify
 }
 
 
-HEAD_KEYS = ("PHOTO", "TITLE_BOARD", "TITLE_HI", "TITLE_ES", "TITLE", "COVER", "COVER_ES", "DESCRIPTION_HI", "DESCRIPTION_ES", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "BACKDROP")
+HEAD_KEYS = ("SCENE", "PHOTO", "TITLE_BOARD", "TITLE_HI", "TITLE_ES", "TITLE", "COVER", "COVER_ES", "DESCRIPTION_HI", "DESCRIPTION_ES", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "BACKDROP")
 
 
 def from_pasted(text):
@@ -73,21 +73,37 @@ def parse(text):
         if not body and key in ("TITLE", "COVER", "DESCRIPTION", "HASHTAGS", "TAGS", "TITLE_BOARD", "TITLE_HI", "DESCRIPTION_HI", "TITLE_ES", "DESCRIPTION_ES", "COVER_ES", "BACKDROP"):
             head[key] = val; continue
         body = True
-        if key == "PHOTO":
+        if key in ("PHOTO", "SCENE"):
             if not lines:
-                probs.append(f"line {n}: PHOTO: must follow the dialogue line it belongs to"); continue
-            if lines[-1].get("photo"):
-                probs.append(f"line {n}: only one PHOTO: board is allowed per dialogue line"); continue
+                probs.append(f"line {n}: {key}: must follow the dialogue line it belongs to"); continue
+            target_key = "photo" if key == "PHOTO" else "scene"
+            if lines[-1].get(target_key):
+                probs.append(f"line {n}: only one {key}: directive is allowed per dialogue line"); continue
             try:
-                photo = json.loads(val)
-                if not isinstance(photo, dict) or photo.get("type") != "photo" or not photo.get("query") or not isinstance(photo.get("pin"), dict) or not photo["pin"].get("url"):
-                    raise ValueError("expected a photo board with query and pinned image URL")
-                cue = photo.get("cue", "")
-                if cue and cue.lower() not in lines[-1]["text"].lower():
-                    raise ValueError(f"cue '{cue}' is not present in the preceding dialogue line")
-                lines[-1]["photo"] = photo
+                board = json.loads(val)
+                if not isinstance(board, dict):
+                    raise ValueError("expected a JSON object")
+                if key == "PHOTO":
+                    if board.get("type") != "photo" or not board.get("query") or not isinstance(board.get("pin"), dict) or not board["pin"].get("url"):
+                        raise ValueError("expected a photo board with query and pinned image URL")
+                    cue = board.get("cue", "")
+                    if cue and cue.lower() not in lines[-1]["text"].lower():
+                        raise ValueError(f"cue '{cue}' is not present in the preceding dialogue line")
+                else:
+                    if board.get("type") not in ("flow", "transform", "lifecycle", "water_cycle", "plant_growth"):
+                        raise ValueError("unsupported scene type")
+                    items = board.get("items", [])
+                    if board.get("type") == "flow" and not 2 <= len(items) <= 4:
+                        raise ValueError("flow scenes need 2 to 4 items")
+                    for item in items:
+                        cue = str(item.get("cue", ""))
+                        if not item.get("label") or not item.get("icon") or not cue:
+                            raise ValueError("every scene item needs icon, label and cue")
+                        if cue.lower() not in lines[-1]["text"].lower():
+                            raise ValueError(f"scene cue '{cue}' is not present in the preceding dialogue line")
+                lines[-1][target_key] = board
             except (ValueError, json.JSONDecodeError) as exc:
-                probs.append(f"line {n}: invalid PHOTO: {exc}")
+                probs.append(f"line {n}: invalid {key}: {exc}")
             continue
         if key in ("HI", "ES"):
             lang = key.lower()
@@ -97,7 +113,7 @@ def parse(text):
         if key not in CH["cast"]:
             probs.append(f"line {n}: speaker '{key}' is not a character of this channel (use {', '.join(sorted(CH['cast']))})"); continue
         txt, hint = (val.split("|", 1) + [""])[:2]
-        lines.append(dict(who=key, text=txt.strip(), hint=hint.strip(), hi="", es="", photo=None, ln=n))
+        lines.append(dict(who=key, text=txt.strip(), hint=hint.strip(), hi="", es="", photo=None, scene=None, ln=n))
     return head, lines, probs
 
 
@@ -190,7 +206,10 @@ def build(path):
     eps = []; last_board = -9
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
-        if l.get("photo"):
+        if l.get("scene"):
+            e["board"] = dict(l["scene"])
+            last_board = i
+        elif l.get("photo"):
             e["board"] = dict(l["photo"])
             last_board = i
         elif l["hint"] or i == 0:
