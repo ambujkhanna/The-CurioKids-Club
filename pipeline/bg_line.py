@@ -81,6 +81,11 @@ def draw_bg(c, t):
         c.drawRoundRect(skia.Rect.MakeXYWH(540 - 235, 84 - 42, 470, 80), 40, 40, P("#FFFFFF", a=0.88))  # logo stays readable on dark or busy pictures
         K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
         return
+    if SCIENCE_LAB:
+        _science_lab(c, t)
+        light_pass(c, t, (45, 830, 235, 365, 1))
+        K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
+        return
     if KIDS:
         _kids_room(c, t)
         light_pass(c, t, (870, 930, 190, 250, -1))
@@ -190,6 +195,104 @@ def _star(cx, cy, r1, r2, rot=0.0):
         a = rot + k * math.pi / 5 - math.pi / 2; r = r1 if k % 2 == 0 else r2
         (p.moveTo if k == 0 else p.lineTo)(cx + math.cos(a) * r, cy + math.sin(a) * r)
     p.close(); return p
+
+
+def _science_lab(c, t):
+    """Topic-specific 2.5D electricity lab: cool window light, warm bench, glass and copper."""
+    wall = P("#DDEEFF")
+    wall.setShader(skia.GradientShader.MakeLinear((0, 0), (0, FLOOR),
+        [hexc("#D8ECFA"), hexc("#F8F4E8"), hexc("#D7E7EF")], None, skia.TileMode.kClamp))
+    c.drawRect(skia.Rect.MakeLTRB(-100, -100, W + 100, FLOOR + 20), wall)
+
+    floor = P("#B9C9D5")
+    floor.setShader(skia.GradientShader.MakeLinear((0, FLOOR), (0, H),
+        [hexc("#DCE6EC"), hexc("#AEBFCC")], None, skia.TileMode.kClamp))
+    c.drawRect(skia.Rect.MakeLTRB(-100, FLOOR, W + 100, H + 100), floor)
+    for y in (FLOOR + 120, FLOOR + 270, FLOOR + 420):
+        c.drawLine(0, y, W, y + 12, P("#8298A8", 3, a=.18))
+
+    # Large window with cool daylight and a soft reflected patch on the floor.
+    ink(c, rrp(35, 820, 235, 365, 26), "#B6D7E9", 9)
+    glass = P("#D8F2FF")
+    glass.setShader(skia.GradientShader.MakeLinear((45, 830), (250, 1180),
+        [hexc("#A9DDF5"), hexc("#F5FCFF"), hexc("#9CC7E1")], None, skia.TileMode.kClamp))
+    c.drawRRect(rrp(48, 833, 209, 338, 17), glass)
+    c.drawLine(151, 840, 151, 1165, P("#FFFFFF", 9, a=.72))
+    c.drawLine(55, 1000, 250, 1000, P("#FFFFFF", 8, a=.62))
+    reflection = P("#FFFFFF", a=.18)
+    reflection.setShader(skia.GradientShader.MakeLinear((80, FLOOR), (320, H),
+        [hexc("#FFFFFF55"), hexc("#FFFFFF00")], None, skia.TileMode.kClamp))
+    ray = skia.Path()
+    ray.moveTo(55, FLOOR); ray.lineTo(250, FLOOR); ray.lineTo(430, H); ray.lineTo(130, H); ray.close()
+    c.drawPath(ray, reflection)
+
+    # Wall shelves and science glassware on the right.
+    ink(c, rrp(805, 875, 235, 24, 9), "#795B47", 6)
+    ink(c, rrp(805, 1090, 235, 24, 9), "#795B47", 6)
+    for x, col in ((825, "#C9EAF3"), (880, "#E7D9F5"), (935, "#D7EBCB"), (990, "#D8E7F5")):
+        ink(c, rrp(x, 785, 40, 82, 11), col, 5)
+        c.drawLine(x + 8, 803, x + 32, 803, P("#FFFFFF", 5, a=.68))
+        ink(c, rrp(x + 4, 1000, 42, 80, 11), "#DDF2F8", 5)
+        c.drawLine(x + 12, 1018, x + 37, 1018, P("#FFFFFF", 5, a=.7))
+
+    # Deep workbench with a glossy top and a soft contact shadow.
+    bench_shadow = P("#26384A", a=.24)
+    bench_shadow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24))
+    c.drawOval(ell(555, 1490, 460, 48), bench_shadow)
+    bench = P("#9A704F")
+    bench.setShader(skia.GradientShader.MakeLinear((0, 1360), (0, 1485),
+        [hexc("#C99A6C"), hexc("#80563D")], None, skia.TileMode.kClamp))
+    c.drawRRect(rrp(160, 1360, 760, 112, 25), bench)
+    c.drawRRect(rrp(160, 1352, 760, 26, 13), P("#D7B28A"))
+    c.drawLine(195, 1360, 880, 1360, P("#FFF0D7", 7, a=.45))
+    c.drawRRect(rrp(205, 1465, 34, 155, 10), P("#72503D"))
+    c.drawRRect(rrp(835, 1465, 34, 155, 10), P("#72503D"))
+
+    # Copper induction coil and horseshoe magnet.
+    coil_shadow = P("#3D2B24", a=.24)
+    coil_shadow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 12))
+    c.drawOval(ell(365, 1352, 82, 22), coil_shadow)
+    for k in range(4):
+        c.drawOval(ell(326 + k * 8, 1238 + k * 4, 76, 108), P("#B96F3E", 11))
+        c.drawOval(ell(337 + k * 8, 1247 + k * 4, 54, 90), P("#E9A15F", 4, a=.85))
+    c.drawLine(365, 1340, 365, 1370, P("#D5A06A", 8))
+    magnet = skia.Path()
+    magnet.moveTo(475, 1275); magnet.lineTo(475, 1340); magnet.cubicTo(475, 1390, 560, 1390, 560, 1340); magnet.lineTo(560, 1275)
+    c.drawPath(magnet, P("#D94C4C", 24, cap=True))
+    c.drawLine(475, 1278, 475, 1312, P("#3C78C9", 24, cap=True))
+    c.drawLine(560, 1278, 560, 1312, P("#E65B5B", 24, cap=True))
+
+    # Battery and copper leads.
+    ink(c, rrp(625, 1270, 74, 128, 15), "#DCE7F0", 6)
+    c.drawRRect(rrp(643, 1252, 38, 20, 6), P("#8798A6"))
+    c.drawLine(645, 1310, 678, 1310, P("#7A8C9B", 6))
+    c.drawLine(661, 1294, 661, 1326, P("#7A8C9B", 6))
+    wire1 = skia.Path()
+    wire1.moveTo(560, 1310); wire1.cubicTo(590, 1260, 610, 1260, 645, 1270)
+    c.drawPath(wire1, P("#C47A46", 8))
+    wire2 = skia.Path()
+    wire2.moveTo(699, 1320); wire2.cubicTo(760, 1270, 830, 1270, 900, 1300)
+    c.drawPath(wire2, P("#C47A46", 8))
+
+    # Glass bulb with warm glow, filament and a visible bench reflection.
+    glow = P("#FFC95A", a=.23)
+    glow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 34))
+    c.drawCircle(944, 1284, 108, glow)
+    bulb = P("#E8F7FF", a=.78)
+    bulb.setShader(skia.GradientShader.MakeLinear((900, 1210), (1000, 1390),
+        [hexc("#FFFFFFEE"), hexc("#B9D8E8AA"), hexc("#789CB455")], None, skia.TileMode.kClamp))
+    c.drawOval(ell(900, 1200, 88, 116), bulb)
+    c.drawOval(ell(915, 1212, 24, 82), P("#FFFFFF", a=.52))
+    c.drawLine(930, 1300, 944, 1278, P("#E5A52D", 7))
+    c.drawLine(944, 1278, 960, 1300, P("#E5A52D", 7))
+    ink(c, rrp(922, 1300, 44, 55, 9), "#9BAAB4", 5)
+    for y in (1314, 1327, 1340):
+        c.drawLine(927, y, 961, y, P("#657887", 4))
+    c.drawOval(ell(930, 1475, 100, 15), P("#FFFFFF", a=.14))
+
+    # Floating dust/light flecks keep the lab from feeling like a flat card.
+    for x, y, r in ((300, 940, 5), (720, 1010, 4), (760, 1190, 3), (285, 1210, 4), (1040, 960, 3)):
+        c.drawCircle(x, y + math.sin(t * 1.5 + x) * 5, r, P("#FFFFFF", a=.5))
 
 
 def _kids_room(c, t):
