@@ -160,3 +160,10 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - Latest render-only run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) successfully completed the MP4 render and growth-script audit on head `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. The sampled-frame/OCR QC step is still running; artifact upload follows it.
 - The rendered output includes the new PHOTO/SCENE route and the sunrise palette in the render-step environment. Final visual acceptance still requires reviewing the completed artifact, not merely the render exit code.
+
+
+## 2026-12-29T23:50:00+05:30 — manual inspection of EP113 render and follow-up fixes
+
+- Downloaded and inspected the completed artifact from run 52581465663. Video: 74.125s, 1080×1920, 24fps, H.264/AAC. The three inventor portrait boards are visible; the magnet→current→light flow board progresses across all three stages. Growth-script audit passed advisory screening. OCR sampled 10 points and found zero text boxes inside the 1% edge warning margin; report explicitly does not prove clipping-free layout.
+- Manual contact-sheet inspection found two remaining visual issues: the title-card word "ELECTRICITY" is broken with an orphan final letter at the 46px minimum, and the playroom environment still resembles the old channel look too closely. The title-board labels now shrink further to 28px to keep the word intact, with a regression test. A topic-specific electricity science-lab backdrop has been added, including a cool daylight window, glassware, copper induction coil, horseshoe magnet, battery, glowing bulb, glossy bench, soft contact shadows and floor reflections.
+- The renderer now accepts a render-only `BG` override through `daily.py`; the EP113 workflow sets `BG=science_lab` plus the sunrise board palette. A fresh render is required to validate these changes before final review.
