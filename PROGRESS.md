@@ -632,3 +632,12 @@
 - The corrected Made-for-Kids regression suite is included in the passing Growth and episode/queue test runs. Earlier failures at commits `d96a60a` and `d64e6a0` were the test's AST matcher, now corrected.
 - Fresh render-only preview run 51830636211 is queued with no job started yet. An earlier preview run 51830243424 is still in its render step and has not reached audit/QC/artifact upload. The previous successful artifact is a good visual spot-check for the default bar style, but it predates the final legacy-card guard.
 - Keep PR #72 draft/unmerged until the latest-head preview finishes, QC passes, artifact is reviewed, and the owner completes editorial/audio-sync review. No merge, upload, schedule or publish action.
+
+
+## 2026-12-29T23:07:00+05:30 — owner review: CurioKids EP113 render needs visual rework
+
+- Latest PR #72 preview run 52573759053 completed successfully on head `992041a678176d2877fc2b1d013d562c394b8ffa`; render job 162676114292 uploaded artifact 18169085115. Earlier refresh run 52573579004 was on head `effaf2b545d2953fd45496ba47ef14ca3cb6d0e4`.
+- Owner reviewed the output and reported three release-blocking defects: long text touches/clips at screen edges; inventor photos are absent; visual difference from older videos is not noticeable. Do not accept this output as a successful visual upgrade.
+- Diagnosis: current preview uses the custom text script + `script2episode.py`, which rebuilds the episode from emoji/label hints. It does not carry over the pinned Franklin/Volta/Faraday photo boards from the merged catalogue EP113 episode. QC's sampled OCR (2s frame sampling / 8s OCR) cannot establish no clipping; the report explicitly disclaims text-clipping, aesthetics, topic relevance, factual accuracy and narration-sync validation.
+- Next: fix safe-area text layout with regression tests; wire pinned portraits into this exact preview path (with provenance/credit checks); implement a substantial but child-appropriate visual refresh; render same-topic before/after samples; then complete full visual, phone-size, editorial and audio-sync review.
+- PR #72 and PR #68 remain draft/unmerged. No upload, schedule, publishing or production-default changes. PR #54 is already merged on 2026-12-24; older TODO text saying it remains open is stale.
