@@ -251,7 +251,7 @@ def build_title(i, t0, t1, sc):
             sl = 1 - smooth((t - t0) / 0.45); xx = x + side * sl * 300
             card_bg(c, xx, BCY - 40, BW * 0.44, 450, TINTS[0 if side < 0 else 2])
             (ico(S.get("icon")) or IX.icon_bulb)(c, xx, BCY - 120, 3.4)
-            big_text(c, S.get("label", ""), xx, BCY + 100, 60, S.get("color", col), BW * 0.4)
+            big_text(c, S.get("label", ""), xx, BCY + 100, 60, S.get("color", col), BW * 0.4, min_size=28, lines=2)
         el(t0, t1, f, None, (x, BCY))
     el(t0 + 0.4, t1, lambda c, t, e: (c.drawCircle(BCX, BCY - 40, 74, P("#FFC93C")), c.drawCircle(BCX, BCY - 40, 74, P(NAVY, 6)),
                                       text(c, sc.get("mid", "?"), BCX, BCY - 40, 78 if len(sc.get("mid", "?")) < 3 else 48, NAVY)), (BCX, BCY - 40))
