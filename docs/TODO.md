@@ -263,3 +263,25 @@ Run evidence: [52573579004](https://github.com/ambujkhanna/The-CurioKids-Club/ac
 **Implementation order:** safe text layout → portrait asset wiring → substantive visual redesign → same-topic before/after render → automated + human review. Keep PR #72 and PR #68 draft/unmerged; no publishing, scheduling or production-default changes.
 
 **Correction to older task note:** PR #54 is merged (2026-12-24; merge commit `430e0090688eb30bdb9597652f8623aebc7e857c`), so the older section F wording that says it remains open/unmerged is stale. Its pinned EP113 portrait metadata is in the merged catalogue entry, but the custom growth-pilot render path is not using it.
+
+
+## 2026-12-29T23:30:00+05:30 — implementation started: visual acceptance blockers
+
+CurioKids EP113, on PR #72 feature branch:
+- [x] Add structured pinned-photo directive to script-to-episode conversion, with URL and cue validation.
+- [x] Add Franklin, Volta and Faraday pinned portrait data to the pilot script.
+- [x] Add measured text wrapping helper and renderer integration to prevent horizontal clipping.
+- [x] Add regression tests and expand workflow path filters.
+- [ ] Confirm exact-head unit/syntax/episode validation workflows pass.
+- [ ] Confirm fresh preview downloads all three pinned photos and shows them in the MP4.
+- [ ] Inspect full timeline/contact sheet and phone-size crops for text bounds and image legibility.
+- [ ] Complete substantial visual refresh and same-topic before/after comparison; owner review at end.
+
+AInation PR #35:
+- [ ] Render and inspect 16:9 captions at phone/desktop scale.
+- [ ] Correct RAG diagram overlap/clipping and increase visual hierarchy.
+- [ ] Add narration-synchronized process motion beyond static progressive reveals.
+- [ ] Run a genuine Remotion render and compare with the Python baseline using the same script/audio.
+- [ ] Re-run exact-head CI and provide a consolidated review package.
+
+All items remain unaccepted until their render evidence is reviewed. No merge, publishing, scheduling or production-default change.
