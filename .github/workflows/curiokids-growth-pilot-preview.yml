@@ -78,6 +78,7 @@ jobs:
           BOARD_BRIDGE: "on"
           CURIO_VISUAL_STYLE: sunrise
           BG: science_lab
+          ART: off
           PYTHONUNBUFFERED: "1"
         run: python pipeline/daily.py --dry-run --script "$SCRIPT_IN"
 
