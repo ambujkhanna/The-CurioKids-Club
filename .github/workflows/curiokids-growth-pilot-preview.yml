@@ -8,6 +8,13 @@ on:
       - "pipeline/cta.py"
       - "tests/test_cta_kids_safety.py"
       - ".github/workflows/curiokids-growth-pilot-preview.yml"
+  workflow_dispatch:
+    inputs:
+      confirm_render:
+        description: "Confirm this is a render-only preview (no publishing)"
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: read
