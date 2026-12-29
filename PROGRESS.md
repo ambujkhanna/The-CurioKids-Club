@@ -641,3 +641,8 @@
 - Diagnosis: current preview uses the custom text script + `script2episode.py`, which rebuilds the episode from emoji/label hints. It does not carry over the pinned Franklin/Volta/Faraday photo boards from the merged catalogue EP113 episode. QC's sampled OCR (2s frame sampling / 8s OCR) cannot establish no clipping; the report explicitly disclaims text-clipping, aesthetics, topic relevance, factual accuracy and narration-sync validation.
 - Next: fix safe-area text layout with regression tests; wire pinned portraits into this exact preview path (with provenance/credit checks); implement a substantial but child-appropriate visual refresh; render same-topic before/after samples; then complete full visual, phone-size, editorial and audio-sync review.
 - PR #72 and PR #68 remain draft/unmerged. No upload, schedule, publishing or production-default changes. PR #54 is already merged on 2026-12-24; older TODO text saying it remains open is stale.
+
+
+## 2026-12-29T23:30:00+05:30 — CurioKids EP113 implementation checkpoint
+
+Implemented on the PR #72 feature branch: structured PHOTO directive with pin/cue validation; Franklin, Volta and Faraday portrait metadata in the pilot script; width-bounded board text wrapping; unit tests; preview workflow path-filter updates. The normal dry-run pipeline prefetches pinned photos even with general STOCK search disabled. Exact-head CI and render evidence are pending. AInation #35 remains open for its separate 16:9, RAG layout, process-animation and actual Remotion comparison gates. No PR merge or publishing.
