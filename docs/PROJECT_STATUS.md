@@ -210,3 +210,9 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 ## 2026-12-30T00:30:00+05:30 — flow-scene regression fixture corrected
 
 - The new three-stage flow parser test initially failed only because its fixture had 7 dialogue lines; the repository's script validator correctly requires 9–16. Added two natural dialogue lines to the test fixture (no production script change). The production render run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) continues on the preceding code head; the updated test is being revalidated separately.
+
+
+## 2026-12-30T00:34:00+05:30 — final EP113 candidate rerun and tests
+
+- The flow-scene fixture now meets the script validator's 9-line minimum; the new three-stage flow regression test passes. Growth engine tests, visual scene engine checks, automatic visual planner checks, and episode/queue validation all passed on head `8f209c9b9c1ca63e42fdacca23433d3b0a85c5e7`.
+- The authoritative EP113 preview run [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is now in progress with: science-lab branch prioritized ahead of generated art, `ART=off`, `BG=science_lab`, one-line title label fit, and generator cue for the third flow stage. Do not use artifacts from the superseded science-lab attempt as final.
