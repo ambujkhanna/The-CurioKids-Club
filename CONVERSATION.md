@@ -400,3 +400,8 @@ Owner asked to complete the remaining video-content tasks and review all outputs
 ## 2026-12-30T00:52:00+05:30 — science-lab canvas-height correction
 
 - The point-list gradient API is now accepted, but the next render reached the science-lab drawing function and exposed an undefined local canvas-height symbol `H`. Added the explicit 1920px portrait canvas height used by the science-lab floor/reflection geometry. The failed run [52589827938](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589827938) produced no artifact; the latest exact-head run will validate the corrected draw path.
+
+
+## 2026-12-30T00:58:00+05:30 — science-lab rounded-path API correction
+
+- The science-lab renderer reached frame drawing but failed because the helper `rrp()` returns a Skia Path, while the new code passed it to `Canvas.drawRRect()` (which requires an RRect). Replaced those calls with `drawPath()` for the glass, bench, battery terminal and bench legs. The failed run [52590146571](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52590146571) produced no video artifact; new render is triggered by commit `c020e56a869de4a317e05fc7a991717acb530b14`.
