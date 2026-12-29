@@ -111,9 +111,11 @@ def draw_bg(c, t):
 
 
 import os
-V2 = os.environ.get("BG") == "v2"
+BG_MODE = os.environ.get("BG", "")
+V2 = BG_MODE == "v2"
+SCIENCE_LAB = BG_MODE == "science_lab"
 SPEAKER_X = None  # set by episode_engine: function t -> x of the character speaking
-KIDS = os.environ.get("BG") == "kids"   # The CurioKids Club playroom
+KIDS = BG_MODE in ("kids", "science_lab")   # The CurioKids Club visual family
 if KIDS:
     INK = "#2E4457"  # softer blue-grey outlines for the room (characters keep their own ink)
 
