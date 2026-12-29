@@ -311,3 +311,8 @@ All items remain unaccepted until their render evidence is reviewed. No merge, p
 - [x] Ensure `CURIO_VISUAL_STYLE=sunrise` is set in the actual render step.
 - [ ] Latest preview run 52581465663 (commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`) must finish; verify photo download/render logs and output artifact.
 - [ ] Confirm text safe margins, photo legibility and process animation from the final MP4.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day too late. Their content is valid; treat their local timestamp as 2026-12-29T23:39+05:30 instead.
