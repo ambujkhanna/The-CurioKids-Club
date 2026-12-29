@@ -661,3 +661,9 @@ PR #72 branch now supports cue-validated structured scene directives. The electr
 ## 2026-12-29T23:39:00+05:30 — timestamp correction
 
 The latest CurioKids progress checkpoint stamped `2026-12-30T00:08+05:30` was dated one day too late. Its content remains valid; the correct local timestamp is approximately 2026-12-29T23:39+05:30.
+
+
+## 2026-12-29T23:47:00+05:30 — EP113 render completed; QC finishing
+
+- Latest render-only run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) successfully completed the MP4 render and growth-script audit on head `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. The sampled-frame/OCR QC step is still running; artifact upload follows it.
+- The rendered output includes the new PHOTO/SCENE route and the sunrise palette in the render-step environment. Final visual acceptance still requires reviewing the completed artifact, not merely the render exit code.
