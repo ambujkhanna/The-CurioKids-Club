@@ -143,3 +143,9 @@
 ## 2026-12-29T23:39:00+05:30 — timestamp correction
 
 The latest checkpoints appended during this session that were stamped `2026-12-30T00:xx+05:30` were entered with an incorrect local-date rollover. The actual local date/time for those updates was still 2026-12-29 (approximately 23:39 +05:30). Their content remains valid; this correction supersedes the displayed timestamp values for those entries.
+
+
+## 2026-12-29T23:40:00+05:30 — inventor image fetch evidence from superseded render
+
+- The superseded run 52578833988 (later canceled while rendering) logged successful pinned downloads for Benjamin Franklin and Alessandro Volta. Michael Faraday first received HTTP 429, then the retry succeeded and logged the pinned Wikimedia Commons image before the renderer reached 1,619 frames.
+- This confirms the structured PHOTO route and retry path are functioning, but that run was canceled before QC/artifact upload. Final acceptance still depends on the complete latest render 52581465663 and visual inspection.
