@@ -221,7 +221,7 @@ def _science_lab(c, t):
     c.drawLine(55, 1000, 250, 1000, P("#FFFFFF", 8, a=.62))
     reflection = P("#FFFFFF", a=.18)
     reflection.setShader(skia.GradientShader.MakeLinear((80, FLOOR), (320, H),
-        [hexc("#FFFFFF55"), hexc("#FFFFFF00")], None, skia.TileMode.kClamp))
+        [hexc("#FFFFFF", .18), hexc("#FFFFFF", 0)], None, skia.TileMode.kClamp))
     ray = skia.Path()
     ray.moveTo(55, FLOOR); ray.lineTo(250, FLOOR); ray.lineTo(430, H); ray.lineTo(130, H); ray.close()
     c.drawPath(ray, reflection)
@@ -280,7 +280,7 @@ def _science_lab(c, t):
     c.drawCircle(944, 1284, 108, glow)
     bulb = P("#E8F7FF", a=.78)
     bulb.setShader(skia.GradientShader.MakeLinear((900, 1210), (1000, 1390),
-        [hexc("#FFFFFFEE"), hexc("#B9D8E8AA"), hexc("#789CB455")], None, skia.TileMode.kClamp))
+        [hexc("#FFFFFF", .93), hexc("#B9D8E8", .67), hexc("#789CB4", .33)], None, skia.TileMode.kClamp))
     c.drawOval(ell(900, 1200, 88, 116), bulb)
     c.drawOval(ell(915, 1212, 24, 82), P("#FFFFFF", a=.52))
     c.drawLine(930, 1300, 944, 1278, P("#E5A52D", 7))
