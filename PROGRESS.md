@@ -687,3 +687,9 @@ The latest CurioKids progress checkpoint stamped `2026-12-30T00:08+05:30` was da
 ## 2026-12-29T23:57:00+05:30 — science-lab backdrop validation correction
 
 - The first science-lab preview attempt stopped at script validation because `BACKDROP` accepts only registered image assets; `science_lab` is a renderer mode, not an image asset. Removed the unsupported BACKDROP header and retained the actual render-step `BG=science_lab` override through `daily.py`. The title-fit and science-lab code tests passed on the prior commit; a fresh render has been triggered with the corrected script.
+
+
+## 2026-12-29T23:59:30+05:30 — science-lab render validation
+
+- Corrected the unsupported `BACKDROP: science_lab` header after the first attempt failed script validation. The script now omits that image-asset field; the render-only environment supplies `BG=science_lab` through the new daily.py override.
+- Exact-head checks passed on commit `90a4ba069dda82f4658157b7c75266351b0b16c2`, including text-fit regression, scene engine and episode validation. Fresh render run [52585762678](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52585762678) is now rendering with the science-lab backdrop, intact title labels and 3% OCR edge screening.
