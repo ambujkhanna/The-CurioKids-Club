@@ -201,6 +201,7 @@ def _star(cx, cy, r1, r2, rot=0.0):
 
 def _science_lab(c, t):
     """Topic-specific 2.5D electricity lab: cool window light, warm bench, glass and copper."""
+    H = 1920
     wall = P("#DDEEFF")
     wall.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, FLOOR)],
         [hexc("#D8ECFA"), hexc("#F8F4E8"), hexc("#D7E7EF")], None, skia.TileMode.kClamp))
