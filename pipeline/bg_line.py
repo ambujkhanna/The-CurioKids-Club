@@ -202,12 +202,12 @@ def _star(cx, cy, r1, r2, rot=0.0):
 def _science_lab(c, t):
     """Topic-specific 2.5D electricity lab: cool window light, warm bench, glass and copper."""
     wall = P("#DDEEFF")
-    wall.setShader(skia.GradientShader.MakeLinear((0, 0), (0, FLOOR),
+    wall.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, FLOOR)],
         [hexc("#D8ECFA"), hexc("#F8F4E8"), hexc("#D7E7EF")], None, skia.TileMode.kClamp))
     c.drawRect(skia.Rect.MakeLTRB(-100, -100, W + 100, FLOOR + 20), wall)
 
     floor = P("#B9C9D5")
-    floor.setShader(skia.GradientShader.MakeLinear((0, FLOOR), (0, H),
+    floor.setShader(skia.GradientShader.MakeLinear([skia.Point(0, FLOOR), skia.Point(0, H)],
         [hexc("#DCE6EC"), hexc("#AEBFCC")], None, skia.TileMode.kClamp))
     c.drawRect(skia.Rect.MakeLTRB(-100, FLOOR, W + 100, H + 100), floor)
     for y in (FLOOR + 120, FLOOR + 270, FLOOR + 420):
@@ -216,13 +216,13 @@ def _science_lab(c, t):
     # Large window with cool daylight and a soft reflected patch on the floor.
     ink(c, rrp(35, 820, 235, 365, 26), "#B6D7E9", 9)
     glass = P("#D8F2FF")
-    glass.setShader(skia.GradientShader.MakeLinear((45, 830), (250, 1180),
+    glass.setShader(skia.GradientShader.MakeLinear([skia.Point(45, 830), skia.Point(250, 1180)],
         [hexc("#A9DDF5"), hexc("#F5FCFF"), hexc("#9CC7E1")], None, skia.TileMode.kClamp))
     c.drawRRect(rrp(48, 833, 209, 338, 17), glass)
     c.drawLine(151, 840, 151, 1165, P("#FFFFFF", 9, a=.72))
     c.drawLine(55, 1000, 250, 1000, P("#FFFFFF", 8, a=.62))
     reflection = P("#FFFFFF", a=.18)
-    reflection.setShader(skia.GradientShader.MakeLinear((80, FLOOR), (320, H),
+    reflection.setShader(skia.GradientShader.MakeLinear([skia.Point(80, FLOOR), skia.Point(320, H)],
         [hexc("#FFFFFF", .18), hexc("#FFFFFF", 0)], None, skia.TileMode.kClamp))
     ray = skia.Path()
     ray.moveTo(55, FLOOR); ray.lineTo(250, FLOOR); ray.lineTo(430, H); ray.lineTo(130, H); ray.close()
@@ -242,7 +242,7 @@ def _science_lab(c, t):
     bench_shadow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24))
     c.drawOval(ell(555, 1490, 460, 48), bench_shadow)
     bench = P("#9A704F")
-    bench.setShader(skia.GradientShader.MakeLinear((0, 1360), (0, 1485),
+    bench.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 1360), skia.Point(0, 1485)],
         [hexc("#C99A6C"), hexc("#80563D")], None, skia.TileMode.kClamp))
     c.drawRRect(rrp(160, 1360, 760, 112, 25), bench)
     c.drawRRect(rrp(160, 1352, 760, 26, 13), P("#D7B28A"))
@@ -281,7 +281,7 @@ def _science_lab(c, t):
     glow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 34))
     c.drawCircle(944, 1284, 108, glow)
     bulb = P("#E8F7FF", a=.78)
-    bulb.setShader(skia.GradientShader.MakeLinear((900, 1210), (1000, 1390),
+    bulb.setShader(skia.GradientShader.MakeLinear([skia.Point(900, 1210), skia.Point(1000, 1390)],
         [hexc("#FFFFFF", .93), hexc("#B9D8E8", .67), hexc("#789CB4", .33)], None, skia.TileMode.kClamp))
     c.drawOval(ell(900, 1200, 88, 116), bulb)
     c.drawOval(ell(915, 1212, 24, 82), P("#FFFFFF", a=.52))
