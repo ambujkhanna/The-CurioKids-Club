@@ -348,3 +348,8 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - Added the electricity-specific science-lab background and wired the render-only `BG=science_lab` override through both thumbnail and final render subprocesses. The workflow now sets `BG=science_lab` and retains the sunrise board palette.
 - Tightened OCR edge-proximity screening to every 2 seconds with a 3% safe margin and a post-check that fails if text boxes enter that margin. This is stricter edge screening, not a substitute for visual review.
 - Latest changes are on PR #72; a new exact-head render and scene tests have been triggered. The prior artifact from run 52581465663 is retained as the pre-science-lab reference only.
+
+
+## 2026-12-29T23:57:00+05:30 — science-lab backdrop validation correction
+
+- The first science-lab preview attempt stopped at script validation because `BACKDROP` accepts only registered image assets; `science_lab` is a renderer mode, not an image asset. Removed the unsupported BACKDROP header and retained the actual render-step `BG=science_lab` override through `daily.py`. The title-fit and science-lab code tests passed on the prior commit; a fresh render has been triggered with the corrected script.
