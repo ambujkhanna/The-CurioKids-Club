@@ -9,10 +9,13 @@ on:
       - "pipeline/bg_line.py"
       - "pipeline/visual_layers.py"
       - "pipeline/visual_qc.py"
+      - "pipeline/finish.py"
+      - "pipeline/caption_layout.py"
       - "pipeline/visual_plan_audit.py"
       - "pipeline/script2episode.py"
       - "episodes/**/episode.json"
       - "tests/test_visual_text_fit.py"
+      - "tests/test_caption_layout.py"
       - "tests/test_script2episode_visuals.py"
       - ".github/workflows/curiokids-final-review-baselines.yml"
   workflow_dispatch:
