@@ -299,3 +299,12 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - Follow-up review of the caption-width implementation found that the optional Doodle caption style needed its font override to cover both vertical and 16:9 base ASS font declarations. Updated `pipeline/finish.py` so the measured font and rendered font remain aligned in either format.
 - PR #72 branch commit: `b2d1a3a99a0b7a53da67721b9e04172e573e83bf`. The latest baseline workflow run for the accumulated caption/logo fixes is queued/pending; final status depends on CI and new OCR reports.
+
+
+## 2026-12-30T21:49:26+05:30 — PR freshness audit and duplicate Phase 1 cleanup
+
+- Compared every open CurioKids PR branch directly with the live `main` ref. PRs #72, #68 and #59 are each 0 commits behind main; #64–#67 were also 0 behind before being closed. The common base for the refreshed branches was `720222ad0d89e74c38afcfcce197957fcd52e612`.
+- Closed PRs #64, #65, #66 and #67 as superseded, with an explanatory comment on each. PR #68 is retained as the consolidated Phase 1 QC/plan-audit baseline implementation; PR #72 is retained as the active renderer + EP113 + five-baseline validation branch. PR #59 remains open as the separate visual-quality roadmap handoff.
+- Exact-head PR #72 checks: growth, language badges, schedule, episode/queue, visual scene and visual planner tests passed. EP113 render-only and five-episode baseline render-only matrix are still running (run IDs 52788836174 and 52788836137); no visual acceptance is claimed yet.
+- PR #68 exact-head unit/validation checks passed; its five-episode baseline render matrix is queued (run 52788526449). Keep #68 unmerged until render outputs and integration with #72's newer shared `pipeline/visual_qc.py` implementation are resolved.
+- No production publishing, queue, schedule, credential or channel-setting changes were made. No PR was merged.

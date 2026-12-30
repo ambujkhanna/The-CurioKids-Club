@@ -465,3 +465,14 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - [x] Keep caption font measurement aligned with the actual ASS font for both vertical and long-form Doodle variants.
 - [ ] Confirm latest PR #72 CI and six-episode OCR outputs after all caption and wordmark changes.
+
+
+## 2026-12-30T21:49:26+05:30 — PR freshness audit and Phase 1 consolidation
+
+- [x] Verify all refreshed CurioKids PR branches against live `main`: #72, #68 and #59 are 0 commits behind; #64–#67 were also 0 behind before closure.
+- [x] Close superseded duplicate PRs #64 (older standalone QC), #65 (standalone storyboard audit), #66 (older OCR/QC implementation) and #67 (earlier baseline-preview branch). Explanatory comments were added; no branch was merged.
+- [ ] Keep PR #68 as the consolidated QC + visual-plan-audit reference until its baseline matrix and overlap with #72 are resolved.
+- [ ] Keep PR #72 active. Await latest-head EP113 and five-episode baseline render runs 52788836174 and 52788836137; inspect MP4s, contact sheets and OCR reports before acceptance.
+- [ ] Await PR #68 baseline matrix run 52788526449. Compare its `pipeline/visual_qc.py` implementation with #72 before deciding whether #68 can be closed or its unique plan-audit code should be ported.
+- [ ] Keep PR #59 open for roadmap/handoff review; it is current with main but is not part of the active render gate.
+- No merge or publishing action was taken.
