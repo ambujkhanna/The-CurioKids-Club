@@ -235,3 +235,56 @@ Do not continue polishing the static-card sequence as the final solution. Redesi
 - EN and HI are included in the same source file using the established per-line `HI:` format.
 - Current supported custom workflow language options documented: `en`, `hi`. Russian and Mexican Spanish are not yet supported by the documented custom-script workflow. The top-language expansion remains subject to the separate audience-led localization plan and should not be implied as completed.
 - Publishing remains gated on EN/HI dry-run review; no workflow run or upload was started here.
+
+
+## 2026-12-25T16:05:00+05:30 — CKC-XMAS-001 localization task update
+- **Finding:** Spanish custom-script execution is blocked because the converter does not create the required `custom/<episode-id>/es.json`. Run [51767430515](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51767430515) confirms validation stops before rendering.
+- **New implementation task — ES custom-script support (not started):** extend `pipeline/script2episode.py` with Spanish header metadata and per-dialogue `ES:` translations; generate complete `es.json` in the schema expected by `pipeline/daily.py` and `pipeline/validate_episode.py`; include translated title, description, boards/cues and tags where supported; run existing Spanish validator; add converter tests and update script format documentation.
+- **Acceptance:** converter produces valid `episode.json` + `es.json`; Spanish dry-run completes render/QC and creates an MP4 artifact; inspect output before any publish. Work on a feature branch/PR; do not merge to `main` without owner approval.
+
+
+## 2026-12-25T15:43:53+05:30 — CKC-XMAS-001 Spanish fix implementation started
+- [x] Add custom-script Spanish metadata/dialogue parsing and `es.json` generation on a feature branch.
+- [x] Add Spanish translations to the Christmas script.
+- [x] Push implementation PR #69: https://github.com/ambujkhanna/The-CurioKids-Club/pull/69
+- [ ] Confirm CI checks and fix any failures.
+- [ ] Run Spanish dry-run; verify generated `es.json`, render and MP4 artifact.
+- [ ] Inspect video frame-by-frame plus audio/captions; only then proceed with publishing. No merge or publish without owner approval.
+
+
+## 2026-12-25T15:44:26+05:30 — Spanish cue matching refinement
+- Follow-up correction on PR #69: Spanish board cue tokenization now recognizes full Unicode Spanish words (including accents), rather than relying on an ASCII-only token pattern.
+- PR branch head: `73646dcac7beeb71a7aac26bd13c49302c3d396d`. Re-checks for this newest head have not yet appeared; previous `planner-checks` passed and `test` was still running on the preceding head.
+- Render/MP4, visual review, upload and publish remain unverified.
+
+
+## 2026-12-25T16:05:00+05:30 — PR #69 runtime failure fixed
+- User-reported Spanish dry-run traceback identified a `KeyError: 'es'` in `pipeline/script2episode.py` while building localized board data. Root cause: the comprehension read `l['es']` from generated episode-line objects (`eps`), which contain only English dialogue/board data; Spanish text lives in the parsed source `lines` array.
+- Fixed on `fix/spanish-custom-script-christmas`: board localization now uses `lines[i]['es']` for the matching dialogue index while reading the board from `eps[i]`. Commit: `14f117f495814de2adfd2bc5b7ad1e3922c25a5a`.
+- This directly addresses the reported traceback. Awaiting fresh GitHub checks and another Spanish dry-run; no successful render, MP4 review, upload or publish is claimed.
+
+
+## 2026-12-25T16:05:00+05:30 — Spanish KeyError hotfix PR #70
+- Important status correction: PR #69 was merged by the repository owner, but the subsequent one-line KeyError correction had been pushed to its branch after the merge and was therefore NOT included in `main`.
+- Created a clean hotfix branch from current `main`, applied the corrected board comprehension, and opened PR #70: https://github.com/ambujkhanna/The-CurioKids-Club/pull/70 (commit `f4c5740eb2872d68be3f6764e837985fa0fa667b`).
+- PR #70 changes only the failing lookup: use the board from generated `eps[i]` and the Spanish spoken text from parsed `lines[i]['es']`. This removes the reported `KeyError: 'es'` cause.
+- PR #70 is open and unmerged. CI and a fresh Spanish dry-run are still required. Do not publish until the render and MP4 are verified.
+
+## 2026-12-25T16:36:00+05:30 — Spanish custom-script upload guard follow-up
+- Inspected manual workflow run #242 / Actions run `51774182622` (job `160058736037`). It checked out `main` commit `7c6f332683031cc6e6278dd8e611c9ada504772d`, which includes PR #70. The previous `KeyError: 'es'` did not recur.
+- The run used `LANG_IN=es` and `SCRIPT_IN=scripts/what-is-christmas-santa-kindness.txt`, then stopped before rendering at `already uploaded: s-what-is-christmas-santa-kindness`. No MP4 artifact was produced.
+- Root cause: the custom-script duplicate guard checked the top-level English upload record for Spanish runs (and only had a special case for Hindi). English being uploaded therefore incorrectly blocked Spanish even though language progress is stored separately under `es`.
+- Opened PR #71: https://github.com/ambujkhanna/The-CurioKids-Club/pull/71. It selects the language-specific state record (`en` top-level, `hi` nested, `es` nested) and adds regression tests. Branch `fix/custom-script-spanish-upload-guard`; current head `19d4d383310f76e34245bb9dea1bc755576c57d6`.
+- PR #71 is open and unmerged; CI is pending. The failed run did not render or upload anything. English and Hindi uploads remain as they were; Spanish has not yet been rendered/uploaded. After PR checks pass and the owner approves merge, rerun the Spanish workflow with the same script and language `es`.
+- No scheduled workflow configuration was changed. Do not claim Spanish completion until the new run produces and verifies an MP4 and the Spanish upload state is confirmed.
+
+## 2026-12-25T16:40:00+05:30 — PR #71 regression-test alignment
+- The first PR #71 CI attempt exposed a stale pre-existing test in `tests/test_script2episode_visuals.py`: it unpacked three values from `script2episode.build()`, while the Spanish-enabled builder returns four (`episode, hi, es, problems`).
+- Updated that test on the PR branch to unpack all four return values. This is test compatibility with the already-merged Spanish parser; it does not change runtime behavior.
+- Latest PR #71 head: `cd9769102de2fbb4dba9fa6a4d5478c454f34b2d`. The language-specific upload guard tests passed in the first unit-test run; full CI for the updated head is pending.
+- PR #71 remains open/unmerged. No render, Spanish upload or publish has occurred.
+
+## 2026-12-25T16:42:00+05:30 — PR #71 CI green
+- Rechecked the updated PR #71 head `cd9769102de2fbb4dba9fa6a4d5478c454f34b2d`: all four required workflows passed — Language badge checks, Growth engine tests, CurioKids publish schedule tests, and CurioKids episode and queue validation.
+- PR #71 remains open and unmerged pending owner approval. After merge, trigger a fresh Spanish workflow run with `SCRIPT_IN=scripts/what-is-christmas-santa-kindness.txt` and `LANG_IN=es`; do not retry the older run because it is pinned to the earlier commit.
+- The fix touches only language-specific duplicate-upload state selection and its regression test; schedule configuration is unchanged.

@@ -1595,9 +1595,9 @@
         "ok": true
       },
       "title": "Shapes All Around Me \ud83d\udd3a A Rhyme for Kids",
-      "rendered_at": "2026-12-24T16:49:58+05:30",
+      "rendered_at": "2026-12-25T21:40:34+05:30",
       "duration_s": 77.91,
-      "status": "rendered",
+      "status": "uploaded",
       "note": "dry run",
       "hi": {
         "voices": "kokoro",
@@ -1616,7 +1616,18 @@
         "url": "https://www.youtube.com/shorts/avwQNjk5MBc",
         "uploaded_at": "2026-12-24T21:41:47+05:30",
         "thumbnail_checked": "2026-12-25T15:26+05:30 set"
-      }
+      },
+      "publish_at_ist": "2026-12-26T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: hi",
+      "facebook": "posted (reel 1480524460366360), cover set",
+      "instagram": "posted (reel 18344226997302597) with the 1.5 Mbps copy, designed cover",
+      "video_id": "hP23VSOHGSc",
+      "url": "https://www.youtube.com/shorts/hP23VSOHGSc",
+      "uploaded_at": "2026-12-25T21:46:01+05:30",
+      "thumbnail_checked": "2026-12-26T20:57+05:30 set"
     },
     "ep048": {
       "es": {
@@ -1635,7 +1646,182 @@
         "video_id": "qKVsRGaRHpk",
         "url": "https://www.youtube.com/shorts/qKVsRGaRHpk",
         "uploaded_at": "2026-12-25T07:34:00+05:30",
-        "thumbnail_checked": "2026-12-25T15:25+05:30 set"
+        "thumbnail_checked": "2026-12-25T16:54+05:30 set"
+      },
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0928\u093e\u0915 \u091a\u0940\u091c\u093c\u094b\u0902 \u0915\u094b \u0915\u0948\u0938\u0947 \u0938\u0942\u0901\u0918\u0924\u0940 \u0939\u0948? | How Does Your Nose Smell Things? \ud83d\udc43",
+        "rendered_at": "2026-12-26T20:54:12+05:30",
+        "duration_s": 106.41,
+        "publish_at_ist": "2026-12-27T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 2289647021960546), cover set",
+        "instagram": "posted (reel 18039058529911301), designed cover",
+        "status": "uploaded",
+        "video_id": "W9ZvoCFKkZc",
+        "url": "https://www.youtube.com/shorts/W9ZvoCFKkZc",
+        "uploaded_at": "2026-12-26T20:57:07+05:30",
+        "thumbnail_checked": "2026-12-27T21:36+05:30 set"
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.985,
+        "ok": true
+      },
+      "title": "How Does Your Nose Smell Things? \ud83d\udc43 Fun Facts for Kids",
+      "rendered_at": "2026-12-27T21:26:24+05:30",
+      "duration_s": 69.18,
+      "publish_at_ist": "2026-12-28T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1725393102465645), cover set",
+      "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "j37QPSO-nyk",
+      "url": "https://www.youtube.com/shorts/j37QPSO-nyk",
+      "uploaded_at": "2026-12-27T21:34:57+05:30",
+      "thumbnail_checked": "2026-12-29T01:12+05:30 set"
+    },
+    "ep038": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo giran tanto la cabeza los b\u00fahos? | How Can Owls Turn Their Heads So Far? \ud83e\udd89 Kids Facts",
+        "rendered_at": "2026-12-26T07:22:10+05:30",
+        "duration_s": 78.21,
+        "publish_at_ist": "2026-12-27T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1179011337829557), cover set",
+        "instagram": "posted (reel 17984396199157720), designed cover",
+        "status": "uploaded",
+        "video_id": "F3hC79Xhwx4",
+        "url": "https://www.youtube.com/shorts/F3hC79Xhwx4",
+        "uploaded_at": "2026-12-26T07:24:29+05:30",
+        "thumbnail_checked": "2026-12-27T06:51+05:30 set"
+      },
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0909\u0932\u094d\u0932\u0942 \u0905\u092a\u0928\u093e \u0938\u093f\u0930 \u0907\u0924\u0928\u093e \u0915\u0948\u0938\u0947 \u0918\u0941\u092e\u093e\u0924\u093e \u0939\u0948? | How Can Owls Turn Their Heads So Far? \ud83e\udd89 Kids Facts",
+        "rendered_at": "2026-12-29T01:07:25+05:30",
+        "duration_s": 103.77,
+        "publish_at_ist": "2026-12-29T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1177527101673516), cover set",
+        "instagram": "posted (reel 18125564954119170) with the 3 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "2EqsgokJxR8",
+        "url": "https://www.youtube.com/shorts/2EqsgokJxR8",
+        "uploaded_at": "2026-12-29T01:11:49+05:30",
+        "thumbnail_checked": "2026-12-29T22:41+05:30 set"
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.969,
+        "ok": true
+      },
+      "title": "How Can Owls Turn Their Heads So Far? \ud83e\udd89 Kids Facts",
+      "rendered_at": "2026-12-29T22:33:22+05:30",
+      "duration_s": 66.88,
+      "publish_at_ist": "2026-12-30T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: es, hi",
+      "facebook": "posted (reel 1959798381655046), cover set",
+      "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "fhq478Pk1uY",
+      "url": "https://www.youtube.com/shorts/fhq478Pk1uY",
+      "uploaded_at": "2026-12-29T22:40:37+05:30",
+      "thumbnail_checked": "2026-12-30T07:56+05:30 set"
+    },
+    "ep039": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 se nos pone la piel de gallina? | Why Do We Get Goosebumps? \ud83e\udd76",
+        "rendered_at": "2026-12-27T06:47:31+05:30",
+        "duration_s": 80.08,
+        "publish_at_ist": "2026-12-28T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1725622122248368), cover set",
+        "instagram": "posted (reel 18126484946076261), designed cover",
+        "status": "uploaded",
+        "video_id": "MUw0eGKTN2o",
+        "url": "https://www.youtube.com/shorts/MUw0eGKTN2o",
+        "uploaded_at": "2026-12-27T06:49:46+05:30",
+        "thumbnail_checked": "2026-12-28T07:19+05:30 set"
+      }
+    },
+    "ep040": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo quita el jab\u00f3n los g\u00e9rmenes? | How Does Soap Wash Away Germs? \ud83e\uddfc Science for Kids",
+        "rendered_at": "2026-12-28T07:17:03+05:30",
+        "duration_s": 79.21,
+        "publish_at_ist": "2026-12-29T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 3440071483048619), cover set",
+        "instagram": "posted (reel 18154606852492868), designed cover",
+        "status": "uploaded",
+        "video_id": "ZVREoICs4IE",
+        "url": "https://www.youtube.com/shorts/ZVREoICs4IE",
+        "uploaded_at": "2026-12-28T07:18:54+05:30",
+        "thumbnail_checked": "2026-12-29T09:40+05:30 set"
+      }
+    },
+    "ep043": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 las serpientes cambian de piel? | Why Do Snakes Shed Their Skin? \ud83d\udc0d Kids Facts",
+        "rendered_at": "2026-12-29T09:37:59+05:30",
+        "duration_s": 79.94,
+        "publish_at_ist": "2026-12-30T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1147209981257439), cover set",
+        "instagram": "posted (reel 17964201711325772), designed cover",
+        "status": "uploaded",
+        "video_id": "lkoIdiGJu3c",
+        "url": "https://www.youtube.com/shorts/lkoIdiGJu3c",
+        "uploaded_at": "2026-12-29T09:39:56+05:30",
+        "thumbnail_checked": "2026-12-30T07:56+05:30 set"
+      }
+    },
+    "ep042": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfC\u00f3mo hacen erupci\u00f3n los volcanes? | How Do Volcanoes Erupt? \ud83c\udf0b Science for Kids",
+        "rendered_at": "2026-12-30T07:49:53+05:30",
+        "duration_s": 78.55,
+        "publish_at_ist": "2026-12-31T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1663488752463464), cover set",
+        "instagram": "posted (reel 18005509266049275) with the 1.5 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "E02bQrcbY0g",
+        "url": "https://www.youtube.com/shorts/E02bQrcbY0g",
+        "uploaded_at": "2026-12-30T07:55:39+05:30"
       }
     }
   }

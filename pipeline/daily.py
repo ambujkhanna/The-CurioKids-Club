@@ -86,6 +86,11 @@ def load_state():
     return json.load(open(STATE)) if os.path.exists(STATE) else {"episodes": {}}
 
 
+def track_record(record, lang):
+    """Return the progress record for one language (EN is the legacy top-level record)."""
+    return (record.get(lang) or {}) if lang in ("hi", "es") else record
+
+
 def pick(state, forced=None):
     eps = []
     for f in sorted(glob.glob(os.path.join(EPDIR, "*", "episode.json"))):
@@ -515,9 +520,11 @@ def main():
             print("script problems:", probs); return 1
         forced = json.load(open(epf_, encoding="utf-8"))["id"]
         prev = state["episodes"].get(forced, {})
-        if (prev.get("hi", {}) if (globals().get("HI")) else prev).get("status") == "uploaded" and not dry:
-            summary(f"### ⚠️ `{SCRIPT}` was already uploaded ({prev.get('url', '')}). To post a new video, save the script under a new file name.")
-            print("already uploaded:", forced); return 1
+        lang = "hi" if HI else "es" if ES else "en"
+        track = track_record(prev, lang)
+        if track.get("status") == "uploaded" and not dry:
+            summary(f"### ⚠️ `{SCRIPT}` was already uploaded ({track.get('url', '')}). To post a new video, save the script under a new file name.")
+            print(f"already uploaded ({lang}):", forced); return 1
     target_day = None
     if "--auto" in args and ES and not CATEGORY and not LONG:  # the Spanish cron: one Spanish Short a day
         target_day = plan_es(state)
