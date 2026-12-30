@@ -294,3 +294,8 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - The latest OCR log review also isolated top-edge false/real detections of the CurioKids wordmark: `(Curio)`, `(Curie)` and `Club` at y≈45–53 in the 1080×1920 frame. This is the fixed brand logo, not caption text.
 - Moved all five shared CurioKids logo anchors from y=84 to y=120 in `pipeline/bg_line.py` and `pipeline/kit2d.py`, preserving its scale and styling while moving it below the 3% top safe margin. Hook/title overlap and final placement still require visual artifact inspection.
 - PR #72 commit: `701651b6318e83791442cdb5bc00ace43a25ae3a`. New baseline and EP113 preview workflows should rerun because both watch `pipeline/bg_line.py`.
+
+## 2026-12-30T22:45:00+05:30 — caption font-measurement consistency
+
+- Follow-up review of the caption-width implementation found that the optional Doodle caption style needed its font override to cover both vertical and 16:9 base ASS font declarations. Updated `pipeline/finish.py` so the measured font and rendered font remain aligned in either format.
+- PR #72 branch commit: `b2d1a3a99a0b7a53da67721b9e04172e573e83bf`. The latest baseline workflow run for the accumulated caption/logo fixes is queued/pending; final status depends on CI and new OCR reports.
