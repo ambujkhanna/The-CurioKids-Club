@@ -1743,7 +1743,7 @@
       "video_id": "fhq478Pk1uY",
       "url": "https://www.youtube.com/shorts/fhq478Pk1uY",
       "uploaded_at": "2026-12-29T22:40:37+05:30",
-      "thumbnail_checked": "2026-12-30T22:14+05:30 set"
+      "thumbnail_checked": "2026-12-30T07:56+05:30 set"
     },
     "ep039": {
       "es": {
@@ -1821,27 +1821,7 @@
         "status": "uploaded",
         "video_id": "E02bQrcbY0g",
         "url": "https://www.youtube.com/shorts/E02bQrcbY0g",
-        "uploaded_at": "2026-12-30T07:55:39+05:30",
-        "thumbnail_checked": "2026-12-30T22:14+05:30 set"
-      }
-    },
-    "ep041": {
-      "hi": {
-        "voices": "kokoro",
-        "title": "\u0939\u093e\u0925 \u0927\u094b\u0928\u0947 \u0915\u0940 \u0915\u0935\u093f\u0924\u093e | Wash Your Hands Rhyme \ud83e\uddfc Poem for Kids",
-        "rendered_at": "2026-12-30T22:06:04+05:30",
-        "duration_s": 82.26,
-        "publish_at_ist": "2026-12-31T03:00+05:30",
-        "thumbnail": "set (re-applied after posting: set)",
-        "playlist": "added (curiokids)",
-        "made_for_kids": "no",
-        "subtitles": "hi; en; titles: en",
-        "facebook": "posted (reel 1712117967631358), cover set",
-        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
-        "status": "uploaded",
-        "video_id": "_zj__gaR-dU",
-        "url": "https://www.youtube.com/shorts/_zj__gaR-dU",
-        "uploaded_at": "2026-12-30T22:13:45+05:30"
+        "uploaded_at": "2026-12-30T07:55:39+05:30"
       }
     }
   }

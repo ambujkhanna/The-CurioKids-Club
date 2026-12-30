@@ -104,4 +104,4 @@ Then run again with action *Next video (scheduled)* to upload it to YouTube and 
 - [ ] facts double-checked (it's for kids: keep it accurate, gentle and safe)
 - [ ] new file name for a new video, no spaces
 
-**Ending:** just before the subscribe line, add one line asking viewers to drop a topic in the comment section, e.g. `LEO: What should we explore next? Ask a grown-up to drop a topic in the comment section!`
+**Ending:** finish with a clear factual answer. A gentle parent-facing next step is optional (for example, asking a grown-up to explore another lesson). Do not ask children to comment, use pinned comments or DMs, share personal details, or leave the platform.

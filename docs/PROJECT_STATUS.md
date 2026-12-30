@@ -329,9 +329,24 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - No publishing, scheduling, queue, credentials or production settings were changed.
 
 
+## 2026-12-30T23:15:00+05:30 — visual QC review of five CurioKids baselines
+
+- Reviewed the contact sheets for EP012, EP027, EP050, EP066 and EP070 from run 52791207876. EP012/050/066/070 show coherent topic-specific progression and have no OCR safe-edge detections. Their MP4s are 1080×1920, 24 fps, with audio.
+- EP027 is 67.917s, 1080×1920, 24 fps, audio present. Its QC report flags one `Cor` OCR box at 16s with coordinates x=22/y=1345/w=443/h=135. Manual inspection of the extracted exact frame does not show text in that box; this is a suspected OCR coordinate/recognition false positive. Automated QC remains failed until investigated and rerun.
+- The 3% safe-edge threshold remains unchanged. No blanket suppression or manual pass override was added. No videos were uploaded or published.
+- The baseline workflow is not accepted until EP027 is corrected or the false positive is rigorously resolved and all five exact-head artifacts are regenerated.
+
+
 ## 2026-12-30T23:35:00+05:30 — CurioKids single-PR status and OCR sampling correction
 
 - CurioKids has one open implementation PR: #72. Closed PRs #64–#68 remain superseded; their intended QC/storyboard functionality is consolidated in #72.
 - Five baseline videos EP012/027/050/066/070 were rendered and contact-sheet reviewed. EP012, EP050, EP066 and EP070 pass media/OCR QC. EP027 is 67.917s, 1080×1920, 24 fps with audio, but the earlier run flagged one `Cor` OCR box at 16s (x=22/y=1345/w=443/h=135). The exact frame was manually inspected and no visible text appears inside the reported region; this remains a suspected false positive, not an accepted QC pass.
 - Updated OCR frame extraction to use accurate post-input seeking while keeping the strict 3% safe-edge threshold unchanged; added regression coverage. Latest technical checks pass on the new code. A fresh exact-head baseline and EP113 preview are running.
 - No publishing, uploading, schedule, queue, credential or production-setting changes were made. Do not provide the combined manual-review package until both channels' final outputs pass internal checks.
+
+
+## 2026-12-31T00:20:00+05:30 — EP113 manual review and title-fit fix
+
+- EP113 artifact from run 52801424412 passed automated media/OCR QC (74.083s, 1080×1920, 24 fps, AAC audio, zero edge boxes). Manual review found the long scene title “HOW A GENERATOR MAKES ELECTRICITY” clipped at the right edge of its title banner, a defect not detected by OCR safe-edge checks.
+- Corrected the shared episode-engine pill renderer to measure and shrink long titles to a single safe-width line before drawing; added a regression test with the exact clipped title. The 3% OCR safe-edge threshold remains unchanged.
+- Latest visual-scene, growth, planner and episode/queue checks pass on corrected title-fit head 877da56. A new EP113 render and five-episode baseline matrix are pending.

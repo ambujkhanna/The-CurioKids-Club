@@ -3,7 +3,7 @@
 Usage: python finish.py <frames_dir> <fps_of_frames> <out.mp4>
 """
 import re, json, os, subprocess, sys
-import numpy as np, soundfile as sf
+import numpy as np, soundfile as sf, skia
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
@@ -76,12 +76,18 @@ for ln in T["lines"]:
             words[-1] = ["CurioKids", words[-1][1], w[2]]
         else:
             words.append(list(w))
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) == 3 or w[0][-1] in ".,!?" :
-            chunks.append(cur); cur = []
-    if cur: chunks.append(cur)
+    from caption_layout import caption_chunks
+    doodle_caps = os.environ.get("DOODLE") == "1"
+    cap_size = 96 if doodle_caps else (74 if LONG else 82)
+    cap_font_name = "PatrickHand-Regular.ttf" if doodle_caps else "LilitaOne-Regular.ttf"
+    cap_font_path = os.path.join(os.path.dirname(HERE), "fonts", cap_font_name)
+    cap_typeface = skia.Typeface.MakeFromFile(cap_font_path)
+    cap_font = skia.Font(cap_typeface, cap_size) if cap_typeface else None
+    def _measure_caption(text):
+        return cap_font.measureText(text) if cap_font else len(text) * cap_size * 0.58
+    horizontal_margins = 840 if LONG else 120
+    max_caption_width = OUTW - horizontal_margins - 48
+    chunks = caption_chunks(words, _measure_caption, max_caption_width, max_words=3)
     for ci, ch in enumerate(chunks):
         c_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ln["end"] + 0.25
         for wi, w in enumerate(ch):
@@ -131,8 +137,8 @@ if _hk:
         _hu = " ".join(_w[:_best]) + "\\N" + " ".join(_w[_best:])
     _fs = 84 if len(_hk) <= 34 else 70
     ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
-if os.environ.get("DOODLE") == "1":
-    ass = [l.replace("Style: Cap,Lilita One,82,", "Style: Cap,Patrick Hand,96,") for l in ass]
+if doodle_caps:
+    ass = [l.replace("Style: Cap,Lilita One,82,", "Style: Cap,Patrick Hand,96,").replace("Style: Cap,Lilita One,74,", "Style: Cap,Patrick Hand,96,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")
 
 # ---------------------------------------------------------------- encode

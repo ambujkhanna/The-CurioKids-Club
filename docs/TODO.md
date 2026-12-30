@@ -497,6 +497,16 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Keep AInation PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.
 
 
+## 2026-12-30T23:15:00+05:30 — final baseline contact-sheet review
+
+- [x] Downloaded and inspected contact sheets for EP012, EP027, EP050, EP066 and EP070 from final-review run 52791207876.
+- [x] EP012, EP050, EP066 and EP070 pass technical QC: 1080×1920, 24 fps, audio present, no OCR edge boxes.
+- [ ] EP027 remains blocked by one OCR edge-box result at 16s (`Cor`, x=22, y=1345, w=443, h=135) against the unchanged 3% safe margin. Manual inspection of the exact 16s frame shows no visible text inside that reported box; the visible captions and board text appear inset. Treat as an OCR false-positive candidate, not as a passed QC result.
+- [ ] Investigate the EP027 Tesseract box/coordinate discrepancy and correct the detector or rendering only with evidence; do not reduce the 3% threshold or add a broad allowlist.
+- [ ] Re-render EP027 and re-run all five baselines on the final PR #72 head, then inspect exact-head contact sheets and OCR reports again.
+- [ ] Manual review package remains gated on all videos from both channels passing internal checks.
+
+
 ## 2026-12-30T23:35:00+05:30 — CurioKids single-PR and OCR precision follow-up
 
 - [x] Keep PR #72 as the only open CurioKids implementation PR; PRs #64–#68 remain closed as superseded, with their intended QC/storyboard changes represented in #72.
@@ -506,3 +516,12 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [x] Latest visual-scene, growth, planner, queue/episode and schedule checks pass on the accurate-seek change.
 - [ ] Inspect the new exact-head five-episode baseline run and confirm whether accurate seeking resolves EP027's false-positive box. Do not weaken the 3% threshold or broadly allowlist text.
 - [ ] Inspect EP113 render and all five baseline outputs before owner review. No upload/publish/scheduling changes.
+
+
+## 2026-12-31T00:20:00+05:30 — EP113 title-banner clipping correction
+
+- [x] Manual review of EP113 render 52801424412 confirmed 74.083s, 1080×1920, 24 fps, audio and no OCR edge boxes.
+- [x] Frame review found the scene pill title “HOW A GENERATOR MAKES ELECTRICITY” clipped at the right curtain. Updated the shared pill renderer to measure and shrink long labels to a single safe-width line before drawing; added a regression test using the exact title.
+- [x] Latest visual-scene, growth, planner and episode/queue checks pass on the corrected title-fit code (head 877da56).
+- [ ] Inspect new EP113 exact-head preview and five-baseline matrix; verify the generator title fits and EP027 no longer produces the uncorroborated OCR edge box after accurate frame seeking.
+- [ ] Do not accept the CurioKids pilot until both frame-level defects and all five baseline QC results are clean.

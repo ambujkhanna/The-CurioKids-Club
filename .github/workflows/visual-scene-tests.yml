@@ -6,8 +6,15 @@ on:
       - "pipeline/scenes.py"
       - "pipeline/episode_engine.py"
       - "pipeline/validate_episode.py"
+      - "pipeline/text_fit.py"
+      - "pipeline/visual_qc.py"
+      - "pipeline/visual_plan_audit.py"
+      - "tests/test_visual_text_fit.py"
+      - "tests/test_visual_qc.py"
+      - "tests/test_visual_plan_audit.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
+      - "docs/visual-qc/**"
       - ".github/workflows/visual-scene-tests.yml"
 
 permissions:
@@ -16,13 +23,21 @@ permissions:
 jobs:
   validate-visual-scenes:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check Python syntax
-        run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py
+        run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py pipeline/text_fit.py pipeline/visual_qc.py pipeline/visual_plan_audit.py
+      - name: Test safe text wrapping
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p "test_visual_text_fit.py" -v
+      - name: Test video QC screening
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p "test_visual_qc.py" -v
+      - name: Test storyboard plan audit
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p "test_visual_plan_audit.py" -v
+      - name: Audit selected baseline visual plans (warnings only)
+        run: PYTHONPATH=pipeline python pipeline/visual_plan_audit.py episodes/ep012-where-rain-comes-from/episode.json episodes/ep027-plants-make-food/episode.json episodes/ep050-why-astronauts-float/episode.json episodes/ep066-caterpillar-to-butterfly/episode.json episodes/ep070-seed-grows-into-tree/episode.json
       - name: Validate every episode
         run: python pipeline/validate_episode.py episodes/*/episode.json
