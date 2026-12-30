@@ -90,3 +90,11 @@
 - The first CurioKids matrix produced MP4s for all five episodes. EP070 rendered successfully after its Blender assets were generated, but post-render QC sampled beyond the final decodable frame and failed; the other four episode jobs succeeded.
 - PR #68 now uses the conservative final-frame sampling margin, and its QC test expectations have been updated. A fresh five-episode matrix and CI are running.
 - EP070 is not yet counted as accepted until automated QC passes and its artifact is inspected. No merge or publishing action performed.
+
+## 2026-12-30T19:40:00+05:30 — OCR diagnostics improved for precise layout fixes
+
+- Enhanced `pipeline/visual_qc.py` to preserve the actual OCR edge-box coordinates, dimensions and confidence in addition to the detected words. This is report-only; the 3% gate and its fail behavior are unchanged. Commit `c223b96299a3dbcc1dba78c88b26949cbbea9218`.
+- Added `pipeline/visual_qc.py` to the EP113 preview path filter so the same diagnostics are included for EP113; commit `9527cbd45df91cd89942df22bfbcae50ef380d15`.
+- The corrected contact-sheet workflow commit `af689ab59fb63e641539687c394fe7870e0b277e` is already running EP113 validation; core visual-scene, planner, publish-schedule and episode/queue checks passed on that head. The subsequent QC-reporting commits will produce the authoritative coordinate-rich reports and fresh baseline/contact-sheet jobs.
+- Next: use the exact box coordinates to fix source text/layout, rerun six videos and inspect the outputs. No manual review request until all six are internally ready.
+
