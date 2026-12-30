@@ -274,17 +274,6 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - The OCR labels identify the affected text fragments but do not provide frame coordinates in the log excerpt; source-level layout/frame inspection is still required. Do not suppress these detections or relax the 3% gate.
 - Fresh PR workflow run after the workflow change must confirm contact sheets are produced for all five baseline outputs. The previous render artifacts remain failed/candidate-only.
 
-- The first CurioKids matrix produced MP4s for all five episodes. EP070 rendered successfully after its Blender assets were generated, but post-render QC sampled beyond the final decodable frame and failed; the other four episode jobs succeeded.
-- PR #68 now uses the conservative final-frame sampling margin, and its QC test expectations have been updated. A fresh five-episode matrix and CI are running.
-- EP070 is not yet counted as accepted until automated QC passes and its artifact is inspected. No merge or publishing action performed.
-
-## 2026-12-30T19:40:00+05:30 — OCR diagnostics improved for precise layout fixes
-
-- Enhanced `pipeline/visual_qc.py` to preserve the actual OCR edge-box coordinates, dimensions and confidence in addition to the detected words. This is report-only; the 3% gate and its fail behavior are unchanged. Commit `c223b96299a3dbcc1dba78c88b26949cbbea9218`.
-- Added `pipeline/visual_qc.py` to the EP113 preview path filter so the same diagnostics are included for EP113; commit `9527cbd45df91cd89942df22bfbcae50ef380d15`.
-- The corrected contact-sheet workflow commit `af689ab59fb63e641539687c394fe7870e0b277e` is already running EP113 validation; core visual-scene, planner, publish-schedule and episode/queue checks passed on that head. The subsequent QC-reporting commits will produce the authoritative coordinate-rich reports and fresh baseline/contact-sheet jobs.
-- Next: use the exact box coordinates to fix source text/layout, rerun six videos and inspect the outputs. No manual review request until all six are internally ready.
-
 
 ## 2026-12-30T21:02:00+05:30 — remove case-colliding root progress/conversation duplicates
 
@@ -310,3 +299,12 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - Follow-up review of the caption-width implementation found that the optional Doodle caption style needed its font override to cover both vertical and 16:9 base ASS font declarations. Updated `pipeline/finish.py` so the measured font and rendered font remain aligned in either format.
 - PR #72 branch commit: `b2d1a3a99a0b7a53da67721b9e04172e573e83bf`. The latest baseline workflow run for the accumulated caption/logo fixes is queued/pending; final status depends on CI and new OCR reports.
+
+
+## 2026-12-30T21:49:26+05:30 — PR freshness audit and duplicate Phase 1 cleanup
+
+- Compared every open CurioKids PR branch directly with the live `main` ref. PRs #72, #68 and #59 are each 0 commits behind main; #64–#67 were also 0 behind before being closed. The common base for the refreshed branches was `720222ad0d89e74c38afcfcce197957fcd52e612`.
+- Closed PRs #64, #65, #66 and #67 as superseded, with an explanatory comment on each. PR #68 is retained as the consolidated Phase 1 QC/plan-audit baseline implementation; PR #72 is retained as the active renderer + EP113 + five-baseline validation branch. PR #59 remains open as the separate visual-quality roadmap handoff.
+- Exact-head PR #72 checks: growth, language badges, schedule, episode/queue, visual scene and visual planner tests passed. EP113 render-only and five-episode baseline render-only matrix are still running (run IDs 52788836174 and 52788836137); no visual acceptance is claimed yet.
+- PR #68 exact-head unit/validation checks passed; its five-episode baseline render matrix is queued (run 52788526449). Keep #68 unmerged until render outputs and integration with #72's newer shared `pipeline/visual_qc.py` implementation are resolved.
+- No production publishing, queue, schedule, credential or channel-setting changes were made. No PR was merged.
