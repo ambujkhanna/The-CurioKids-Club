@@ -138,7 +138,7 @@ if _hk:
     _fs = 84 if len(_hk) <= 34 else 70
     ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
 if doodle_caps:
-    ass = [l.replace("Style: Cap,Lilita One,82,", "Style: Cap,Patrick Hand,96,") for l in ass]
+    ass = [l.replace("Style: Cap,Lilita One,82,", "Style: Cap,Patrick Hand,96,").replace("Style: Cap,Lilita One,74,", "Style: Cap,Patrick Hand,96,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")
 
 # ---------------------------------------------------------------- encode
