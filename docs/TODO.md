@@ -448,3 +448,10 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [x] Remove duplicate lowercase root `conversation.md` and `progress.md` from `main`, retaining uppercase canonical files.
 - [ ] Refresh each open CurioKids PR branch against the cleaned `main`; remove case-only duplicates on each head and verify unique work is preserved.
 - [ ] Re-run CI on updated PR heads; do not merge without explicit owner approval.
+
+## 2026-12-30T21:35:00+05:30 — caption layout remediation
+
+- [x] Diagnose PR #72 OCR safe-margin failures from the actual per-frame text boxes; distinguish top wordmark detections from caption text reaching the horizontal frame edges.
+- [x] Implement font-measured caption chunking to keep phrase groups inside the available ASS caption width; preserve word timing and word highlighting.
+- [x] Add caption layout regression tests and include caption source/test files in both render-only workflow path filters.
+- [ ] Wait for updated PR #72 test/render workflows; inspect new contact sheets and OCR JSON for all six outputs. Keep 3% threshold strict.
