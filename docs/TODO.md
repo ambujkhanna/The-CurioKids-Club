@@ -476,3 +476,13 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Await PR #68 baseline matrix run 52788526449. Compare its `pipeline/visual_qc.py` implementation with #72 before deciding whether #68 can be closed or its unique plan-audit code should be ported.
 - [ ] Keep PR #59 open for roadmap/handoff review; it is current with main but is not part of the active render gate.
 - No merge or publishing action was taken.
+
+
+## 2026-12-30T21:52:43+05:30 — storyboard audit consolidated into the active CurioKids branch
+
+- [x] Port PR #68's unique storyboard-plan audit module, tests and usage documentation into PR #72.
+- [x] Extend PR #72's visual-scene workflow to validate text fit, OCR/video QC and storyboard-plan audit together.
+- [x] Close PR #68 as superseded after the port; #64–#67 remain closed as superseded. No merge was performed.
+- [ ] Validate the new PR #72 exact-head workflow runs (52790743550, 52790743563, 52790743570, 52790743591, 52790743595, 52790743700).
+- [ ] Wait for and inspect EP113 and all five baseline render artifacts from runs 52790743608 and 52790743601.
+- [ ] After latest render validation, decide whether PR #72 is ready for owner review; do not merge or publish without approval.
