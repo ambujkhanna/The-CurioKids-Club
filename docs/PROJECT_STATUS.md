@@ -308,3 +308,13 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - Exact-head PR #72 checks: growth, language badges, schedule, episode/queue, visual scene and visual planner tests passed. EP113 render-only and five-episode baseline render-only matrix are still running (run IDs 52788836174 and 52788836137); no visual acceptance is claimed yet.
 - PR #68 exact-head unit/validation checks passed; its five-episode baseline render matrix is queued (run 52788526449). Keep #68 unmerged until render outputs and integration with #72's newer shared `pipeline/visual_qc.py` implementation are resolved.
 - No production publishing, queue, schedule, credential or channel-setting changes were made. No PR was merged.
+
+
+## 2026-12-30T21:52:43+05:30 — consolidate visual-plan audit into PR #72
+
+- Ported the unique storyboard-plan audit from PR #68 into PR #72: `pipeline/visual_plan_audit.py`, `tests/test_visual_plan_audit.py` and `docs/visual-qc/VISUAL_PLAN_AUDIT.md`.
+- Updated PR #72's `.github/workflows/visual-scene-tests.yml` to run text-fit tests, OCR/video-QC tests, storyboard-plan tests, and a warning-only audit of the five baseline episode manifests together.
+- Closed PR #68 as superseded after the unique audit implementation was ported. PR #64–#67 were already closed as superseded. No PR was merged.
+- PR #72 latest head at this entry: `1254a72bb808079959416b6d3e61ddbb2bcaf5ee`; branch was 0 commits behind main before this documentation correction. New exact-head unit/validation workflows are running (run IDs 52790743550, 52790743563, 52790743570, 52790743591, 52790743595, 52790743700). EP113 and five-baseline render workflows are pending (52790743608 and 52790743601).
+- PR #59 remains the separate documentation roadmap PR. AInation PR #64 has been merged as a test-only regression improvement; AInation PR #11 remains open and current with main. AInation #35 remains intentionally unsynchronized due to 363 main-only commits and extensive conflicts.
+- No production publishing, queue, schedule, credential or channel-setting changes were made.
