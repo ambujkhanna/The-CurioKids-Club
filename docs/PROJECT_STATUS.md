@@ -274,3 +274,28 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - The OCR labels identify the affected text fragments but do not provide frame coordinates in the log excerpt; source-level layout/frame inspection is still required. Do not suppress these detections or relax the 3% gate.
 - Fresh PR workflow run after the workflow change must confirm contact sheets are produced for all five baseline outputs. The previous render artifacts remain failed/candidate-only.
 
+
+## 2026-12-30T21:02:00+05:30 — remove case-colliding root progress/conversation duplicates
+
+- Removed the lowercase root paths `conversation.md` and `progress.md` from the canonical `main` tree. The uppercase `CONVERSATION.md` and `PROGRESS.md` files are retained as the sole canonical copies; the duplicate lowercase paths had identical blob contents at the time of cleanup.
+- This addresses the macOS case-insensitive checkout collision that made Git status/checkout behave inconsistently. No application code, rendering behavior, channel state, queue, publishing credentials or production configuration was changed.
+- Open PR branches still need to be refreshed/cleaned individually; this main-branch tree fix does not rewrite their heads automatically. Keep PRs unmerged pending branch-level verification and CI.
+
+## 2026-12-30T21:35:00+05:30 — caption safe-width diagnosis and implementation
+
+- Inspected the latest PR #72 render-only OCR logs for EP012, EP027, EP050, EP066, EP070 and EP113. The detections are not all the same issue: some are the top wordmark, while others are word-highlight captions extending to the extreme left/right of the 1080px frame (for example PHOTOSYNTHESIS, STUDIED and fragments detected at x=0 or x=1080).
+- Root cause found in `pipeline/finish.py`: captions were grouped only by a three-word/punctuation rule, without measuring the rendered phrase width. This allowed long phrase groups to overflow the 60px ASS side margins.
+- Added font-measured, width-aware caption grouping in `pipeline/caption_layout.py`; integrated it into `pipeline/finish.py`; added regression tests in `tests/test_caption_layout.py`; and expanded both render-only workflow path filters so these changes retrigger the EP113 and five-baseline preview gates.
+- PR #72 branch commit: `ad3c3a552e5c18c21c4855f0b7eff1766db71698`; test fixture correction: `c9451c8b67d38b67d321a1619d57f00663cf1719`. The 3% QC threshold remains unchanged.
+- Latest CI triggered for the updated PR head is still queued/pending at this entry; do not mark the six outputs passed until new render artifacts and OCR reports confirm zero edge detections.
+
+## 2026-12-30T22:25:00+05:30 — correct top wordmark safe-area placement
+
+- The latest OCR log review also isolated top-edge false/real detections of the CurioKids wordmark: `(Curio)`, `(Curie)` and `Club` at y≈45–53 in the 1080×1920 frame. This is the fixed brand logo, not caption text.
+- Moved all five shared CurioKids logo anchors from y=84 to y=120 in `pipeline/bg_line.py` and `pipeline/kit2d.py`, preserving its scale and styling while moving it below the 3% top safe margin. Hook/title overlap and final placement still require visual artifact inspection.
+- PR #72 commit: `701651b6318e83791442cdb5bc00ace43a25ae3a`. New baseline and EP113 preview workflows should rerun because both watch `pipeline/bg_line.py`.
+
+## 2026-12-30T22:45:00+05:30 — caption font-measurement consistency
+
+- Follow-up review of the caption-width implementation found that the optional Doodle caption style needed its font override to cover both vertical and 16:9 base ASS font declarations. Updated `pipeline/finish.py` so the measured font and rendered font remain aligned in either format.
+- PR #72 branch commit: `b2d1a3a99a0b7a53da67721b9e04172e573e83bf`. The latest baseline workflow run for the accumulated caption/logo fixes is queued/pending; final status depends on CI and new OCR reports.
