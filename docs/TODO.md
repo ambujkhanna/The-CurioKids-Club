@@ -442,3 +442,26 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Full timeline/contact-sheet review: text/title safe areas, Franklin/Volta/Faraday portraits, science-lab visual differentiation, staged cause/effect animation, child-safe CTA, factual/story progression, narration/caption/scene sync and audio continuity.
 - [ ] Only after all internal gates pass, provide one consolidated manual-review package with direct downloadable MP4s and a short review checklist. Keep PR #72 unmerged until owner approval.
 
+
+## 2026-12-30T21:02:00+05:30 — repository case-collision cleanup
+
+- [x] Remove duplicate lowercase root `conversation.md` and `progress.md` from `main`, retaining uppercase canonical files.
+- [ ] Refresh each open CurioKids PR branch against the cleaned `main`; remove case-only duplicates on each head and verify unique work is preserved.
+- [ ] Re-run CI on updated PR heads; do not merge without explicit owner approval.
+
+## 2026-12-30T21:35:00+05:30 — caption layout remediation
+
+- [x] Diagnose PR #72 OCR safe-margin failures from the actual per-frame text boxes; distinguish top wordmark detections from caption text reaching the horizontal frame edges.
+- [x] Implement font-measured caption chunking to keep phrase groups inside the available ASS caption width; preserve word timing and word highlighting.
+- [x] Add caption layout regression tests and include caption source/test files in both render-only workflow path filters.
+- [ ] Wait for updated PR #72 test/render workflows; inspect new contact sheets and OCR JSON for all six outputs. Keep 3% threshold strict.
+
+## 2026-12-30T22:25:00+05:30 — wordmark placement follow-up
+
+- [x] Move the CurioKids top wordmark away from the 3% top frame edge (y=84 → y=120) in shared background and renderer paths.
+- [ ] Confirm the new renders have no top-edge logo detections and that the logo does not overlap the opening hook/title.
+
+## 2026-12-30T22:45:00+05:30 — caption implementation follow-up
+
+- [x] Keep caption font measurement aligned with the actual ASS font for both vertical and long-form Doodle variants.
+- [ ] Confirm latest PR #72 CI and six-episode OCR outputs after all caption and wordmark changes.
