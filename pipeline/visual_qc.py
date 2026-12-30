@@ -173,6 +173,7 @@ def ocr_sample(path: str, at: float, width: int, height: int,
             "word_count": len(words),
             "edge_text_box_count": len(edge),
             "edge_text": [word["text"] for word in edge[:12]],
+            "edge_text_boxes": edge[:12],
         }
     finally:
         try:
