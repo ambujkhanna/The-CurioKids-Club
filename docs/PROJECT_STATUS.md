@@ -288,3 +288,9 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - Added font-measured, width-aware caption grouping in `pipeline/caption_layout.py`; integrated it into `pipeline/finish.py`; added regression tests in `tests/test_caption_layout.py`; and expanded both render-only workflow path filters so these changes retrigger the EP113 and five-baseline preview gates.
 - PR #72 branch commit: `ad3c3a552e5c18c21c4855f0b7eff1766db71698`; test fixture correction: `c9451c8b67d38b67d321a1619d57f00663cf1719`. The 3% QC threshold remains unchanged.
 - Latest CI triggered for the updated PR head is still queued/pending at this entry; do not mark the six outputs passed until new render artifacts and OCR reports confirm zero edge detections.
+
+## 2026-12-30T22:25:00+05:30 — correct top wordmark safe-area placement
+
+- The latest OCR log review also isolated top-edge false/real detections of the CurioKids wordmark: `(Curio)`, `(Curie)` and `Club` at y≈45–53 in the 1080×1920 frame. This is the fixed brand logo, not caption text.
+- Moved all five shared CurioKids logo anchors from y=84 to y=120 in `pipeline/bg_line.py` and `pipeline/kit2d.py`, preserving its scale and styling while moving it below the 3% top safe margin. Hook/title overlap and final placement still require visual artifact inspection.
+- PR #72 commit: `701651b6318e83791442cdb5bc00ace43a25ae3a`. New baseline and EP113 preview workflows should rerun because both watch `pipeline/bg_line.py`.

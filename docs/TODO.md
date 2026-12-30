@@ -455,3 +455,8 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [x] Implement font-measured caption chunking to keep phrase groups inside the available ASS caption width; preserve word timing and word highlighting.
 - [x] Add caption layout regression tests and include caption source/test files in both render-only workflow path filters.
 - [ ] Wait for updated PR #72 test/render workflows; inspect new contact sheets and OCR JSON for all six outputs. Keep 3% threshold strict.
+
+## 2026-12-30T22:25:00+05:30 — wordmark placement follow-up
+
+- [x] Move the CurioKids top wordmark away from the 3% top frame edge (y=84 → y=120) in shared background and renderer paths.
+- [ ] Confirm the new renders have no top-edge logo detections and that the logo does not overlap the opening hook/title.
