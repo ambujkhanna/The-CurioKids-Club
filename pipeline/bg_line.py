@@ -76,7 +76,7 @@ def draw_bg(c, t):
     if SCIENCE_LAB:
         _science_lab(c, t)
         light_pass(c, t, (45, 830, 235, 365, 1))
-        K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
+        K.logo(c, 540, 120, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
         return
     import art
     if art.active():  # HD backdrop is already drawn behind the camera: only ground the characters and add the logo
@@ -84,12 +84,12 @@ def draw_bg(c, t):
         sh = P("#1B2A4A", a=0.18); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 12))
         c.drawRoundRect(skia.Rect.MakeXYWH(540 - 235, 84 - 40, 470, 80), 40, 40, sh)
         c.drawRoundRect(skia.Rect.MakeXYWH(540 - 235, 84 - 42, 470, 80), 40, 40, P("#FFFFFF", a=0.88))  # logo stays readable on dark or busy pictures
-        K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
+        K.logo(c, 540, 120, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
         return
     if KIDS:
         _kids_room(c, t)
         light_pass(c, t, (870, 930, 190, 250, -1))
-        K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
+        K.logo(c, 540, 120, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
         return
     if doodle.ON:
         draw_bg_doodle(c, t)
@@ -443,7 +443,7 @@ def _props(c, t):
     sh = skia.Path(); sh.moveTo(-66, -520); sh.lineTo(66, -520); sh.lineTo(40, -616); sh.lineTo(-40, -616); sh.close()
     c.drawPath(sh, P("#FFD23F")); c.drawPath(sh, P(INK, 6))
     c.restore()
-    K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
+    K.logo(c, 540, 120, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
 
 
 PANEL_VAR = os.environ.get("PANEL", "").strip().lower()  # kids look: stage | card | cloud | book (empty = automatic)

@@ -467,7 +467,7 @@ def draw_bg(c, t):
     # brand
     tf_ = LOGO_T
     k = 1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - tf_) / 0.5)) * math.pi) if t > tf_ else 0.0)
-    logo(c, 540, 84, 0.95 * k)
+    logo(c, 540, 120, 0.95 * k)
 
 
 SMOOTH_CAM = False  # set by the engine for the glass-card look
