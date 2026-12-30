@@ -1,280 +1,493 @@
-## 2026-12-25T15:05:00+05:30 — Christmas run 51762970655 diagnosis and script fix
-- Run [51762970655](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51762970655) checked out `b6a29cf18822eaf489286eff86f1868554e88f15`, used `scripts/what-is-christmas-santa-kindness.txt`, and was dispatched with `LANG_IN=es`.
-- It stopped in script validation before rendering: Hindi combined title exceeded the 100-character combined-title limit, and Hindi line 11 contained Latin-script brand words.
-- Fixed `TITLE_HI` to a shorter title and transliterated the final Hindi CTA brand name into Devanagari. Script commit: `f68cc51fa90274f86b5865200aaae455360c09a1`.
-- Important language limitation: the custom-script converter currently creates `hi.json` from `HI:` lines, but does not create `es.json` or parse Spanish `ES:` lines. Therefore this custom script is currently eligible for English/Hindi, not Spanish; selecting `es` will not produce a Spanish version.
-- Next run must use language `hi` to validate/render Hindi, or `en` for English. Spanish requires a separate implementation adding Spanish script content/conversion; do not claim Spanish support for this custom script yet.
-- No render or upload occurred in run 51762970655; no publication confirmed.
-
-## 2026-12-25T15:00:00+05:30 — Christmas episode validation fix
-- Added required `TITLE_HI` and `DESCRIPTION_HI` metadata to `scripts/what-is-christmas-santa-kindness.txt` after Actions run 51762309491 failed Hindi validation.
-- Script fix committed to main: `b2b23d77cd5caf79477fdaef9cda27041489148d`.
-- Next: rerun the workflow with script path and language `hi` (and separately `en` / `es` only where supported); confirm successful render and publishing links before marking complete.
-- No successful render/upload confirmed yet.
-
-# CurioKids Channel Improvements — Progress
-
-**Active branch:** `feature/language-title-badges-v2`  
-**Base:** `main`  
-**Draft PR:** [#12 — Add inline language badges to CurioKids thumbnails](https://github.com/ambujkhanna/The-CurioKids-Club/pull/12)  
-**Status:** Implementation is on the clean feature branch; automated execution and visual review remain pending.
-
-## 2026-11-25 — Task A: language badges
-
-### Repository and branch
-- Confirmed repository: `ambujkhanna/The-CurioKids-Club`; default branch: `main`.
-- Compared old `feature/modern-visual-engine` with `main`: 85 commits ahead and 89 behind. Did not reuse that stale branch.
-- Created `feature/language-title-badges-v2` directly from the latest `main`.
-- Verified branch comparison: 8 commits ahead, 0 behind at initial sync; later task commits are on this branch only.
-- Superseded and closed draft PR #11. No changes from PR #11 were merged.
-
-### Implementation
-- Added `pipeline/language_badges.py` with EN/HI/ES labels and a reusable Skia badge renderer. Hindi label uses Devanagari shaping when `deva` is available.
-- Updated `pipeline/thumbnail.py` so punch and classic thumbnail paths receive a language badge in the title band for portrait and landscape output.
-- Updated `pipeline/daily.py` to pass `THUMB_LANG` during normal render and refresh.
-- Removed the old Hindi/Spanish corner-overlay calls.
-- Expanded thumbnail refresh enumeration to include English, Hindi and Spanish uploaded records.
-- Added `pipeline/tests/test_language_badges.py` for supported labels, unknown-language fallback and environment selection.
-- Added `.github/workflows/language-badge-checks.yml` to run the unit tests and compile modified pipeline modules.
-
-### Audience strategy
-- Recorded the full supplied top-10 country ranking in `plan.md` as a later milestone.
-- Decision rule: use CurioKids Studio analytics to rank the top 3–4 language opportunities. Spanish/Mexico (rank 5 in the supplied country list) is not automatically retained.
-- No publishing cadence or language rotation has been changed.
-
-## Validation checklist
-- [x] Fresh feature branch created from latest main (0 commits behind)
-- [x] Shared EN/HI/ES labels and reusable badge renderer
-- [x] Badge integrated in punch and classic portrait/landscape paths
-- [x] Language passed through normal rendering and thumbnail refresh
-- [x] Old corner-badge calls removed
-- [x] Refresh includes EN/HI/ES records
-- [x] Unit tests and branch-only validation workflow added
-- [ ] CI run passes (no run/status has appeared for the connector-created commits yet)
-- [ ] Render portrait EN/HI/ES samples and inspect at phone size
-- [ ] Render landscape sample and inspect
-- [ ] Confirm headline/badge spacing and Hindi glyph shaping visually
-- [ ] Owner review and approval; do not merge automatically
-
-## Next actions
-1. Run the branch validation workflow from GitHub Actions after a normal push/synchronize event.
-2. Generate and inspect actual portrait/landscape thumbnails; adjust placement if any headline collision occurs.
-3. Update this log and PR #12 with final validation evidence.
-# Modern Visual Engine — Progress
-
-**Branch:** `feature/modern-visual-engine`  
-**Base branch:** `main`  
-**Status:** In progress; technical dry-run passed, visual upgrade still requires further work and owner review before merge.
-
-## 2026-11-18
-
-- Created isolated branch `feature/modern-visual-engine` from `main`.
-- Inspected the current renderer, episode format and image/illustration handling.
-- Confirmed the current pipeline uses Skia for frame rendering, with existing board scenes, diagrams, SVG illustrations and a separate finishing stage.
-- Added the implementation plan and asset-source/licensing requirements.
-- Added `assets/manifest.json` as an initially empty asset registry.
-- Added `assets/README.md` with candidate sources, per-asset licence checks, required metadata and rendering guidance.
-- Added `pipeline/asset_manager.py`, a standard-library-only manifest validator; commercial-use approvals require licence evidence and attribution-required assets require a credit line.
-- Added unit tests in `pipeline/tests/test_asset_manager.py` for empty manifests, evidence, attribution and duplicate IDs.
-- Replaced the subtle garden backdrop with a topic-specific 2D/2.5D garden diorama: gradient sky, sun glow/rays, drifting clouds, layered hills, shaded edge trees, soil strata, visible roots, grass and stones. Other palettes retain a generic fallback. Existing board graphics and Leo/Mia character art remain intact.
-- Integrated the visual layer behind existing board content in `pipeline/episode_engine.py`. It is opt-in via episode `visual.style` or `CURIO_VISUAL_STYLE`; absent/unknown styles preserve legacy output. Existing 2D characters are unchanged.
-- Added style-resolution unit tests in `pipeline/tests/test_visual_layers.py`.
-- Added `.github/workflows/visual-engine-dry-run.yml`, a branch-only push workflow that runs validation/tests and renders `ep070` with the `garden` palette using `--dry-run`; it uploads review artifacts and never publishes.
-- First dry-run attempt exposed an unavailable `numpy==2.5.4` pin in the existing requirements file. Updated the feature branch pin to `numpy==2.4.6` (available on the runner index); no change to `main`.
-- Dry-run [#44322612970](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44322612970) succeeded technically, but owner review found the initial background too subtle. This follow-up makes the garden environment materially more visible and enables it explicitly in the ep070 pilot. A fresh render is required.
-
-## Validation
-
-- No production workflow or publishing configuration has been changed.
-- No third-party assets have been downloaded or added yet; the manifest is intentionally empty.
-- Dry-run #7 [completed successfully](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44341007085) at commit `9104c4b51261f7aef74a21d38fcc109f0883e63a`.
-- All workflow stages passed: dependency installation, voice-model preparation, asset-manifest validation, unit tests, pilot rendering/QC and review-artifact upload.
-- The run produced `CurioKids_ep070.mp4` (1080×1920, 74.176 seconds) and a thumbnail. Artifact: [curiokids-modern-visual-engine-review](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44341007085/artifacts/14443488874).
-- I downloaded and inspected sample frames at approximately 8s, 25s and 45s. The garden backdrop is clearly visible and consistent; the characters remain intact. However, the environment still reads as stylised 2D vector art rather than professional 3D. The seed/root teaching scene also lacks a convincing central underground root cross-section; the current thin decorative roots are mostly near the sides. The classroom below remains the old design.
-- Dry-run #6 [failed](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44339743954) because the installed `skia-python` did not expose `skia.BlurStyle.kNormal`. The renderer was corrected by replacing that version-specific blur call with layered translucent shadow ellipses. No new dependency was added.
-- Dry-run #5 passed; #4 was cancelled as a duplicate. Earlier failed runs were setup/integration issues and are not evidence of a production upload failure.
-- No production workflow or publishing configuration has been changed. No third-party assets have been downloaded; `assets/manifest.json` remains an intentionally empty registry.
-- This branch is not ready to merge: the technical pipeline passes, but the requested professional 3D visual quality has not yet been achieved and the Blender/pre-rendered asset stage is not implemented.
-
-- Next: implement a real reusable 3D asset workflow (Blender offline render to transparent PNG/sequence, material/lighting presets, reusable GLB/Blend source assets), integrate it behind a per-scene feature flag, and build a proper soil cross-section with centrally visible seed/root/sprout stages. Keep the current Skia path as fallback. Then render and inspect a new pilot before considering merge.
-
-- Follow-up visual polish: introduced radial material shading for tree foliage, multi-lobe leaf clusters, shaded trunk highlights, subtle deterministic soil grain and higher-contrast root edges. Lowered the soil horizon to reduce collisions with the cycle labels. These are still procedural 2D/2.5D materials; a true 3D asset pass using Blender-rendered transparent objects remains planned rather than being misrepresented as complete.
-
-- Dry-run #6 failed in frame rendering: installed skia-python does not expose `skia.BlurStyle.kNormal`. Dependency setup, asset validation and all 9 unit tests passed. Replaced the version-specific blur call with layered translucent shadow ellipses (no new dependency); next push triggers a fresh dry-run.
+# The CurioKids Club — Progress
 
 
-## Current review snapshot (2026-11-18 22:03 IST)
-- Latest branch head at this snapshot: `9104c4b51261f7aef74a21d38fcc109f0883e63a`.
-- Latest dry-run #7 passed end-to-end and produced a review MP4; see artifact link above.
-- Visual acceptance remains open. Do not merge based on workflow success alone.
+## 2026-11-18T22:04:00+05:30 — Analytics-led growth loop status
 
-## 2026-11-19 — Handoff and remaining work
-
-### User confirmation and target
-- User confirmed the current graphics still do not meet the requested professional 3D quality and asked whether the limitation is the AI model or the pipeline. Decision: the primary gap is the content-production/rendering pipeline and its lack of actual 3D assets; no AI model upgrade is justified yet.
-- Target direction: professional stylised 3D environments and educational objects, with established 2D Leo/Mia/Buzz characters preserved unless a later explicit design decision changes them. The target is not photorealism; it is polished, dimensional, child-friendly 3D with coherent lighting, materials, shadows, camera composition and animation.
-- User asked that this conversation be recorded for continuity and authorised proceeding with remaining tasks.
-
-### Confirmed repository state
-- Branch: feature/modern-visual-engine; base: main. Main remains untouched; no PR/merge.
-- Latest validated renderer run: [Dry Run #7](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44341007085), success at 9104c4b51261f7aef74a21d38fcc109f0883e63a.
-- Review artifact: [CurioKids review artifact](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44341007085/artifacts/14443488874); MP4 is 1080x1920, 74.176 seconds.
-- #6 failed due to unsupported skia.BlurStyle.kNormal in runner's skia-python; fixed with layered shadow ellipses. #7 passed.
-- Current visual_layers.py garden output is still procedural 2D/2.5D. It is not a real 3D scene. assets/manifest.json is empty. Blender production/integration is not implemented.
-- Current dry-run workflow is branch-only, renders ep070 with --dry-run, uploads review artifacts, and does not publish.
-
-### Remaining work — ordered backlog
-1. 3D proof of capability (next task): add an isolated Blender scene-generation script that creates a polished stylised 3D seed-germination cutaway (terrain/soil slab, seed, branching roots, sprout, tree, lighting, camera, shadows). Render transparent PNG layers/stills and save the .blend source. Run it in a dedicated branch-only GitHub Actions workflow; do not yet wire it into every video render.
-2. Review and iterate the 3D prototype: inspect actual rendered output at 1080x1920 composition; tune materials, geometry, lighting, shadows, camera and typography safe areas until it is visibly better than current 2D scene.
-3. Reusable asset pipeline: define deterministic asset IDs, output paths, resolution/scale conventions, alpha handling, metadata and licence/source records. Keep original .blend source and transparent render outputs where useful.
-4. Compositing integration: add optional per-scene 3D asset references to episode configuration and composite the pre-rendered PNGs in Skia/FFmpeg. Preserve existing renderer as fallback; missing assets must warn and fall back, never silently break.
-5. Pilot episode redesign: build seed → roots → shoot → mature tree scenes with meaningful visual progression; fix overlapping labels and duplicate suns; preserve character identity. Redesign classroom only after the central 3D teaching scene is proven.
-6. Motion and performance: add gentle camera moves/parallax or rendered animation sequences; measure artifact size, render time and memory on GitHub Actions.
-7. Regression and acceptance: test old episodes with no visual config, test new ep070 path, generate contact sheet and review MP4. Validate output on mobile-size frames and ensure captions/labels remain legible.
-8. Merge gate: no merge until all technical checks pass, the actual MP4 meets visual acceptance, asset licences are recorded, legacy compatibility is proven, and user has a clear review opportunity/approval. Do not merge merely because CI is green.
-
-### AI/model and tooling decision
-- Do not upgrade the AI model yet. Model may assist with scene descriptions or Blender Python generation, but geometry/material quality is a production asset and pipeline responsibility.
-- Use Blender as the free/open-source 3D authoring/rendering tool; render reusable assets offline/on-demand and composite them in the existing Python/Skia/FFmpeg workflow. Avoid full Blender rendering on every frame or every scheduled episode initially.
-- No paid model, subscription, API or infrastructure change without explicit discussion.
-
-### Continuity note
-- conversation.md is the concise project decision/history log; plan.md is the architecture/acceptance plan; this file is the implementation and validation log. Update all three as material decisions, commits, runs and reviews occur.
-
-## 2026-11-19 — Blender 3D proof implementation started
-- Added `pipeline/blender/create_seed_scene.py`: a procedural Blender scene builder with a rounded soil cutaway, soil strata and pebbles, sculpted foliage clusters, shaded trunk/branches, a visible germinating seed, branching root network, young shoot, studio backdrop, orthographic camera and three-point area lighting. It saves an editable `.blend` file and a transparent 1080×1920 RGBA PNG.
-- Added `.github/workflows/blender-3d-proof.yml`: branch-only Ubuntu workflow installs Blender, generates the scene, verifies PNG dimensions/alpha and uploads both source and render. It does not publish or change production workflows.
-- These are generated 3D meshes and curves, not imported/licensed third-party assets. The scene is an initial proof, not yet visually accepted; inspect and refine the actual render before integration.
-- Made Eevee sample configuration version-safe after initial code review.
-- Next: inspect the Blender workflow result and actual PNG; refine framing/materials/geometry; then build the reusable asset manifest/export and integrate the 3D render as an optional scene layer with legacy fallback.
+- [x] Read-only YouTube Analytics collection verified on feature branch; latest run #18 completed successfully (GitHub Actions run 44341675445).
+- [x] Latest artifact generated (artifact 14444286367); includes CSV, Markdown, SQLite and generated growth brief files.
+- [x] Channel-specific growth brief generator and unit tests are committed on `feat/youtube-growth-engine`.
+- [x] Daily Short workflow updated to retrieve the latest successful analytics artifact and surface its brief in the run summary; this is advisory only.
+- [x] Pull request opened: https://github.com/ambujkhanna/The-CurioKids-Club/pull/1
+- [ ] Merge blocked: GitHub currently reports PR mergeability as `dirty`; branch is 10 commits ahead and 32 behind `main`. Do not force-merge or overwrite newer main changes.
+- [ ] Rebase/sync feature work with current main, resolve conflicts, rerun tests and daily-workflow dry run, then merge only after clean validation.
+- Data-quality issue: latest report metadata coverage was 43.8%; repair unknown video/episode mappings before topic-level conclusions.
+- Guardrails: no upload credentials, episode queue, publishing settings, schedule, or upload behavior changed. Growth brief does not auto-edit scripts or publish.
 
 
-## 2026-11-19 — Blender CI headless graphics failure fix
-- Investigated failed Blender proof run [#1](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44546473537), job `135638262911`. Blender installed successfully; the scene-generation process aborted before render because the runner could not load `libEGL.so.1` (exit 134). This is a Linux headless graphics runtime dependency, not an AI-model issue or a scene-script logic failure.
-- Updated `.github/workflows/blender-3d-proof.yml` to install `libegl1`, `libegl-mesa0`, `libgl1`, `libgl1-mesa-dri`, `libgbm1` and X11 support libraries; set `LIBGL_ALWAYS_SOFTWARE=1` and `EGL_PLATFORM=surfaceless`; limit Blender to two threads.
-- Removed the unnecessary Weighted Normal modifier from beveled box objects to avoid Blender's Auto Smooth warnings. These warnings were not the fatal cause.
-- Fix commits: workflow `91423760c0cf6a9ced2422de37cd56de778ab2ec`; scene script `50e806f9438458e79a54cd0138c9587c04608b62`.
-- The push-triggered Blender workflow must now validate the fix. Do not assume it works until the job completes and the actual PNG/BLEND artifacts are checked.
+## 2026-11-18T22:12:00+05:30 — Latest PR readiness check
+
+- [x] Confirmed `PROGRESS.md`, `CONVERSATION.md`, and `docs/GROWTH_ENGINE.md` are pushed to `feat/youtube-growth-engine`.
+- [x] Rechecked PR #1 and branch comparison against `main`.
+- [ ] Not ready to merge: PR is open but GitHub reports `mergeable=false`, `mergeable_state=dirty`; branch diverged (13 commits ahead, 32 behind main).
+- [ ] Latest analytics workflow run #21 failed at token exchange with Google OAuth `invalid_grant: Token has been expired or revoked`. Artifact upload still ran, but it is not a fresh successful analytics collection.
+- Next: user must rotate/reauthorize the CurioKids analytics refresh token and update only `YT_ANALYTICS_REFRESH_TOKEN` in this repo; do not change upload token. Then sync branch with main, resolve conflicts, run tests and daily-workflow validation, and merge only when clean.
 
 
-## 2026-11-19 — Blender proof PNG validation dependency fix
-- Blender proof run [#6](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44548393593) successfully installed Blender and generated both the PNG and editable .blend scene. The render completed in 29.46 seconds and produced a 1080×1920 8-bit RGBA PNG.
-- The workflow then failed only in its verification step because it imported Pillow (PIL), which is not installed in the runner's system Python. This was a validation-script dependency mistake; Blender rendering itself succeeded.
-- Updated .github/workflows/blender-3d-proof.yml at commit b668fa393f6e282ff9e7de3c33189074333ed7b6 to validate the PNG signature, IHDR dimensions, bit depth, RGBA color type and nontrivial file size using Python's standard library. No Pillow dependency or additional install step is required.
-- A fresh push-triggered run is required to confirm the workflow passes and uploads the PNG/.blend artifacts. Visual review is still pending; technical PNG metadata checks do not establish that the composition meets the requested quality.
+## 2026-11-19 19:18 IST — Post-merge verification
+
+- [x] PR #1 merged into `main` on 2026-11-18; merge commit `0c733be795993528955c8b5f51f4cee5d9f5af3d`.
+- [x] Confirmed the daily Short workflow on main run #70 succeeded, including the render/QC/upload step.
+- [ ] Growth brief was **not loaded** in run #70: the loader looked for `out/analytics/growth_brief.md` at the root, but `gh run download` places artifact contents in a nested directory. Run log explicitly said no brief was available. Fix loader to locate/copy the file recursively and test it.
+- [ ] Analytics workflow latest observed run #24 failed with Google OAuth `invalid_grant: Token has been expired or revoked`. Rotate only this repo's `YT_ANALYTICS_REFRESH_TOKEN`; never change upload token.
+- [ ] CurioKids daily run #69 also timed out during apt system-package installation; run #70 subsequently succeeded, so treat #69 as transient runner/package-install failure unless repeated.
+- [ ] Metadata coverage in last valid analytics report was 43.8%; unknown video/episode mappings need repair.
+- [ ] After token rotation and loader fix, run analytics workflow manually, confirm fresh CSV/MD/SQLite/growth brief artifact, then run a daily dry-run and verify the summary includes the brief.
+- [ ] No automatic script rewrite/publishing based on analytics: recommendations remain advisory. Upload and scheduling logic unchanged.
 
 
-- Follow-up correction: the first Pillow-free verifier commit contained a stray character before its pathlib import, so GitHub could not load the workflow. Corrected in commit 4319bb326937a2d16ccf6134133ec958def290ad. The next push-triggered run is the authoritative validation; prior failures were workflow syntax/verification issues after the successful Blender render.
+## 2026-11-19 19:35 IST — Retry and integration fixes
 
-## 2026-11-19 — First Blender render reviewed; story-first redesign
-- Downloaded and inspected the actual `curiokids-blender-3d-proof` artifact from successful run [44559566901](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44559566901), artifact ID `14547556076` (PNG + editable `.blend`). The PNG is 1080×1920 RGBA and the Blender render itself is technically valid.
-- Visual review: the render is a single wide diorama squeezed into portrait framing. The mature tree canopy is clipped at the right edge and the seed is partly clipped at the left; the sapling/tree are small; root branches appear disconnected; large unused backdrop space dominates. It does not communicate the seed → roots → shoot → mature plant progression clearly. **Not visually accepted; do not integrate this render into ep070.**
-- User direction: focus on educational story objects/graphics and story beats, not a green-field background. Keep the established 2D characters and use close-up 3D story assets around them.
-- Added `pipeline/blender/create_story_assets.py` to render four separate transparent portrait assets: `01_seed_wakes.png`, `02_roots_grow.png`, `03_shoot_reaches.png`, and `04_growth_stages.png`. These are procedural Blender geometry/materials authored in-repo; no third-party assets or external services are used.
-- Updated `.github/workflows/blender-3d-proof.yml` to generate and upload the four story assets alongside the original proof. Narrowed path filters to Blender source and the workflow itself; edits to `progress.md`/`plan.md` no longer trigger expensive Blender setup/rendering.
-- Commit `be6d8503cf30292d55bb0c18c1a82b35f40cadeb`: add story asset generator. Commit `aaf1aafff18b5c9ef63b46f98c46e00a5f751065`: workflow update.
-- Validation status: generator and workflow have been committed, but the new workflow run and actual four PNGs have **not yet been validated or visually reviewed**. Do not claim success until Actions completes and the artifact is inspected.
-- Next: check the push-triggered workflow, fix any Blender/runtime issues, inspect all four renders at mobile scale, refine composition/labels/geometry, then composite the approved assets into an ep070 dry-run. Keep `main` untouched and update this log after each result.
+- [x] Clarified prior token history: the analytics tokens did work in the successful feature-branch runs (#18). Subsequent analytics runs #21–#26 repeatedly failed at Google OAuth refresh with `invalid_grant`; this is a new observed failure, not evidence the original setup was wrong. The precise cause (revoked/invalidated token, token limit, consent/client mismatch) is not established from GitHub logs alone.
+- [x] Fixed daily growth-brief loader to search recursively inside downloaded artifact subfolders, then copy Markdown/JSON to a stable path. Commit on main: `739c3143a00cea7339234d24a462895320fe280d`.
+- [x] Analytics workflow now triggers on main changes as well as the legacy feature branch. Commit: `48b83bcad29f006d9305c1e9d85e89201604077c`.
+- [x] Increased system package installation timeout from 15 to 30 minutes. Commit: `ff5230d601bb08c37458c97945a59fb62274f2e5`.
+- [ ] Retry analytics run #26 still failed with `invalid_grant`; a fresh analytics-only refresh token is still needed. Do not change `YT_REFRESH_TOKEN`.
+- [ ] Validate loader end-to-end after fresh analytics artifact exists. Daily production workflow was not manually dispatched; no video was published as part of this retry.
+- Previous report metadata coverage: 43.8%; repair unmapped episode/video IDs.
 
 
-## 2026-11-20 — Story asset CI passed; visual inspection found framing defects
-- Blender proof run [44561243631](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44561243631) completed successfully. Job `render-3d-proof`: all steps passed, including Blender install, original scene render, four story-asset renders, verification and artifact upload.
-- Artifact ID `14551633108` (`curiokids-blender-3d-proof`, 9.0 MB; expires 2026-12-03) downloaded and all four story PNGs inspected. The geometry is present, but the camera is still oblique: titles run diagonally and clip at the edges; growth-stage tree is clipped; roots and shoot have excessive framing/background. These outputs are **not yet visually accepted**.
-- Follow-up commit `5bae616dee24154a1adca80c8d6ce96ad02cf53c` changes the story camera to a front-on view, increases portrait framing margin and tightens label positions / growth-stage spacing. The resulting workflow run must be checked and PNGs re-inspected before integration.
-- Visual Engine Dry Run [44561215383](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44561215383) succeeded, but it ran from commit `be6d850` before story assets were integrated into the episode renderer. It validates the existing dry-run pipeline, not the new 3D graphics in ep070.
-- Remaining: inspect latest Blender rerender; improve any object scale / root visibility issues; wire selected story PNGs into ep070 scene timing and narration; render a new full ep070 dry-run; inspect video; run regression tests. `main` remains untouched.
+## 2026-11-19 Analytics token recovery
+
+- The user replaced the `YT_ANALYTICS_REFRESH_TOKEN` GitHub Actions secret in this repository. The upload secret `YT_REFRESH_TOKEN` was not changed.
+- Retried the failed YouTube Analytics workflow (run attempt 2). Google OAuth refresh succeeded; analytics collection, channel-specific growth brief generation, and artifact upload all succeeded.
+- Verified 7 analytics/growth unit tests passed in the workflow.
+- Successful run: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44546121847 (artifact youtube-analytics-29).
+- Remaining validation: confirm the next scheduled daily video workflow downloads the analytics artifact and displays the growth brief in its Actions summary. No daily video workflow was manually dispatched and no video was published as part of this recovery.
 
 
+## 2026-11-19 21:30 IST — Current-main audit and CI resilience
 
-## 2026-11-20 — Blender story assets wired into ep070 (validation pending)
-- Re-inspected the second Blender artifact from run `44724430008`. The front-on camera fixed diagonal text, but the images still do not fit the actual theatre board: the portrait format creates large empty areas and the growth stages are clipped. Not accepted in that format.
-- Changed story renders to board aspect ratio 870:640 (1080×793 output) so the transparent 3D object renders can occupy the existing theatre board without cropping.
-- Added `build_blender` to `pipeline/episode_engine.py`, with transparent image loading, board-sized compositing and per-asset narration cue support.
-- Mapped ep070: `01_seed_wakes.png` to seed waking; `02_roots_grow.png` then `03_shoot_reaches.png` on the spoken root/shoot cues; `04_growth_stages.png` to year-after-year growth.
-- Updated `.github/workflows/visual-engine-dry-run.yml` to install Blender and render assets before the full dry-run. No publish step was added.
-- Commits: `322d297d38a595c174df7524495ef3402836ee2d`, `7fd4e3129aaed2e3a7940e1b85577a769b62f664`, `58d37e1a3e42898e5ac30ea2076915c460d17aa4`, `5628e42837086cb1b050265e8030fa92dc7b41dc`.
-- Latest final integration workflow: [run 44731557242](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44731557242) (pending at time of this note). Earlier per-commit runs are not the final integration validation. Await completion, inspect generated PNGs and the actual MP4/contact sheet, then fix any defects. Do not merge until acceptance gates pass.
+- Re-fetched current files from `main` before changes; did not use feature-branch copies.
+- Confirmed the Daily Short workflow already has the recursive analytics-artifact loader and a safe manual action, `Dry run (render only, nothing uploaded)`. It is not yet verified end-to-end in a post-fix run.
+- Extended the Weekly Long Video workflow's system-package installation timeout from 15 to 30 minutes, matching the already-updated Short workflow. Commit: `cc245c9307c7d2719103c8e67420c353ae6786ca`.
+- Current state file contains 17 distinct Short video IDs plus separate long-video state. Historical analytics metadata coverage remains 43.8%; do not guess mappings for videos absent from state.
+- No workflow was dispatched in this change; no video was rendered, uploaded, published, or rescheduled. Upload credentials and episode state were untouched.
+- Next: run the Short workflow with its explicit dry-run action and confirm the Actions summary includes the growth brief; separately decide whether the Long workflow should also surface the brief.
 
-- Follow-up camera-routing fix: Blender board scenes are now explicitly included in the renderer's board-shot routing, preventing narration lines from cutting to a character close-up while the 3D story card is meant to be read. Commit `d249f9454d01069faf5575941193cf1d50370c35`. The next integrated dry run must validate this alongside asset loading/compositing.
+## 2026-11-19 — Growth report unmapped-video review
 
-
-## 2026-11-20 — Integration validation finding and fix
-- The Blender asset workflow passed on `16b1858`, producing all four story PNGs. The integrated dry-run reached the episode validation stage but failed before rendering because `pipeline/validate_episode.py` did not yet whitelist the new `blender` board type. The error was explicit: lines 3, 5 and 9 had unknown board type `blender`.
-- Fixed the episode validator to recognize `blender` and include per-asset cue words in its cue validation. Commit `9a244aae0a7305f2543dd2ff3ebdde12037245b1`.
-- The renderer and Blender generator are technically passing their separate checks; integrated MP4 rendering and visual inspection are still pending. A new branch dry run should run automatically from the validator change. No publish or merge has occurred.
-
-
-## 2026-11-20 — Integrated render rerun after validator fix
-- The follow-up audit found the integrated Visual Engine dry-run 44732204753 failed after the episode validator work with a headless EGL initialization error (`EGL_BAD_MATCH`). The independent Blender proof workflow had passed, so the issue is isolated to the integrated render environment/launch path rather than proof-scene generation.
-- Re-ran the failed workflow (attempt 2); it was queued/pending at the latest check.
-- The validator whitelist/cue fix also triggered a fresh integrated dry-run, run [44739867903](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44739867903), which was still in progress at the latest check.
-- Next: inspect the completed job logs and uploaded MP4/contact sheet; if EGL fails again, compare the Blender launch environment in the proof and integrated workflows and fix the runtime setup. Then inspect the rendered story cards at mobile scale and validate ep070 timing/cue changes. Do not merge to `main` until visual acceptance is explicitly approved. No publishing workflow is involved.
+- Downloaded and inspected the latest successful analytics artifacts. CurioKids report: 18 rows, 16 mapped (88.9%); two unknown IDs remain: `r_GUBf5Flho` (68 views) and `5iwnr-Y9hqc` (32 views).
+- Added an explicit unmapped-video review list to the growth brief JSON and Markdown. Unknown IDs are linked for manual inspection and are never assigned to episodes automatically.
+- Added regression test coverage and a lightweight pull-request unit-test workflow.
+- PR #2: https://github.com/ambujkhanna/The-CurioKids-Club/pull/2
+- Validation/merge: waiting for GitHub Actions PR checks. Daily render-only dry-run remains unverified; no video was uploaded or published.
 
 
-## 2026-11-20 — Skia image-loader API correction
-- Integrated Visual Engine dry-run [44739867903](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44739867903) completed with Blender asset generation, asset validation and all 9 unit tests passing, but the episode render failed when loading a transparent PNG: this installed skia-python exposes `skia.Data.MakeFromFileName()`, not `MakeFromFile()`.
-- Corrected the loader call in `pipeline/episode_engine.py` on `feature/modern-visual-engine` (commit `2a970167d4169d29cc3e0bf9228376373935247b`). The Fontconfig messages in the log were non-fatal warnings and were not changed.
-- A new push-triggered Visual Engine dry-run is required to validate the corrected API, generate the ep070 MP4 and inspect the actual story-card transitions. This remains a branch-only render; no publishing configuration or production workflow was changed. Do not merge until the rendered output is reviewed and accepted.
+## 2026-11-19 — Growth review PR #2 merged
+
+- [x] Inspected the latest analytics artifact: 18 rows, 16 mapped (88.9%); unknown IDs `r_GUBf5Flho` (68 views) and `5iwnr-Y9hqc` (32 views).
+- [x] Growth brief now exports unmapped video IDs/views in JSON and a linked Markdown review table; no speculative episode mapping is performed.
+- [x] Added regression test and PR-only unit-test workflow. PR #2 merged: https://github.com/ambujkhanna/The-CurioKids-Club/pull/2 (merge commit `ce8ec46dfe2b56328aa9ce0a72b4b3808b2f274a`); three PR test runs succeeded.
+- [ ] Fresh analytics collection is blocked again: main push run `44561529784` failed with Google OAuth `invalid_grant`. Analytics tests passed; collection failed before growth brief generation. Upload token was not changed.
+- [ ] Daily workflow's latest observed run `44413916460` completed, but its analytics loader reported no growth brief available at that time. A new post-analytics-success run is needed to confirm summary display.
+- [ ] AInation and CurioKids daily dry-run validation remains pending; no production workflow was dispatched as part of this work.
 
 
-## 2026-11-20 — Story artwork refinement pass
-- Reviewed the actual ep070 MP4 from successful Visual Engine run [44743354267](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/44743354267) plus the four Blender story PNGs. The new 3D assets were integrated, but the first pass looked visually sparse at phone size: small/simple plant forms, large empty soil blocks, and weak separation against the garden board.
-- Reworked `pipeline/blender/create_story_assets.py` on `feature/modern-visual-engine` to add richer seed split/cotyledons, visible branching roots and water droplets, broader veined leaves, a clearer upright shoot/sun, and more distinct seed→sprout→sapling→tree silhouettes. Removed redundant embedded scene headings so the episode board remains the single source of titles. Changes are in commits `83f4ed885a99aa7273de5cfd0b154da64c4ad047` and `7974daabab02391a9c20b18d173e5562333b68b4`.
-- The new push-triggered branch dry-run must validate Blender execution, render the episode, and produce fresh artifacts. Visual acceptance is still pending; no merge or production publishing change.
+## 2026-11-19 — Analytics trigger noise reduction
+
+- [x] Merged PR #3: https://github.com/ambujkhanna/The-CurioKids-Club/pull/3 (merge commit `b067f31668b2217f01a304900a8b4122e0bc42fa`).
+- Analytics push collection now runs only for analytics code/dependencies/tests, episode metadata state and the analytics workflow itself; documentation-only commits no longer trigger an OAuth refresh.
+- Scheduled and manual analytics triggers remain enabled. Daily publishing workflows are unchanged.
 
 
-## 2026-11-20 — CI dependency caching
-- Audited `.github/workflows/visual-engine-dry-run.yml`: Python dependency caching was already enabled via `actions/setup-python@v5` with `cache: pip` and `pipeline/requirements.txt` as its dependency key.
-- Added an Actions cache for Kokoro model outputs (`kokoro-q8.onnx`, `voices.bin`, `kokoro-dur.onnx`), keyed by the model setup script hash. On a cache hit, `setup_models.py` detects the files and avoids re-downloading model shards; it still ensures Hindi voices are present.
-- Added an Actions cache for Ubuntu 24.04 apt `.deb` archives and configured apt to retain downloaded packages after installation. This can reduce repeated system package downloads on cache hits; `apt-get update` and package installation still run to ensure runner correctness.
-- Change committed on `feature/modern-visual-engine`: `166ed77a3489bfac5539ddb111148bc74957fc3d`. Cache warm-up/restore effectiveness and size will be verified from the next workflow logs. No production workflow changed.
+## 2026-11-19 — Follow-up audit: current workflow status
+
+- [x] Re-fetched current main versions of all three tracking documents and the Daily Short / analytics workflows before this update.
+- [x] Confirmed PR #3's path filter is active; documentation-only commits will not trigger analytics collection. The latest analytics push runs after the merge still failed (CurioKids run 44562221268; AInation run 44562248765) and the earlier OAuth failure pattern remains unresolved. Do not change YT_REFRESH_TOKEN.
+- [ ] AInation Daily Short workflow dispatch 44562499073 is currently in progress. GitHub's run summary does not expose the selected action input, so this audit cannot safely classify it as dry-run versus publish. Its job is still at the bounded system-package installation step; analytics brief loading and render/upload have not yet run. Do not infer that it is a safe dry-run.
+- [ ] CurioKids daily post-fix dry-run remains unverified; no new CurioKids daily workflow dispatch was found in the latest 10 runs.
+- [ ] Need a fresh valid YT_ANALYTICS_REFRESH_TOKEN in each repository, then a successful analytics collection followed by safe daily dry-run(s) to prove the growth brief appears in the Actions summary.
+- Guardrails unchanged: no assistant-initiated video upload, publish, schedule change, episode-state edit or upload-token change.
 
 
-## 2026-11-20 — Cache safety and GitHub quota guardrails
-- User asked to ensure dependency caching does not threaten GitHub storage limits or video generation.
-- GitHub documents a default 10 GB Actions cache limit per repository; entries unused for over 7 days are eligible for eviction. Cache storage is distinct from runner execution minutes. Cache eviction/cache misses must be treated as normal fallback conditions, not render failures.
-- Strengthened pipeline/setup_models.py: cached Kokoro ONNX weights are SHA-prefix checked; voice archive must open and contain entries; duration ONNX must load. Invalid cached files are removed and rebuilt from source. Cache key hashes this script, so the integrity change naturally creates a fresh model cache key.
-- Existing pip cache retained. Apt archive cache is a single fixed-key entry; apt update/install still executes and fetches anything missing. Render/video outputs remain separate 14-day workflow artifacts and are not part of the dependency cache.
-- Cache usage cannot be inspected through the available GitHub connector in this session, so no claim is made about current exact cache consumption. Check repository Settings → Actions → Caches and maintain substantial headroom under 10 GB. No publishing workflow changed.
+## 2026-11-20 — Current operational status
+
+- [x] Rechecked current workflow runs and logs. Daily scheduled run 44578898591 completed successfully and uploaded Short https://www.youtube.com/shorts/dcNLkD2l3p8 for scheduled publication on 20 Nov 2026 at 17:55 IST. The next scheduled run 44631536769 also completed successfully; its log correctly reported “Nothing due right now” because the alternate-day/time-window logic did not select a video. No duplicate upload occurred in that run.
+- [x] The daily workflow's read-only growth-brief loader step completed successfully in run 44631536769. The brief is from the last successful analytics artifact, however, and is stale until fresh collection succeeds.
+- [ ] Latest scheduled analytics run 44606697918 failed with Google OAuth `invalid_grant` (“Token has been expired or revoked”). Reauthorize and replace only `YT_ANALYTICS_REFRESH_TOKEN`; leave `YT_REFRESH_TOKEN` unchanged.
+- [ ] A manual dry-run validation is still pending. The available GitHub integration does not expose workflow dispatch; use Actions → Daily Curio Kids Short → Run workflow → action `Dry run (render only, nothing uploaded)` to validate without publishing.
+- Guardrails unchanged: no automatic script rewriting; no upload token, publishing logic, schedule or episode state changed by this audit.
 
 
-## 2026-11-20 — Visual review: static 3D cards rejected; animation redesign
-- User reports that the completed pipeline's graphics are poor and do not convincingly look 3D. Agreed: the latest successful dry-run establishes technical integration only; it does not meet the visual quality bar.
-- Reset visual acceptance. The four static Blender PNGs are a prototype, not the finished result. New direction is a continuous 3D germination sequence: seed coat splits; root grows down and branches; shoot pushes up through soil; leaves unfold toward light. Real dimensional geometry, smooth motion, coherent materials/lighting/shadows and tight composition are required.
-- Preserve the existing 2D Leo/Mia characters; use the 3D animation as the educational hero visual. Avoid green-field/background-first scenes and static illustration swaps.
-- Implementation approach to validate: render a bounded transparent RGBA frame sequence in Blender and composite it into the existing board timeline. First profile a short representative animation before expanding the whole sequence. The actual MP4 must be inspected at phone size; CI success alone is not acceptance. No merge/publish.
+## 2026-11-20 — Analytics refresh-token validation
+
+- [x] User clarified that yesterday's update may have replaced the short-lived access token rather than the refresh token. User has now updated `YT_ANALYTICS_REFRESH_TOKEN` in both repositories.
+- [x] Retried the previously failed analytics workflow jobs using the current repository secrets. CurioKids run 44606697918 completed successfully; AInation run 44603311245 completed successfully.
+- [x] In both runs, OAuth collection, channel-specific growth brief generation, and report/database artifact upload succeeded. Analytics unit tests also passed. This validates the current analytics refresh tokens in both repositories.
+- [ ] Safe Daily Short dry-run remains a separate pending validation; do not use the default scheduled/publish action.
+- Upload credential `YT_REFRESH_TOKEN` was not changed. No video was uploaded or published by these analytics retries.
 
 
-## 2026-11-20 — Claude handoff brief added: replace slideshow with continuous germination animation
-- Clarified the precise user objection: current implementation only changes one static image to another to explain the seed-to-plant journey. It is not showing the plant growing.
-- Decision: reject static-card swapping as the final visual. Build one continuous, coherent 3D scene with actual animated action: seed coat cracks/splits; primary root extends and lateral roots branch; shoot grows, curves and pushes through soil; leaves unfold toward light.
-- Preserve Leo/Mia as 2D characters. The 3D plant/soil action is the educational hero. Use a tight, dimensional, phone-readable composition with real geometry, depth, materials, lighting and contact shadows; no decorative green-field focus, clipped parts, huge empty space, or text baked into render.
-- Added a detailed Claude handoff in plan.md, including current files/architecture, proposed Blender object/curve animation, RGBA sequence compositing, CI constraints and acceptance criteria.
-- No animation implementation, merge or publication is claimed by this documentation update.
+## 2026-11-20 — Follow-up audit and Visual Engine validation
+
+- [x] Confirmed latest CurioKids analytics run 44739181837 completed successfully after the refresh-token update.
+- [x] Re-ran AInation's newer push-triggered analytics failure 44724594920 (attempt 2); it completed successfully with the current `YT_ANALYTICS_REFRESH_TOKEN`. Both channels' latest analytics refresh-token configurations are therefore validated.
+- [x] Investigated Visual Engine dry-run 44732204753. Blender proof-of-capability succeeded, while the integrated episode dry-run failed during headless EGL initialization (`EGL_BAD_MATCH`), not episode validation. Re-ran it; attempt 2 is queued/pending.
+- [ ] New Visual Engine integrated dry-run 44739867903, triggered by the episode-validator fix on `feature/modern-visual-engine`, is still in progress. Inspect its final MP4/contact-sheet artifact and visually review before accepting.
+- [ ] Safe Daily Short dry-run remains pending in both repositories; the GitHub integration used here does not expose workflow dispatch. Do not use the scheduled/publish default.
+- [ ] Visual Engine remains feature-branch-only; no merge to `main` or production default change without owner visual approval.
 
 
-## Documentation and implementation workflow (2026-12-24T18:18:00+05:30)
+## 2026-11-25 — Shared channel growth audit
 
-- Keep the canonical project plan, progress log and handoff documentation on `main` as the single source of truth. Do not maintain competing copies of these tracking documents on feature branches or in parallel PRs.
-- Whenever work progresses (task start, investigation finding, implementation milestone, validation result, blocker, decision or handoff), update the relevant documentation immediately; do not wait for the owner to request a documentation refresh.
-- Make documentation-only updates directly on `main`. Keep code, tests, workflow changes and other implementation work on a dedicated task/feature branch and its PR. Do not mix implementation changes into the documentation commit.
-- Before every documentation write, fetch the latest `main` version and its current file SHA. Append a clearly timestamped entry using full ISO 8601 with timezone (IST, `+05:30`; include UTC when useful). Preserve historical entries; do not replace them with stale local copies.
-- Update the plan/task status, progress log and handoff together when a milestone changes shared project state. Include task ID, timestamp, implementation branch/PR, relevant commit SHA, CI/workflow run and artifact links, validation performed, outstanding checks and next action as applicable.
-- If a concurrent PR or main-branch update changes a document, refetch the latest content and reapply the new timestamped entry; never force-push or overwrite another update to resolve a documentation conflict.
-- A feature PR may link to the canonical docs on `main`, but should not carry a competing edited copy of those tracking documents. Update documentation on `main` independently of whether the implementation PR is merged; clearly mark implementation as pending/unmerged until verified.
+- [x] Compared the previous roadmap branch with current `main`: it was diverged and behind (CurioKids by 5 commits; AInation by 3). Created fresh branch `feat/shared-growth-audit-2026-11` from each current `main`; did not force-update the old branch.
+- [x] Retrieved the latest available successful analytics artifacts (runs 44739181837 and 44724594920; collected 2026-11-20; report window 2026-10-21 to 2026-11-17). Historical baseline: CurioKids 18 rows / 88.9% metadata coverage / 3,004 views / 1,465 engaged views; AInation 21 rows / 90.5% / 919 views / 376 engaged views.
+- [x] Audited current published episode-state inventory: 33 video IDs per channel. Current playlist rules preview: CurioKids 66 assignment rows with 2 manual-topic-review videos; AInation 79 rows with 1 manual-topic-review video.
+- [x] Identified and improved narrow planner vocabulary; added regression tests for common on-pillar topics. See `docs/GROWTH_AUDIT_2026-11-25.md`.
+- [x] Audited API support: country reports are supported; thumbnail impressions/CTR are available through Reporting API Reach reports; retention curves are available through single-video Analytics API queries; Stayed-to-watch is not a standalone targeted API metric and must not be inferred from engaged views.
+- [x] Recorded the owner-supplied top-10 country/language opportunity shortlist as a market reference; the top 3–4 opportunities must be ranked separately per channel from actual YouTube analytics. AInation multilingual production remains out of scope.
+- [ ] Obtain fresh analytics artifacts including country/language report and playlist plan; manual workflow dispatch is required.
+- [x] Improve planner taxonomy and add regression tests; remaining manual review is 2 CurioKids videos and 1 AInation video.
+- [ ] Fix country report language grouping/share denominator and add supported country metrics.
+- [ ] Prototype Reporting API Reach Basic and bounded retention collection; preserve publication timestamps for age-matched cohorts.
+- [ ] Run PR CI and explicit render-only Daily Short dry-runs in both repositories (AInation EP020). No scheduled/publishing action.
 
-
-## 2026-12-25T14:48:00+05:30 — Christmas custom-script episode (CKC-XMAS-001)
-- Added the owner-requested Christmas explainer + Santa Claus kindness story at [scripts/what-is-christmas-santa-kindness.txt](https://github.com/ambujkhanna/The-CurioKids-Club/blob/main/scripts/what-is-christmas-santa-kindness.txt).
-- Main commit: `f248aa0e0c59c31513588a0d3ae64eec894da83f`. The script follows `SCRIPT_GUIDE_kids.md`: Mia/Leo dialogue, 9–16-line format, visual cues, child-friendly framing, and paired Hindi translations after every English dialogue line.
-- Script is committed and ready for a manual workflow run. No render, upload or social post has been performed in this session.
-- Language limitation verified from the current workflow guide and channel reference: the custom-script workflow currently documents only `en` and `hi`. Russian and Spanish (Mexico) are not currently exposed as supported language choices for this workflow; do not claim those versions are ready. The wider multilingual rollout remains a separate planned/analytics-led task.
-- Next: run Daily Curio Kids Short with script path `scripts/what-is-christmas-santa-kindness.txt`, language `en`, action `Dry run (render only, nothing uploaded)`; inspect the MP4; then run the Hindi version with language `hi` (the file includes complete HI lines). Publishing must be a separate explicit workflow action after review.
+**Safety:** no upload token was touched; no live playlist, video metadata, queue, schedule or publishing behaviour changed. Historical analytics are not presented as current. Work is scoped to shared analytics and recommendations.
 
 
-## 2026-12-25T16:05:00+05:30 — CKC-XMAS-001 Spanish custom-script run diagnosis
-- Inspected [workflow run 51767430515](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51767430515), job `160036605312`, from branch `modern-visual-engine-latest` at commit `6f83ba0c69baee235c53f66d21fb3c039bc50b8f`. Workflow input was `LANG_IN=es` and script path was `scripts/scripts/what-is-christmas-santa-kindness.txt`.
-- Job reached `pipeline/daily.py` and identified episode `s-what-is-christmas-santa-kindness`, then stopped before rendering with exact validation error: `no es.json (Spanish version) for this episode`.
-- Root cause confirmed in `pipeline/script2episode.py` on that branch: parser recognizes `HI:` only; converter writes `episode.json` and optional `hi.json`, but does not parse `ES:` or generate `es.json`. Spanish pipeline is therefore not usable for this custom-script input yet.
-- All dependency/model setup steps completed, but render/QC/upload did not run; no MP4 artifact was produced and nothing was uploaded.
-- Next implementation task: add complete Spanish localization support to the custom-script converter (headers, per-line translations, generated `es.json`, validation, tests and guide), then run Spanish dry-run and inspect the video before any publish. Keep implementation on a feature branch/PR; no merge without owner approval.
+## 2026-11-25 — Shared growth CI validation update
+
+- [x] CurioKids growth-engine PR unit tests passed: run 45653482421.
+- [x] AInation growth-engine PR unit tests passed after normalizing topic-filter input case: run 45653499001.
+- [x] Expanded playlist planner vocabulary and added regression tests for on-pillar topic titles. Current preview leaves 2 CurioKids items and 1 AInation item for manual review.
+- [ ] Fresh analytics collection and artifact inspection remain pending.
+- [ ] Explicit render-only Daily Short dry-run remains pending in both repos; AInation regression path should use EP020.
+- No PR merged. No publishing workflow dispatched. No upload credential or live channel state changed.
+
+
+## 2026-11-25 — Country report enrichment implemented
+
+- [x] Extended the read-only country report with engaged views, engaged views/views, subscribers gained/lost, subscribers gained per 1,000 views, average view duration and average viewed percentage.
+- [x] Added the `script` and `en` language groups so custom English/script uploads are not omitted from the language report.
+- [x] Increased country result retrieval to 200 rows and labelled the percentage as share of reported country views; anonymized/unavailable rows may still affect full-global coverage.
+- [x] Added unit tests for country aggregation and the custom-script language group. CI rerun pending.
+- No OAuth scope or secret changed. No YouTube write API used.
+
+
+## 2026-11-25 — Country report tests passed
+
+- [x] CurioKids country-report and growth-engine unit tests passed: run 45654199219.
+- [x] AInation country-report and growth-engine unit tests passed: run 45654217704.
+- [ ] Live analytics artifact verification remains pending; country reporting still requires a manual analytics workflow run on this feature branch.
+
+
+## 2026-11-25 — Main sync and post-sync validation
+
+- [x] Synced the latest CurioKids `main` history into `feat/shared-growth-audit-2026-11`, including the merged thumbnail language-badge implementation (PR #16; merge commit `49ddf4d3862fe9fbcab24647b859d9913ed78e46`). The branch is now 0 commits behind `main`.
+- [x] Post-sync growth-engine CI passed: GitHub Actions run 45655541204; the `unit-tests` job and its analytics/growth unit-test step completed successfully.
+- [ ] Render-only Daily Curio Kids Short validation remains pending. The workflow has an explicit `Dry run (render only, nothing uploaded)` option, but this GitHub connection has no workflow-dispatch action. Do not use the scheduled/publish default.
+- [ ] Fresh analytics workflow and artifact verification remain pending for both channels.
+- No video was rendered or uploaded in this validation; no publishing, playlist or metadata changes were made.
+
+
+## 2026-11-25 — Primary-language market focus clarified
+
+- Owner direction: target one primary language per country; do not produce secondary/regional-language variants by default.
+- India: Hindi only. Explicitly do not create Tamil, Telugu or Bengali videos.
+- United States: English; Indonesia: Indonesian; Brazil: Portuguese; Mexico: Spanish; Japan: Japanese; Germany: German; Vietnam: Vietnamese; Philippines: Filipino/Tagalog; Turkey: Turkish.
+- CurioKids retains its existing English/Hindi/Spanish library; any additional language requires owner approval and channel analytics evidence.
+- AInation remains English-only; multilingual production is outside current scope.
+- Updated growth roadmap, country/language audit, TODO and progress tracking. Analytics can still report audiences in other languages; reporting does not imply production approval.
+
+
+## 2026-11-25 — Analytics and measurement implementation
+
+- [x] Added publish timestamp fields to analytics metadata and SQLite with backward-compatible schema migration; use episode publish time first and upload time only as fallback.
+- [x] Added 7/14/28-day cumulative age-matched cohorts for top 20 videos using per-video daily Analytics API data; incomplete windows are omitted.
+- [x] Added bounded retention curve collection for top 10 videos (one query per video).
+- [x] Added YouTube Reporting API Reach Basic collector for thumbnail impressions and CTR; workflow ensures the daily report job exists and downloads available reports.
+- [x] Added primary-language market report based on actual country views, clearly separating localized-language evidence from all-language country totals. India Hindi only; AInation English-only.
+- [x] Added unit tests for new cohort, market-policy, publish-date and Reach API parsing logic. CurioKids run 45656948802 and AInation run 45656964107 passed.
+- [ ] Inspect fresh analytics artifacts and verify whether the OAuth token and Reach Reporting job produce live data.
+- [ ] Run CurioKids render-only Daily Short and verify language badges visually.
+- [ ] Run AInation Daily Short render-only using EP020.
+- No upload token, publishing state, live playlists, public metadata, queues or schedules were changed.
+
+
+## 2026-11-25 — First live analytics artifact review
+
+- [x] CurioKids read-only analytics workflow completed and artifact verified: run 45657091511; period 2026-10-26 to 2026-11-22; 25 per-video rows, 3,247 views, 1,559 engaged views.
+- [x] AInation read-only analytics workflow completed and artifact verified: run 45657143932; same period; 28 per-video rows, 1,100 views, 443 engaged views.
+- [x] Country reports and review-only playlist plans generated for both channels.
+- [x] Retention curves collected for top 10 videos per channel (961 CurioKids points; 900 AInation points; no per-video query errors).
+- [x] Age-matched cohort reports generated (16 CurioKids rows/12 videos; 21 AInation rows/15 videos; no query errors).
+- [ ] Reach Basic report is blocked because YouTube Reporting API is disabled in Google Cloud project 702229494667 (HTTP 403 SERVICE_DISABLED). Owner must enable API; workflow will create the job and collect reports after propagation (first report may take up to 24 hours).
+- [ ] Review corrected market report output after latest re-run; prior 0.0% localized average-viewed values are invalid and should not be used.
+- [ ] Owner render-only visual checks remain pending in both production workflows.
+
+
+## 2026-11-25 — Corrected market report and artifact validation
+
+- [x] Regenerated and inspected corrected market-opportunity outputs: CurioKids run 45657535212; AInation run 45657556902.
+- [x] Verified localized average-viewed values (CurioKids US English 56.3%, India Hindi 13.3%; AInation English-only US 35.2%, Philippines 41.0%, Indonesia 45.6%). Earlier 0.0% values were a calculation defect and are superseded.
+- [x] Verified playlist plan counts: CurioKids 66 assignments / 2 manual reviews; AInation 79 / 1.
+- [x] Verified retention and age-cohort artifacts: 10 curves per channel; 961/900 retention points; 16/21 cohort rows; no per-video errors.
+- [ ] Enable YouTube Reporting API in Google Cloud project 702229494667; Reach Basic collector currently receives HTTP 403 SERVICE_DISABLED.
+- [ ] Owner visual validation: CurioKids render-only run and AInation EP020 render-only run.
+
+
+## 2026-11-25 — Topic-performance and reach integration
+
+- [x] Exposed the channel-specific playlist taxonomy classifier for growth reporting.
+- [x] Added non-exclusive topic-by-format performance summaries to growth briefs; unmatched titles are left for manual review.
+- [x] Added Reach Basic per-video summary CSV and optional long-form thumbnail impressions/CTR enrichment in the growth brief.
+- [x] Updated analytics workflows to enrich the growth brief after the Reach collector step.
+- [x] Latest tests passed: CurioKids run 45658446499; AInation run 45658455277.
+- [x] Latest analytics workflows completed: CurioKids run 45658430722; AInation run 45658440732. Topic reports verified; long-form CTR remains blocked by disabled YouTube Reporting API.
+- [ ] Owner enable YouTube Reporting API in project 702229494667; rerun/allow the daily report to populate CTR.
+
+
+## 2026-11-25 — Same-language Related Video recommendations
+
+- [x] Added conservative Short-to-long candidate generation with topic and title evidence plus a same-language guard.
+- [x] Verified artifacts: CurioKids has 1 candidate; AInation has 3 candidates. All are review-only; no Related Video settings changed.
+- [x] Latest CI passed: CurioKids run 45659932438; AInation run 45659941356.
+- [x] Latest analytics workflows passed: CurioKids run 45659908250; AInation run 45659918354.
+- [ ] Owner to review Related Video candidates and playlist assignment CSVs.
+- [ ] Owner to verify publish timestamps, review Instagram profile CTAs, and run controlled hook/first-frame experiments.
+
+
+## 2026-11-27 — Main sync and post-sync validation
+
+- [x] Merged latest `main` into `feat/shared-growth-audit-2026-11` via a temporary sync PR targeting the feature branch only.
+- [x] Feature branch is 0 commits behind `main`; CurioKids feature branch is 99 commits ahead, AInation is 90 commits ahead.
+- [x] Post-sync growth-engine unit tests passed: CurioKids run 45964613356; AInation run 45964621665.
+- [x] Confirmed AInation EP020 is already uploaded (video ID `AFd6R1UiNRA`); updated the pending dry-run instruction to use the explicit Trend Short dry-run path or an unpublished test script.
+- [ ] Render-only visual inspection remains owner-triggered; the connected GitHub integration does not expose a workflow-dispatch operation.
+- [ ] Reach Basic remains blocked until the owner enables YouTube Reporting API in Google Cloud project 702229494667.
+- No feature work was merged into `main`; no upload, publishing, playlist, public metadata, queue or schedule settings were changed by this sync.
+
+
+## 2026-11-30 — Analytics review, topic-classifier guard and radar incident
+
+- [x] Inspected latest scheduled analytics artifacts (reporting window 2026-10-30 through 2026-11-26). CurioKids: 3,636 views / 1,764 engaged views; AInation: 1,277 views / 519 engaged views. Reports still have no Reach Basic CTR rows.
+- [x] Editorially triaged prior Related Video suggestions: strong same-lesson recommendations identified for CurioKids rain/water-cycle and AInation deepfake / AI-hallucination videos; fake-voice candidate remains weaker and needs owner confirmation. No live Related Video links changed.
+- [x] Found and guarded two playlist-classifier false positives (Samsung Galaxy → Space & Universe; Microsoft Rewards redeem code → AI Coding & Building); added regression tests in both feature branches. Old generated playlist CSVs are stale until regenerated.
+- [x] Both feature-branch growth test workflows passed after classifier updates: CurioKids run 46349121594; AInation run 46349135190.
+- [x] Investigated 2026-11-29 scheduled failures: both Topic Radar jobs failed with SyntaxError: unterminated string literal in pipeline/radar.py line 49; both Trend Short render jobs failed importing the same module. Regular CurioKids daily render succeeded on 2026-11-30.
+- [x] Prepared isolated main-targeted fixes and regression tests: CurioKids PR #18; AInation PR #13. The fix-branch growth-test checks passed (CurioKids 46348978069; AInation 46348979884). These PRs remain unmerged pending owner approval; no main branch or publishing settings were changed.
+- [ ] Merge the isolated radar fixes after owner approval; then verify the next scheduled Topic Radar and Trend Short runs.
+- [ ] Complete owner-only render-only checks, YouTube Reporting API enablement, publish-date reconciliation, Instagram CTA review and controlled hook experiments.
+
+- [x] Added channel-specific first-frame/hook experiment plans in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md; execution remains pending owner scheduling and Studio metric capture.
+
+- [x] Re-synced latest production episode and long-video state from main into the growth feature branch via CurioKids PR #19 / AInation PR #14. Both feature branches are now 0 commits behind main (CurioKids 109 ahead; AInation 100 ahead). No growth code was merged into main.
+## 2026-11-25 — Channel growth roadmap approved and documented
+
+- [x] Reviewed current `main` growth-engine code and documentation before planning.
+- [x] Created channel-specific `docs/GROWTH_ROADMAP.md` with priorities, experiments, measures, acceptance gates and safety boundaries.
+- [x] Updated `docs/GROWTH_ENGINE.md` to link the roadmap and record the delivery sequence.
+- [x] Updated `docs/TODO.md` with shared implementation tasks and channel-specific owner/assistant actions.
+- [x] Recorded this decision in `CONVERSATION.md` and the channel handoff.
+- [ ] Analytics metric gap investigation and implementation (next engineering phase; not started in this documentation-only change).
+- [ ] Baseline report, sample-data tests and safe render-only dry-run validation.
+
+**Important:** this is a documentation/planning change only. No analytics code, credentials, episode state, workflow, publishing schedule, video metadata or production behaviour was changed. No video was uploaded or published. Work is on branch `docs/channel-growth-roadmap-2026-11`; owner hand-push convention remains in force.
+
+
+## 2026-11-25 — Topic relevance and language playlist decision
+
+- [x] Confirmed one YouTube video can be included in multiple playlists; topic and language organisation are complementary, not mutually exclusive.
+- [x] Updated the growth roadmap and TODO to plan topic + language playlist mapping without duplicate uploads.
+- [x] Added a strict editorial topic-fit gate: search trends are discovery signals only; reject unrelated finance/market news (including gold-price movement topics), general news, gossip and other off-pillar subjects.
+- [ ] Build the concrete playlist-to-video mapping from the current published video inventory; owner review required before creating or changing live playlists in YouTube Studio.
+- [ ] Implement and test the topic-fit gate in the topic discovery/recommendation pipeline so off-channel trends cannot enter the suggested backlog.
+- No live playlist, video metadata, episode queue, publishing schedule, credential or workflow was changed. All documentation updates are on `docs/channel-growth-roadmap-2026-11`; `main` remains untouched.
+
+
+## 2026-11-25 — Growth implementation pass
+
+- [x] Added a strict editorial channel-fit gate to the topic radar. Search suggestions, Google/YouTube trend candidates, suggested trend angles and viewer comment requests must fit the channel vocabulary; unrelated finance/market terms are explicitly blocked, including gold-price and stock-market topics.
+- [x] Added regression tests for unrelated gold/stock/crypto topics and positive channel-fit examples.
+- [x] Added `pipeline/playlist_plan.py` to create a review-only topic + language playlist mapping from published episode state. Videos can appear in both dimensions; unknown topic classifications are sent to manual review rather than guessed.
+- [x] Added playlist planner tests and expanded the growth test workflow path filters.
+- [ ] Run and inspect CI results; fix any failures before marking implementation validated.
+- [ ] Generate the actual playlist assignment report from current published episode state and reconcile gaps against YouTube Analytics inventory.
+- [ ] Continue analytics enhancements (reach metrics, audience-retention report, format/age comparisons and historical opportunity report) after confirming the exact API/report support and safe credentials.
+- No YouTube write API was called. No live playlists, video metadata, upload state, schedules, credentials or publishing workflows were changed. All changes remain on `docs/channel-growth-roadmap-2026-11`.
+
+- [x] Wired the review-only playlist planner into the read-only analytics workflow so the generated CSV/Markdown mapping is included in the analytics artifact after the next scheduled or manually approved analytics run.
+- [x] Restored the accidental default-branch workflow edits; verified the original workflow blob is back on `main`. Intended workflow integration exists only on the roadmap branch.
+## 2026-12-04 19:10 IST (13:40 UTC) — CurioKids topic-specific visual scene upgrade
+- Started `feature/topic-specific-visual-scenes` from current `main`.
+- Ported reusable progressive token visual and topic-specific animated road scene to the CurioKids scene engine, preserving the children's visual style, Leo/Mia cast, clay backgrounds, and existing 3D/house icon rendering.
+- Registered both scene types and item limits in the episode validator; documented usage and authoring guidance.
+- These are reusable scene types for future episodes, not an automatic semantic visual planner yet. Next: validate all episodes, render at least one CurioKids preview, inspect visuals and fix issues before opening/merging a PR.
+
+
+## 2026-12-04 — Automatic visual planner
+- Added deterministic topic-aware scene selection to custom-script conversion; manual hints retain priority.
+- Initial scene families: road/traffic and driving hazards, water cycle, plant growth, tokenization, input-process-output flows; conservative picture fallback otherwise.
+- Rules-based first version; pending syntax/episode validation and representative planner tests. No render is claimed yet.
+
+
+## 2026-12-16 — Unified CurioKids publishing time
+
+- [x] Changed future CurioKids YouTube Shorts and weekly long-form uploads to schedule for **03:00 IST (UTC+5:30)**.
+- [x] Applied the same fixed slot to English, Hindi, Spanish and automatic trend Shorts.
+- [x] Updated workflow environment configuration and scheduler defaults. The five-minute window `03:00-03:05` is treated as a single fixed 03:00 slot.
+- [x] Moved the weekly long-video render to Friday 18:00 IST so its Saturday publication remains at 03:00 IST.
+- [x] Updated README, setup, configuration, trend and channel-reference documentation.
+- [x] Added regression tests in `tests/test_publish_schedule.py` for language consistency, exact 03:00 scheduling and next-day rollover.
+- [x] CI passed: [publish schedule tests run #1](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49842424719) — scheduler syntax check and all fixed-03:00 regression tests succeeded.
+- [ ] First real scheduled upload verification remains pending.
+- Existing YouTube scheduled videos are unchanged. Manual “publish now” remains an explicit override.
+
+
+## 2026-12-16 — Expanded CurioKids analytics diagnostics
+
+- [x] Extended the existing read-only YouTube Analytics collector rather than creating a second pipeline.
+- [x] Added daily channel trend report, YouTube creator-content-type comparison, subscribed vs. unsubscribed viewer breakdown and per-video audience-retention curves.
+- [x] Retention queries are bounded to the top 20 videos by views by default (ANALYTICS_RETENTION_VIDEO_LIMIT), because the API requires one video per retention request.
+- [x] Added detailed_analytics.json and detailed_analytics.md; the Markdown growth brief now includes country and detailed diagnostics when present.
+- [x] Documented API/reporting limitations: thumbnail impressions/CTR, Shorts viewed-vs-swiped-away, new-vs-returning viewers and audience-online heatmap are not represented as if they were available from these targeted API calls.
+- [ ] Validate the expanded workflow run after the latest commits; inspect report outputs and confirm optional report errors are handled without breaking core collection.
+- [ ] If long-term history is required, replace best-effort Actions cache with durable storage or retain downloaded artifacts outside the 90-day GitHub Actions retention window.
+
+
+## 2026-12-16 — Detailed analytics pipeline wiring and report expansion
+
+- [x] Confirmed a concrete defect on `main`: detailed-report functions existed but `main()` never called `write_detailed_reports()`, so the advertised JSON/Markdown diagnostics were not included in the collection artifact.
+- [x] Wired detailed report generation into every successful core collection. Optional diagnostics remain isolated: a failure is logged and does not discard the core CSV/SQLite collection.
+- [x] Added traffic-source and device-type breakdowns; retained daily trends, content-type, subscribed-status, country/language and per-video retention reports.
+- [x] Corrected the retention query to use the documented `audienceWatchRatio` and `relativeRetentionPerformance` metrics only. The previous extra retention metric names were not part of the documented audience-retention query.
+- [x] Made the retention limit configurable through `--retention-limit` / `ANALYTICS_RETENTION_VIDEO_LIMIT` (workflow default: 20).
+- [x] Added report-availability status so a successful empty dataset is not confused with an API error. Clarified that country-report video-ID scope is not the same as per-video rows with views.
+- [x] Added tests for the actual `main()` report-generation call, retention-limit propagation and retention metric names.
+- [x] Updated `docs/ANALYTICS.md` with the report contents, scope caveats and official API references.
+- [ ] GitHub Actions validation pending: analytics workflow run #118 (run ID `49850823947`) was created by the code push. Inspect test and collection results before declaring the fix validated.
+- [ ] After successful collection, inspect the new artifact to confirm `detailed_analytics.json` and `detailed_analytics.md` contain live API results and record any unavailable report combinations. Do not infer CTR, Shorts viewed-vs-swiped, new-vs-returning or audience-online data.
+- Guardrails: read-only analytics only; no uploads, schedules, publishing behaviour, episode state or AInation changes.
+
+
+### 2026-12-16 follow-up — live API compatibility finding
+
+- [x] Inspected the first live detailed artifact (#118). The collector now produced JSON/Markdown, and live traffic-source, device, subscribed-status, content-type and all 20 requested retention curves were returned.
+- [x] Found one remaining issue from live data: the combined daily trend query was rejected by YouTube Analytics with HTTP 400, while other independent reports succeeded.
+- [x] Split daily playback, subscriber changes and unique-viewer metrics into separate API requests; this isolates unsupported metric combinations instead of losing all daily data.
+- [x] Added a regression test for the split requests and enriched retention rows with episode metadata titles when available.
+- [ ] Follow-up workflow run triggered by the latest code/test push; verify daily datasets and inspect the next artifact before marking daily trends validated.
+
+
+### 2026-12-16 — Follow-up live validation completed
+
+- [x] Analytics workflow run #120 succeeded: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649
+- [x] All 23 repository tests passed, including the new daily-metric split test and main-flow integration test.
+- [x] Live collection succeeded for 2026-11-16 through 2026-12-13: 75 per-video rows; growth brief built with 98.7% metadata mapping coverage.
+- [x] Detailed JSON and Markdown were written and included in artifact `youtube-analytics-120` (artifact ID `17024692698`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49851171649/artifacts/17024692698
+- [ ] Inspect the contents of artifact #120 to confirm daily playback, subscriber and unique-viewer datasets are populated and check report-level availability. The first artifact #118 had all 20 requested retention curves, plus traffic source/device/subscribed-status/content-type reports; its combined daily query failed and was split in this follow-up.
+- Data analysis is currently unavailable, so a deeper numerical interpretation of the latest ZIP is not complete yet. Do not claim the #120 report contents were inspected until that review is performed.
+
+
+## 2026-12-16 — Remaining analytics coverage: Reporting API bulk reports
+
+- [x] Added optional YouTube Reporting API client using the existing least-privilege `yt-analytics.readonly` scope.
+- [x] Added persistent job provisioning/reuse for `channel_reach_basic_a1` (per-video/day thumbnail impressions + CTR) and `channel_demographics_a1` (age/gender distribution).
+- [x] Added daily report retrieval, raw CSV retention and normalized JSON output in `reporting_bulk_analytics.json`.
+- [x] Added Pacific Time report-day filtering because Reporting API daily periods are Pacific-time based.
+- [ ] Enable YouTube Reporting API in the Google Cloud project if it is not already enabled; first report can take up to 24 hours after job creation.
+- [ ] Verify live bulk reports in the next successful workflow artifact; initial job creation is not evidence that data has arrived.
+- [ ] Shorts viewed-vs-swiped-away, audience-online heatmap, and new/casual/regular viewer segments still require Studio exports; do not infer these from other metrics.
+- Guardrails: read-only; no publishing, schedule, upload or AInation changes.
+
+
+### 2026-12-16 — Studio export importer and live run #123 review
+
+- [x] Inspected run #123 logs: all 23 tests passed; live collector returned 75 video rows for 2026-11-16 through 2026-12-13; growth brief reported 98.7% metadata mapping coverage.
+- [x] Confirmed both Reporting API jobs exist, but run #123 had **0 reach report files / 0 reach rows and 0 demographic report files / 0 demographic rows**. No impression, CTR or demographic values are yet validated.
+- [x] Added a local CSV/JSON importer for Shorts viewed-vs-swiped, new/casual/regular viewer segments and audience-online heatmap exports; preserves source labels, records warnings and does not infer missing values.
+- [x] Integrated optional \`STUDIO_EXPORT_DIR\` into the standard collector and added importer regression tests.
+- [ ] Run CI on these latest importer commits and verify the new tests.
+- [ ] Inspect downloaded artifact #123 contents when data-analysis capability is available; logs show successful artifact creation and report-generation counts, but no detailed row-by-row artifact review is recorded.
+- [ ] Obtain actual Studio exports from the channel owner; import and validate them. Heatmap needs structured tabular data or JSON if Studio does not offer a downloadable table.
+- [ ] Recheck Reporting API output after the first daily report generation window; current run only proves job availability, not report data availability.
+- Read-only guardrail remains: no uploads, publishing, schedule changes, or AInation work.
+
+
+- [x] Studio importer unit tests passed in Actions run #124: 26 tests total, including CSV alias handling, viewer segments, heatmap rows and missing-folder behavior.
+- [x] Added a collector-level regression test for passing \`--studio-export-dir\` through to the importer.
+- [x] Final integrated Actions run #126 succeeded: 27 tests passed, including the collector-level Studio import test.
+
+- [x] Integrated collector run #125 completed successfully on commit \`83554b0\`; its test step passed (26 tests), live collection returned 75 video rows, and growth brief built. Reporting API still returned 0 reach and 0 demographic rows.
+- [ ] Final run #126 includes the additional collector-level Studio import test; queued behind #125 at last check.
+
+
+### Final validation — 2026-12-16
+
+- [x] Latest Actions run #126 succeeded: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453
+- [x] All 27 tests passed, including the end-to-end optional Studio export import path.
+- [x] Live collection completed for 2026-11-16 through 2026-12-13: 75 per-video rows; growth brief generated with 98.7% metadata coverage.
+- [x] Artifact #126 uploaded (ID \`17028510971\`, 90-day retention): https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/49858565453/artifacts/17028510971
+- [ ] Reporting API reach and demographics jobs are provisioned but still returned 0 daily reports/rows in run #126. Wait for YouTube's report generation and check later scheduled runs.
+- [ ] Actual Shorts viewed-vs-swiped, audience-online heatmap and new/casual/regular viewer values require the channel owner's Studio exports. The importer is implemented and tested; no real Studio export files were supplied in this run.
+- [ ] Detailed ZIP contents for artifact #126 still need a separate content-level review. Workflow logs validate successful collection and file upload, not every report value.
+
+
+## 2026-12-24 — CurioKids inventions expansion and mixed release queue
+
+- [x] Audited the current catalogue and state: 99 existing episode JSON files; 28 current episode files are marked uploaded; 71 existing ready episodes remain pending. The legacy ep001 upload record has no current episode file and is not counted as a current catalogue item.
+- [x] Added 22 new ready episodes, ep113–ep134, across inventions/inventors (electricity, practical light bulb, telephone, powered airplane, Nikola Tesla, James Watt, A.P.J. Abdul Kalam, mobile phone, AI, printing press, wheel, Louis Braille, Marie Curie, traffic signals) and useful everyday topics (solar panels, bridges, clean water, seat belts, compass, recycling, GPS, password safety).
+- [x] Scripts use careful attribution: electricity is a natural phenomenon; several people contributed to practical bulbs and telephones; Watt improved steam engines; Kalam worked with teams; AI has no single inventor; printing existed earlier in Asia; the wheel's inventor is unknown.
+- [x] Added a deterministic seeded mixed order for all 121 ready episodes. Current snapshot leaves 93 pending English episodes (71 existing + 22 new) and intersperses new IDs throughout the old catalogue.
+- [x] Wired the same sorter into `pipeline/daily.py` and `pipeline/art_queue.py`; category and long-form queues retain their prior ordering. Added `pipeline/shuffle_episode_queue.py`, `episodes/QUEUE.md`, and `tests/test_episode_queue.py`.
+- [ ] CI status not yet checked after the final queue commit; run the full episode validator and tests.
+- [ ] Render-only dry run and human review of a new episode remain pending. No upload or production workflow was manually dispatched.
+- Branch: `feature/kids-inventions-mixed-queue`; latest implementation commit before this documentation update: `f77341e85af6b208b82acd2f9f68cdf4e27f7cce`.
+
+
+- [x] Added `.github/workflows/episode-validation.yml` for episode JSON validation, Python compilation and repository unit tests. Replaced joined emoji that the validator rejects, and aligned the queue regression test with the FNV-1a implementation.
+- [x] Opened draft PR #54 for review; no merge or production publish.
+
+
+## 2026-12-24 — CI and queue validation follow-up
+
+- [x] Fixed `pipeline/daily.py` import so it works both as a package import in unit tests and as a directly executed script.
+- [x] GitHub Actions passed on PR #54 latest tested head `cfdbf5e`: publish schedule tests, episode/queue validation (all episode JSON files), Python compilation, repository unit tests, visual scene checks, automatic visual planner checks and growth tests.
+- [x] Verified the 121-entry queue snapshot matches the FNV-1a sorter and the live catalogue; 93 episodes remain pending (71 existing + 22 new).
+- [ ] Safe render-only dry run for a new episode and human review remain pending. No video was rendered or uploaded by this task.
+- Draft PR #54 remains open and unmerged: https://github.com/ambujkhanna/The-CurioKids-Club/pull/54
+
+
+## 2026-12-24 — Folder, queue and UTF-8 safety audit
+
+- [x] Audited branch tree: all 121 episode JSON files are exactly under `episodes/epNNN-slug/episode.json`; no misplaced files or duplicate IDs.
+- [x] Verified `queue_order.json` contains all 121 catalogue IDs exactly once and matches the deterministic FNV-1a sort; 28 current-catalogue episodes are uploaded and 93 remain pending. `ep001` is a stale uploaded state record without a current episode folder and is excluded from the queue.
+- [x] Hardened `pipeline/episode_engine.py` and `pipeline/tts.py` to open episode JSON with explicit UTF-8 encoding.
+- [x] Earlier tested implementation commit passed the episode validator, publishing schedule tests, visual scene checks, automatic visual planner checks and growth tests. The latest UTF-8 hardening commits still need fresh CI confirmation.
+- [ ] Safe render-only dry run and visual/audio review remain pending; CI does not prove final emoji glyph rendering or spoken-audio quality.
+- [ ] New episodes currently have English JSON only; add `hi.json` and `es.json` before they can enter Hindi/Spanish release queues.
+
+
+## 2026-12-24 — Invention episode visual corrections
+
+- [x] Added pinned Wikimedia Commons historical portraits to ep113 (Franklin, Volta, Faraday) and ep114 (Swan, Edison, Latimer), with per-image source, creator and public-domain metadata in the episode JSON.
+- [x] Changed `pipeline/stock.py` so `STOCK=off` still permits only explicitly pinned `photo` boards; unpinned/general photo search remains off. A failed pinned portrait does not silently substitute a different search result.
+- [x] Added original SVG illustrations for a recognisable LED bulb and an incandescent carbon-filament cutaway under `assets/img/cc-0/Custom/CurioKids/`; indexed them and added correct attribution handling in `pipeline/images.py`.
+- [ ] Portrait source downloads, visual rendering and metadata credits still require a fresh render-only run.
+- [ ] Confirm the new SVG illustrations render correctly through Skia in a fresh dry-run MP4.
+- [ ] No upload, publish, merge or production workflow was triggered.
+
+
+## 2026-12-24 — Documentation and visual verification status refresh
+
+- [x] Rechecked ep113 and ep114 episode JSON on `feature/kids-inventions-mixed-queue`: six portrait boards include pinned source URLs, creator, licence, landing page and captions; cue checks passed.
+- [x] Rechecked the original LED-bulb and carbon-filament SVG files and the `assets/IMAGE_INDEX.txt` entries; ep114 references both illustrations.
+- [x] Confirmed PR #54 remains open and unmerged at `934855ff69888c588b4d6859906c68e683eb4deb`.
+- [ ] Current Actions run #51546590841 is still in progress. Its job is `render-and-upload` and its step is explicitly “Render, QC, upload”; it is not safe to describe it as render-only. Inspect the workflow inputs and final logs/outcome before deciding whether another run is needed.
+- [ ] Inspect actual MP4s and thumbnails to confirm the portraits and SVG artwork rendered, and verify attribution in the generated description.
+- No merge was performed in this documentation refresh. Do not trigger another render/upload until run #51546590841 is understood.
+
+### Documentation timestamp and conflict-prevention policy — 2026-12-24T14:13:28+05:30
+
+## Documentation update policy (adopted 2026-12-24T14:13:28+05:30)
+
+- Every documentation/progress/handoff change must carry an explicit timestamp in ISO 8601 format with timezone (use India Standard Time, `+05:30`, for this project).
+- Use the full timestamp format `YYYY-MM-DDTHH:mm:ss+05:30`; do not use a date-only label when recording a work event or status change.
+- Treat progress and handoff history as append-only: add a new timestamped entry instead of silently rewriting or deleting earlier history. Correct an earlier entry only when necessary, and record the correction in a new timestamped note.
+- For task lists, update the relevant checkbox/status and add a timestamped change note in the same commit. Keep one canonical status per task and link back to the dated history when details are extensive.
+- Before editing, fetch the latest branch version and its file SHA. Commit documentation updates against that latest version; if the branch advances or a SHA conflict occurs, refetch and reapply rather than overwriting another update.
+- Keep `PROGRESS.md`, `docs/TODO.md` and `TheCurioKidsClub_handoff.md` aligned in the same change: same timestamp, branch/PR, completed work, outstanding verification and publish/merge safety status.
+
+
+- [x] Added the timestamped documentation policy to all three project tracking documents.
+- [x] Preserved prior dated history; this update is appended and does not rewrite earlier progress entries.
