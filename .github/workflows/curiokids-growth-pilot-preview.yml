@@ -14,6 +14,7 @@ on:
       - "pipeline/scenes.py"
       - "pipeline/visual_layers.py"
       - "pipeline/text_fit.py"
+      - "pipeline/visual_qc.py"
       - "tests/test_visual_text_fit.py"
       - "tests/test_script2episode_visuals.py"
       - "tests/test_cta_kids_safety.py"
