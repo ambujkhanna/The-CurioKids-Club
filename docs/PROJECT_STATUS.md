@@ -267,3 +267,10 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - Current repository main activity includes a scheduled topic-radar/state update on 2026-12-30; refresh main before each documentation write and preserve concurrent bot changes.
 - Do not ask owner to review partial artifacts. Provide a consolidated CurioKids review pack only after all automated gates pass and internal visual/audio checks are complete. No merge, queue/state mutation, upload, schedule or publishing.
 
+## 2026-12-30T19:30:00+05:30 — QC log diagnosis and contact-sheet fix committed
+
+- Read the exact failing job logs rather than relying only on workflow conclusions. EP113's single 3% edge-margin OCR detection is `STUDIED` at 14s. Baseline detections: EP012 `(Curie)` and `make` at 64s; EP027 `ceo` at 16s, `PHOTOSYNTHESIS:` at 42s and `ING` at 54s; EP066 `(Curio)` at 6s; EP070 `cor` at 30s and `(Curio` at 56s. EP050 has zero OCR edge detections.
+- Confirmed the baseline contact-sheet failure is a concrete FFmpeg syntax error: `tile=4x` is invalid because the filter expects a width-by-height layout. Updated the PR #72 workflow to `tile=4x4` and set contact-sheet generation to `if: always()` so sheets are generated even when OCR QC fails. Commit `af689ab59fb63e641539687c394fe7870e0b277e` on `feat/curiokids-watchtime-script-audit-20261225`.
+- The OCR labels identify the affected text fragments but do not provide frame coordinates in the log excerpt; source-level layout/frame inspection is still required. Do not suppress these detections or relax the 3% gate.
+- Fresh PR workflow run after the workflow change must confirm contact sheets are produced for all five baseline outputs. The previous render artifacts remain failed/candidate-only.
+
