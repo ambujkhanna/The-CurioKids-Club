@@ -84,7 +84,7 @@ def ocr_sample_times(duration: float, interval: float = 8.0) -> list[float]:
 def decode_sample(path: str, at: float, ffmpeg: str = "ffmpeg",
                   width: int = 64, height: int = 36) -> bytes:
     command = [
-        ffmpeg, "-v", "error", "-i", path, "-ss", str(at),
+        ffmpeg, "-v", "error", "-ss", str(at), "-i", path,
         "-frames:v", "1", "-vf", "scale=" + str(width) + ":" + str(height) + ":flags=area,format=gray",
         "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1",
     ]
@@ -160,7 +160,7 @@ def ocr_sample(path: str, at: float, width: int, height: int,
     handle.close()
     try:
         subprocess.run([
-            ffmpeg, "-v", "error", "-ss", str(at), "-i", path,
+            ffmpeg, "-v", "error", "-i", path, "-ss", str(at),
             "-frames:v", "1", "-y", image_path,
         ], check=True, capture_output=True, timeout=30)
         result = subprocess.run([
