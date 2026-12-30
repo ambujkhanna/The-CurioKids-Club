@@ -1,91 +1,278 @@
 
 
-## 2026-12-25T14:38:00+05:30 — status verification
+## 2026-12-26T00:10:21+05:30 — latest CurioKids CI green; final pilot preview still queued
 
-- Recent main-branch workflows are healthy: Weekly topic radar run 51752312273 and Daily Curio Kids Short runs 51703929931 and 51664728151 all completed successfully. These are normal scheduled pipeline runs and do not prove the selected five-episode baseline renders were captured or reviewed.
-- Latest language badge checks remain successful (run 51587988372); this is a badge-validation result only, not video-output validation.
-- Re-inspected `.github/workflows/visual-engine-dry-run.yml`: it is a push-triggered pilot for `ep070` on `feature/modern-visual-engine`, not a manual baseline-render workflow for all five selected episodes. Earlier instructions that treated this file as the five-episode baseline dispatcher are not supported by its current workflow definition. A correct safe baseline-render workflow/dispatch path still needs to be identified or added on a feature branch.
-- Baseline render evidence remains unverified. No new matching MP4/frame-review evidence was established in this status check.
-- The canonical status file had not been refreshed since 2026-12-24; this timestamped entry records the current verification. No merge or publishing action was performed.
+- Latest PR #72 head `ca395bf507733474abe3a5c69870cef6eaa7af5c`: Growth engine tests run 51830636205 passed; episode/queue validation run 51830636220 passed; language badge checks run 51830636265 passed.
+- The corrected Made-for-Kids regression suite is included in the passing Growth and episode/queue test runs. Earlier failures at commits `d96a60a` and `d64e6a0` were the test's AST matcher, now corrected.
+- Fresh render-only preview run 51830636211 is queued with no job started yet. An earlier preview run 51830243424 is still in its render step and has not reached audit/QC/artifact upload. The previous successful artifact is a good visual spot-check for the default bar style, but it predates the final legacy-card guard.
+- Keep PR #72 draft/unmerged until the latest-head preview finishes, QC passes, artifact is reviewed, and the owner completes editorial/audio-sync review. No merge, upload, schedule or publish action.
 
+## 2026-12-27T12:08:00+05:30 — EP113 latest-head render and automated QC passed; human review remains
 
-## 2026-12-25T14:41:00+05:30 — open PR inventory
-
-- Current open PR: #59, “docs: add phased CurioKids visual quality roadmap.” It remains open; no check runs were reported for its current head in this review. It has not been approved for merge by this status review.
-
-## 2026-12-25T14:42:00+05:30 — proposed rolling-baseline approach
-
-- The ten-episode baseline must not block Phase 1 implementation for several days. Proposal: begin visual analysis and engineering with any already-available, correctly identified existing renders; record the actual sample count and evidence quality; add the remaining selected episodes as matching renders become available.
-- Keep the original five-episode-per-channel target as the eventual complete baseline and keep Task 1.1 formally open until its full acceptance evidence is met (matching MP4s, artifact-to-manifest/source identity, frame captures/contact sheets and documented observations). Do not mark the baseline complete based on partial samples.
-- Work that does not depend on the full ten-video sample (architecture, planner/QC implementation, unit tests and synthetic/fixture-based regression coverage) can proceed in parallel. Any visual conclusions must be labelled preliminary when based on a partial sample.
-- This is recorded as the recommended execution approach in response to the project discussion; it does not authorize a merge, publishing, or production rollout.
-
-## 2026-12-25T14:50:00+05:30 — Phase 1 Task 1.4 implementation checkpoint
-
-- Created draft PR #62: https://github.com/ambujkhanna/The-CurioKids-Club/pull/62 (branch feat/phase1-visual-qc-20261225). Adds pipeline/visual_qc.py, unit tests, usage/limitations docs and CI coverage. Latest head 89e7550fa70d9d031bfde82476bdd0b5d5c658b2; test, validate-visual-scenes, validate and unit-tests all passed (runs 51761883114, 51761883084, 51761883090 and 51761883012).
-- The QC utility inspects ffprobe metadata, audio/video stream presence, dimensions, duration, frame rate, sampled grayscale frames, near-black samples and possible repeated-frame holds. Samples are distributed across the full video even when capped at 120.
-- It is deliberately opt-in and is not wired into scheduled publishing. It does not claim OCR/clipping, topic relevance, character continuity, narration synchronization or editorial approval.
-- Task 1.4 has an initial automated technical screening component, not full completion. Task 1.1 still awaits matching baseline MP4s and frame review. Task 1.2/1.3/1.5 remain open.
-- No merge, publish, or production workflow behavior changed.
+- Latest PR #72 head `ca395bf507733474abe3a5c69870cef6eaa7af5c` completed render-only preview run 51830636211 successfully. All render, advisory audit, sampled-frame/OCR QC and artifact-upload steps passed; artifact 17866506145 is available.
+- Downloaded and inspected the fresh artifact: MP4 is 1080x1920, 24 fps, H.264/AAC, 48 kHz stereo, approximately 67.456 seconds. Visual QC reports 34 sampled frames, zero errors/warnings and zero OCR edge-text detections.
+- Contact-sheet review of opening, teaching beats and ending confirms the renderer-generated child-directed comment prompt is absent in the latest output. The closing CTA is parent-facing (“Ask a grown-up to subscribe & like”); the final slate is a channel-discovery card. This is a sampled visual review, not full playback or factual/editorial acceptance.
+- Advisory audit reports 132 spoken words and flags the opening learning-loop as a human-review item. It does not verify factual accuracy, search demand, retention or narration synchronization.
+- Growth engine tests (51830636205), episode/queue validation (51830636220) and language badge checks (51830636265) passed on the same head. No commit status entries were returned, but the associated workflow runs completed successfully.
+- PR #72 remains draft/unmerged. Remaining gates: full playback, narration/audio-sync and factual/editorial review; then owner review. Phase 1 baseline/visual acceptance for both channels remains open, especially AInation mobile readability and both channels' full playback/audio-sync. No upload, schedule, publish or production-default change.
 
 
-## 2026-12-25T15:06:00+05:30 — Phase 1 visual audit and baseline evidence
+## 2026-12-27T12:15:00+05:30 — both-channel Phase 1 remaining-action refresh
 
-- PR #62 (sampled-frame MP4 QC): https://github.com/ambujkhanna/The-CurioKids-Club/pull/62 — 4 CI checks passed. Adds opt-in ffprobe/ffmpeg technical screening, sampled black/freeze indicators, unit tests and docs. It is not wired into scheduled publishing.
-- PR #63 (narration-to-visual plan audit): https://github.com/ambujkhanna/The-CurioKids-Club/pull/63 — planner-checks, validate, test and unit-tests passed. Selected baseline manifest audit findings: EP012 line 4 uses a generic steps board for a process explanation; EP066 line 8 uses a generic big-board for the chrysalis transformation. EP027, EP050 and EP070 had no findings from these conservative rules. Findings are warnings, not automatic edits.
-- Verified baseline media now available: EP012 Spanish variant (run 51220986478, artifact 17617520463). Its Spanish sidecar matches current main. EP048 Spanish (run 51703929931, artifact 17817810643) was also reviewed as a non-baseline sample and does not count toward the selected five.
-- EP012 Spanish preliminary review shows a relevant, progressively built water-cycle board, readable captions and no sampled black/frozen frames. The English EP012 render remains outstanding.
-- Task 1.1: 1/5 selected episode IDs verified (Spanish variant only). EP027, EP050, EP066 and EP070 remain outstanding; Task 1.2/1.3/1.5 remain open pending remaining evidence and fixes.
-- No PR merged, no publishing, and no production workflow behavior changed.
+- Rechecked AInation consolidated PR #68: open/draft, head `41ec62fc69069b5f0f62348251543bcd1557ac60`. Five selected baseline MP4s (EP004/035/049/069/089) rendered and passed technical QC; contact sheets were inspected. Full playback and narration/audio-sync review remain open. Prioritize phone-size readability for EP049/EP069 diagrams and EP089 proof/code cards; rerender affected episodes after fixes.
+- Rechecked CurioKids baseline PR #68: open/draft, head `5839e63b35d6ce35851c3cbf77ca41a25e3a8ba8`. Five selected baseline MP4s (EP012/027/050/066/070) rendered and passed technical QC; sampled contact-sheet review is complete. Full playback, narration/audio-sync and editorial acceptance remain open.
+- Rechecked CurioKids growth/discovery PR #72: open/draft, head `ca395bf507733474abe3a5c69870cef6eaa7af5c`. Latest render-only run 51830636211 and artifact 17866506145 passed automated render/QC and sampled contact-sheet review; the Made-for-Kids comment prompt is absent in the sampled ending. Full playback, factual review, learning-loop/open-loop payoff review and narration/audio-sync remain open. Search phrases are semantic candidates, not verified demand rankings.
+- Fastest safe sequence: complete EP113 human review; complete playback/audio-sync review of the ten baseline videos; fix and rerender only AInation episodes that fail phone-readability review; then rerun exact-head regression checks and record acceptance. Keep all three PRs draft/unmerged pending owner review. No upload, schedule, publishing or production-default changes.
 
 
-## 2026-12-25T15:15:00+05:30 — render-only preview workflow and audit refinement
+## 2026-12-27T12:45:00+05:30 — EP113 visual and factual review checkpoint
 
-- PR #62 latest head df5ac7a2314cd3fc713b7cf7df535493a5ee6bca: test, unit-tests, validate-visual-scenes and validate all passed. Adds a manual CurioKids native baseline preview workflow for EP012/027/050/066/070. It uses Kokoro, --dry-run, runner-local state, no publishing credentials, sampled-frame QC and a JSON report artifact.
-- PR #63 latest head d061b51b8b35aaae2f38dfa4ed1ef42b768316ab: planner-checks, validate, test and unit-tests all passed. After reducing false positives, all five selected CurioKids manifests report zero warnings from the current conservative storyboard audit.
-- Baseline media remains 1/5 selected episode IDs verified (EP012 Spanish variant only); English EP012 and EP027/050/066/070 remain outstanding. EP048 Spanish is an extra non-baseline sample.
-- Manual workflow dispatch is not available through the connected GitHub integration. The new workflow becomes dispatchable after the PR is approved and merged; no merge or publishing action performed.
-
-
-## 2026-12-25T15:20:00+05:30 — QC preview wiring and final validation
-
-- PR #62 latest head ce4b011bcef2dd485068eba0298173b323b64f16: all four CI checks passed after fixing GitHub Actions expression interpolation and adding frame-rate validation. The new manual preview workflow is English-only, uses Kokoro and --dry-run, and saves QC JSON with each MP4. No publishing credentials or state commits are used.
-- PR #63 latest head d061b51b8b35aaae2f38dfa4ed1ef42b768316ab: all four CI checks passed; the selected five manifest audits report zero findings.
-- After PR #62 is approved/merged, use the new CurioKids Native Episode Preview workflow to render EP012/027/050/066/070 in English. Manual workflow dispatch is not available through the connected GitHub integration. No merge performed.
-
-## 2026-12-25T15:28:22+05:30 — Phase 1 implementation and review checkpoint
-
-- Sampled-frame QC PR #64 is based on current main except for one non-overlapping state-file commit; all four checks passed after adding optional Tesseract near-edge text screening and tests. It adds a manual render-only workflow for EP012/027/050/066/070 with Kokoro, runner-local state and QC JSON output.
-- Storyboard audit PR #65: all four checks passed on a clean current-main branch; the five selected manifests report zero warnings under the conservative audit rules.
-- Superseded earlier implementation PRs #62 and #63 were closed after their changes were carried into the current QC/audit PRs. No implementation was merged to main.
-- Baseline evidence remains 1/5 selected episode IDs (EP012 Spanish only); English EP012 and EP027/EP050/EP066/EP070 remain outstanding. Task 1.1 is not complete.
-- No manual workflow dispatch, merge or publishing action was performed.
+- Retrieved the latest EP113 artifact (run 51830636211, artifact 17866506145) and inspected the complete 67.456-second timeline at 1 fps. The corrected Made-for-Kids ending contains no child-directed comment prompt; the closing CTA is parent-facing. No sampled OCR edge-text warnings or visible board clipping were found.
+- Factual review: the script's central claim that electricity has no single discoverer is sound. The historical sequence is broadly accurate: Franklin's experiments connected lightning with electricity; Volta developed the first battery/electric cell; Faraday's electromagnetic-induction work enabled generators. Sources: The NEED Project, *History of Electricity* (https://www.need.org/wp-content/uploads/2024/10/History_of_Electricity-SEC.pdf), pp. 62–63; Bruce Hunt, “Electrical Theory and Practice in the Nineteenth Century,” *The Cambridge History of Science* (https://www.cambridge.org/core/books/abs/cambridge-history-of-science/electrical-therory-and-practice-in-the-nineteenth-century/89A9F71A318BB886E3BCF080D7F80A25).
+- Wording polish for any next revision: answer “Who discovered electricity?” with “No single person discovered it” rather than “No one person invented it”; the script's final line already makes the intended distinction.
+- The visual beats progress through lightning, Franklin, battery, moving magnets, generators and everyday uses. This sampled review does not certify word-level narration/audio synchronization or replace a full human listen-through.
+- Remaining gates: full playback/listen-through, word-level or phrase-level audio-sync review, owner editorial approval and final decision on the opening learning-loop payoff. PR #72 remains draft/unmerged; no upload, schedule or publish.
 
 
-## 2026-12-25T15:45:00+05:30 — clean QC PR and preview workflow
+## 2026-12-27T13:10:00+05:30 — EP113 stream-level audio check
 
-- Replaced stale QC PR #62 with clean PR #66 (based on current main): https://github.com/ambujkhanna/The-CurioKids-Club/pull/66. All four checks passed. It includes the final ffprobe/ffmpeg checker, optional Tesseract safe-area OCR, tests/docs and a manual English render-only preview workflow. PR #62 was closed as superseded; no code merged.
-- PR #63 (storyboard audit) remains open with all four checks passed. CurioKids selected baseline manifest audit currently reports no warnings under the conservative rules.
+- Latest EP113 MP4 has H.264 video and AAC stereo audio at 48 kHz. Both streams start at 0.000 s; video duration is 67.4167 s and audio duration is 67.4560 s (39 ms difference).
+- This confirms an audio track is present and stream durations align closely. It does **not** verify narration-to-caption or narration-to-scene timing; phrase-level synchronization and full listen-through remain open.
+
+
+## 2026-12-27T13:25:00+05:30 — EP113 learning-loop review
+
+- Manually checked the pilot script against the opening question and ending: it explicitly resolves “Who discovered electricity?” with the answer that no single person discovered it, then explains the contributions of Franklin, Volta and Faraday. The learning-loop payoff is present; the audit's `OPEN_LOOP_REVIEW` is a human-review flag, not an unanswered question.
+- Remaining editorial gates are full listen-through, phrase-level narration/caption/scene synchronization and owner approval. No script change or rerender is needed solely to resolve the opening question.
+
+
+## 2026-12-27T13:35:00+05:30 — EP113 audio continuity screening
+
+- FFmpeg screening found no silence interval of 1 second or longer at `-45 dB`. Mean audio level is `-20.3 dB`, peak `-1.7 dB`.
+- This supports basic audio continuity and level consistency only; it does not verify narration accuracy or phrase-level synchronization with captions/scenes.
+
+
+## 2026-12-27T18:42:00+05:30 — CurioKids EP113 latest-head automated validation confirmed
+
+- PR #72 head `ca395bf507733474abe3a5c69870cef6eaa7af5c` has successful latest-head render-only preview run 51830636211, episode/queue validation run 51830636220, growth engine tests run 51830636205 and language badge checks run 51830636265.
+- Preview artifact `17866506145` is available through 2027-01-01. Sampled-frame/OCR QC reports zero errors, zero warnings and zero edge-text boxes; this is an automated technical screen, not a substitute for full editorial playback.
+- Existing visual/factual review and stream-level audio checks remain as previously recorded. Outstanding gate: full human listen-through and phrase-level narration/caption/scene synchronization, followed by owner editorial approval.
+- PR #72 remains open/draft/unmerged; no upload, schedule or publishing action.
+
+
+## 2026-12-27T19:05:00+05:30 — downloaded EP113 artifact review
+
+- Downloaded the PR #72 EP113 render artifact and inspected 12 timeline samples across the 67.456-second video. The sampled sequence covers the opening question, lightning, Franklin/early battery, Volta/Faraday/moving magnets, generators, everyday uses and parent-facing end card. No obvious sampled-frame clipping or edge-text issue was found; automated QC remains zero errors/warnings/edge-text boxes.
+- Media container is 1080x1920 H.264 at 24 fps with AAC stereo 48 kHz. This confirms format/stream presence only, not spoken-word quality or phrase-level synchronization.
+- Remaining acceptance blocker: full human listen-through and phrase-level narration/caption/scene synchronization. No trustworthy local speech-recognition/transcription engine is available in this runtime, and no audio was sent to an external transcription service. Do not mark audio/editorial acceptance complete.
+- PR #72 remains open/draft/unmerged. No upload, scheduling or publishing action.
+
+
+## 2026-12-29T21:10:00+05:30 — FFmpeg Skill QA pilot kickoff
+
+- Created separate branch `feat/ffmpeg-skill-qa-pilot-20261229` from current `main` for evaluating the FFmpeg Skill as a read-only GitHub Actions QA layer.
+- Owner's latest manual acceptance applies to the five AInation baseline episodes only; CurioKids baseline and growth/discovery editorial gates remain independently tracked.
+- Pilot implementation/validation is in progress. No production workflow, renderer, publishing schedule, queue, credentials or channel settings changed. No local installation required.
+- Intended pilot boundary: manual dispatch against explicitly selected existing video artifacts, technical/visual/audio/subtitle inspection and report artifacts only; no media modification or upload/publishing.
+
+
+## 2026-12-29T22:00:00+05:30 — CurioKids baseline outputs ready for owner review
+
+- Latest consolidated baseline render run for PR #68: 51779035232, on head `5839e63b35d6ce35851c3cbf77ca41a25e3a8ba8`. All five associated CI workflows passed: baseline preview, Growth engine tests, Visual scene engine checks, episode/queue validation and language badge checks.
+- Five episode artifacts are available: EP012 artifact 17846796310; EP027 artifact 17846522800; EP050 artifact 17846921279; EP066 artifact 17846662154; EP070 artifact 17847570050. GitHub artifact retention expires 2027-01-01 (UTC); owner was provided direct download links for manual review.
+- This confirms successful render/CI and artifact availability only. CurioKids visual/editorial acceptance, full playback and narration/audio-sync review remain pending owner review. PR #68 remains draft/unmerged; no upload, scheduling or publishing action.
+
+
+## 2026-12-29T23:30:00+05:30 — latest CurioKids review-pipeline refresh attempt
+
+- Compared the AInation #68 renderer files with CurioKids main. The repositories have materially different renderer/TTS implementations and child-specific styling; AInation's background/voice/renderer patches are not safe to copy wholesale. CurioKids #68 already contains its own storyboard audit and sampled-frame/OCR QC implementation; #72 adds the latest EP113 pilot, child-safe CTA renderer guard and an isolated render-only Kokoro preview.
+- Added a workflow-file refresh marker on PR #72 branch; commit `effaf2b545d2953fd45496ba47ef14ca3cb6d0e4`. The only available run, 51830636211, is still tied to earlier head `ca395bf507733474abe3a5c69870cef6eaa7af5c`; its success/artifact do not validate the new head. A fresh dispatch/sync run is still required.
+- No CurioKids renderer parity code was copied from AInation, because the differences are channel-specific and require a compatibility-tested port. No merge, upload, schedule or publishing action performed.
+
+
+## 2026-12-29T23:40:00+05:30 — manual CurioKids preview dispatch enabled
+
+- Added a `workflow_dispatch` entry to `.github/workflows/curiokids-growth-pilot-preview.yml` on PR #72 branch, with an explicit render-only confirmation input. Commit: `992041a678176d2877fc2b1d013d562c394b8ffa`.
+- The GitHub connector available in this session has no workflow-dispatch mutation action, so it cannot start this manual run. The workflow is ready to be dispatched from the Actions UI on branch `feat/curiokids-watchtime-script-audit-20261225`; select the confirmation input. Existing run 51830636211 is for the earlier head and is not accepted as validation of the updated branch.
 - No merge or publishing action performed.
 
 
-## 2026-12-25T16:05:00+05:30 — consolidated CurioKids Phase 1 PR and baseline render matrix
+## 2026-12-29T23:07:00+05:30 — owner review of CurioKids EP113 preview: visual acceptance blocked
 
-- Created consolidated draft PR #67: https://github.com/ambujkhanna/The-CurioKids-Club/pull/67. It combines sampled-frame/OCR QC, storyboard-plan audit, tests/docs and a render-only matrix for all five selected episodes (EP012/027/050/066/070) in English.
-- CI and the five-episode render matrix are starting. Each preview uses Kokoro, --dry-run, runner-local state, no publishing credentials and uploads MP4 + QC JSON for seven days.
-- This consolidated PR supersedes smaller CurioKids Phase 1 PRs #63/#66 once CI and renders complete. They remain open until then.
-- No merge or publishing action performed.
-
-
-## 2026-12-25T16:20:00+05:30 — CurioKids baseline preview uncovered Blender prerequisite
-
-- Initial consolidated render matrix run 51768312261 exposed one actionable issue: EP070 failed before MP4 creation because the required out/blender/story/01_seed_wakes.png file was missing. The selected EP070 manifest requires four Blender-generated story assets; the daily pipeline does not generate these assets automatically.
-- Draft PR #68: https://github.com/ambujkhanna/The-CurioKids-Club/pull/68 adds a conditional Blender install and runs pipeline/blender/create_story_assets.py before the EP070 render. It retains render-only/no-credentials safety and QC artifacts. CI and a fresh five-episode matrix are queued.
-- The other four jobs from run 51768312261 remain in progress; their artifacts will be checked independently. The initial EP070 failure is not being counted as a baseline render.
-- No merge or publishing action performed.
+- Owner reviewed [run 52573579004](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52573579004) and [latest render job 162676114292 in run 52573759053](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52573759053/job/162676114292). Run 52573579004 used PR #72 head `effaf2b545d2953fd45496ba47ef14ca3cb6d0e4`; run 52573759053 used latest head `992041a678176d2877fc2b1d013d562c394b8ffa`. Latest render completed successfully and uploaded artifact 18169085115 (expires 2027-01-05 UTC).
+- Owner's manual review is authoritative: long text touches/crosses the screen edge or clips; inventor photographs are not visible; overall visual difference from older published videos is not noticeable. **Visual/editorial acceptance failed; do not treat a green workflow or zero-warning QC as visual approval.**
+- QC is limited: it sampled frames every 2 seconds and OCR every 8 seconds with a 1% safe margin. Its own scope note says it does not verify text clipping, topic relevance, narration synchronization, visual aesthetics or factual accuracy. The zero edge-text detections therefore do not contradict the owner's observed defects.
+- Root cause for missing portraits identified in the render path: this preview invokes `scripts/growth-pilot-ep113-electricity.txt` through `pipeline/script2episode.py`, creating a fresh episode from the pilot's emoji/short-label hints. It does not consume the pinned photo-board metadata in the merged catalogue file `episodes/ep113-who-discovered-electricity/episode.json` (PR #54). The main EP113 catalogue entry already contains pinned Franklin, Volta and Faraday portrait boards; the custom growth-pilot script needs explicit pinned-image cues or must render the catalogue episode instead.
+- The preview still uses the existing Python `pipeline/episode_engine.py` + `pipeline/finish.py` renderer. The PR #72 changes chiefly cover the growth-script audit, pilot script and Made-for-Kids CTA guard; they do not constitute a substantial visual-engine redesign. This explains why the owner sees little stylistic difference from older videos.
+- Required next work, in order: (1) implement robust text wrapping/fit and a conservative title/caption safe area, with long-string and phone-frame regression fixtures; (2) connect pinned inventor portraits to the exact render path and validate download, attribution/licence, presence and legibility in MP4 frames; (3) deliver a visibly differentiated, child-appropriate visual treatment with purposeful scene changes, process-led motion, improved 3D depth/lighting/backgrounds and character/graphic composition; (4) produce before/after samples against a published baseline using the same topic/script where possible; (5) rerender, run automated QC plus full timeline/contact-sheet and manual phone-size review.
+- PR #72 and PR #68 remain draft/unmerged. No upload, schedule, publishing or production-default change. Keep visual acceptance blocked until the owner can verify all three findings are fixed.
+- Task-list correction: PR #54 was merged on 2026-12-24 (merge commit `430e0090688eb30bdb9597652f8623aebc7e857c`); older TODO text describing it as open/unmerged is stale. The AI Production Enhancement WP0.1/WP0.2/WP0.5 work packages remain separate planning tasks and are not substitutes for these immediate render defects.
 
 
-## 2026-12-25T17:10:00+05:30 — render matrix QC correction and rerun
+## 2026-12-29T23:30:00+05:30 — CurioKids visual acceptance fixes in progress
+
+- Extended the existing PR #72 feature branch `feat/curiokids-watchtime-script-audit-20261225` with a structured `PHOTO:` directive in `pipeline/script2episode.py`. It validates a pinned image URL and cue, then preserves the photo board in the generated custom episode instead of reducing the line to an emoji board.
+- Added pinned Franklin, Volta and Faraday portrait metadata to `scripts/growth-pilot-ep113-electricity.txt`. The normal render path already calls `stock.prefetch()`; `STOCK=off` still permits explicit pinned portraits and does not enable general stock search.
+- Added font-independent `pipeline/text_fit.py` wrapping, integrated it into the board renderer, and added tests for long phrases and unbroken long tokens.
+- Expanded the EP113 preview and visual-scene workflow path filters so changes to the conversion/render/text-fit code trigger validation and a fresh preview.
+- New code commits are on the PR #72 feature branch; CI and fresh MP4 evidence are pending. Do not mark fixes complete until the exact-head workflows pass and the new artifact visibly contains all three portraits and safe text margins.
+- AInation PR #35 remains a separate acceptance track: 16:9 caption render, RAG overlap/clipping, narration-driven animation and true Remotion-vs-Python comparison remain pending. No merge or publish.
+
+
+## 2026-12-29T23:53:00+05:30 — CurioKids visual fix CI checkpoint
+
+- Exact PR #72 head `a932c5d295fb9c1935a528d412122cba8d25223c` now passes Growth engine tests (run 52578833949), visual-scene/text-fit checks (52578833851), visual planner checks (52578834012), episode/queue validation (52578833920), and language badge checks (52578833831).
+- Fresh EP113 preview run 52578833988 is rendering from that exact head. Its artifact and logs must confirm pinned Franklin/Volta/Faraday images download and appear before the portrait fix is accepted. Human phone-size review and substantial visual-difference review remain open.
+
+
+## 2026-12-30T00:08:00+05:30 — CurioKids visual differentiation expanded
+
+- Added structured `SCENE:` JSON directives to the growth-script converter for supported cue-driven process scenes (flow/transform/lifecycle/water-cycle/plant-growth), with validation that each scene cue is actually spoken in the preceding dialogue line.
+- Updated EP113 narration to explain the magnet → electric current → light process and authored a 3-stage flow board so the viewer sees the physical process rather than another static icon/title card.
+- Enabled the existing topic-aware `sunrise` visual-layer palette for the EP113 preview, adding a clearly differentiated warm gradient environment behind the board while retaining the channel's characters and existing renderer.
+- Code/test/workflow changes are on PR #72 branch; exact-head CI and new render pending. The current earlier render run 52578833988 is superseded by the new commits and should not be treated as acceptance evidence.
+
+
+## 2026-12-30T00:31:00+05:30 — CurioKids latest render queued with final visual settings
+
+- Confirmed the EP113 render step itself must receive `CURIO_VISUAL_STYLE=sunrise`; added the missing environment variable to the actual render step (not merely the workflow path filter).
+- Latest exact-head preview run: [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663), commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. It supersedes earlier run 52580338996. Latest validation workflows are also running on the same commit.
+- Expected output now includes the three pinned inventor portraits, the cue-driven magnet→current→light flow, sunrise backdrop and width-safe board text. Do not accept until MP4 and image-download logs confirm these are visible.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest checkpoints appended during this session that were stamped `2026-12-30T00:xx+05:30` were entered with an incorrect local-date rollover. The actual local date/time for those updates was still 2026-12-29 (approximately 23:39 +05:30). Their content remains valid; this correction supersedes the displayed timestamp values for those entries.
+
+
+## 2026-12-29T23:40:00+05:30 — inventor image fetch evidence from superseded render
+
+- The superseded run 52578833988 (later canceled while rendering) logged successful pinned downloads for Benjamin Franklin and Alessandro Volta. Michael Faraday first received HTTP 429, then the retry succeeded and logged the pinned Wikimedia Commons image before the renderer reached 1,619 frames.
+- This confirms the structured PHOTO route and retry path are functioning, but that run was canceled before QC/artifact upload. Final acceptance still depends on the complete latest render 52581465663 and visual inspection.
+
+
+## 2026-12-29T23:44:00+05:30 — baseline episode review package
+
+The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP027, EP050, EP066, EP070) are still awaiting the owner's manual review. Their prior artifacts came from run 51779035232 and expire 2027-01-01 UTC. After the EP113 visual fixes are validated, rerender these same five episodes on the updated text-fit renderer and include them in the same final review package, rather than asking for a separate review now.
+
+
+## 2026-12-29T23:47:00+05:30 — EP113 render completed; QC finishing
+
+- Latest render-only run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) successfully completed the MP4 render and growth-script audit on head `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. The sampled-frame/OCR QC step is still running; artifact upload follows it.
+- The rendered output includes the new PHOTO/SCENE route and the sunrise palette in the render-step environment. Final visual acceptance still requires reviewing the completed artifact, not merely the render exit code.
+
+
+## 2026-12-29T23:50:00+05:30 — manual inspection of EP113 render and follow-up fixes
+
+- Downloaded and inspected the completed artifact from run 52581465663. Video: 74.125s, 1080×1920, 24fps, H.264/AAC. The three inventor portrait boards are visible; the magnet→current→light flow board progresses across all three stages. Growth-script audit passed advisory screening. OCR sampled 10 points and found zero text boxes inside the 1% edge warning margin; report explicitly does not prove clipping-free layout.
+- Manual contact-sheet inspection found two remaining visual issues: the title-card word "ELECTRICITY" is broken with an orphan final letter at the 46px minimum, and the playroom environment still resembles the old channel look too closely. The title-board labels now shrink further to 28px to keep the word intact, with a regression test. A topic-specific electricity science-lab backdrop has been added, including a cool daylight window, glassware, copper induction coil, horseshoe magnet, battery, glowing bulb, glossy bench, soft contact shadows and floor reflections.
+- The renderer now accepts a render-only `BG` override through `daily.py`; the EP113 workflow sets `BG=science_lab` plus the sunrise board palette. A fresh render is required to validate these changes before final review.
+
+
+## 2026-12-29T23:52:00+05:30 — second EP113 visual pass queued
+
+- Fixed the title-board orphan-letter issue by allowing title labels to shrink to 28px before wrapping; added a regression test for "ELECTRICITY" staying intact.
+- Added the electricity-specific science-lab background and wired the render-only `BG=science_lab` override through both thumbnail and final render subprocesses. The workflow now sets `BG=science_lab` and retains the sunrise board palette.
+- Tightened OCR edge-proximity screening to every 2 seconds with a 3% safe margin and a post-check that fails if text boxes enter that margin. This is stricter edge screening, not a substitute for visual review.
+- Latest changes are on PR #72; a new exact-head render and scene tests have been triggered. The prior artifact from run 52581465663 is retained as the pre-science-lab reference only.
+
+
+## 2026-12-29T23:57:00+05:30 — science-lab backdrop validation correction
+
+- The first science-lab preview attempt stopped at script validation because `BACKDROP` accepts only registered image assets; `science_lab` is a renderer mode, not an image asset. Removed the unsupported BACKDROP header and retained the actual render-step `BG=science_lab` override through `daily.py`. The title-fit and science-lab code tests passed on the prior commit; a fresh render has been triggered with the corrected script.
+
+
+## 2026-12-29T23:59:30+05:30 — science-lab render validation
+
+- Corrected the unsupported `BACKDROP: science_lab` header after the first attempt failed script validation. The script now omits that image-asset field; the render-only environment supplies `BG=science_lab` through the new daily.py override.
+- Exact-head checks passed on commit `90a4ba069dda82f4658157b7c75266351b0b16c2`, including text-fit regression, scene engine and episode validation. Fresh render run [52585762678](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52585762678) is now rendering with the science-lab backdrop, intact title labels and 3% OCR edge screening.
+
+
+## 2026-12-30T00:02:00+05:30 — corrected science-lab render running
+
+- After fixing alpha handling in the glass/floor reflections, latest code head is `06a64c44e3a5cde01a1b9380a4fda75c305945bb`. Scene-engine and episode validation passed; final render-only run [52586502052](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52586502052) has passed dependency/model/script setup and is rendering.
+- This is the authoritative EP113 candidate: science-lab backdrop, 28px minimum title fit, pinned inventor photos, three-stage flow board, sunrise board palette, 3% OCR edge screening and no publishing credentials.
+
+
+## 2026-12-30T00:20:00+05:30 — science-lab render completed; strict OCR QC running
+
+- The corrected science-lab candidate on head `06a64c44e3a5cde01a1b9380a4fda75c305945bb` has completed the render-only MP4 step and the growth-script audit successfully in run [52586502052](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52586502052).
+- The final validation step is now running OCR every 2 seconds with a 3% edge margin; artifact upload follows. This is the first complete science-lab candidate, pending QC and manual frame inspection.
+
+
+## 2026-12-30T00:28:00+05:30 — science-lab priority and flow-cue corrections
+
+- Manual inspection of the first science-lab attempt showed the generated-art background took precedence over the code backdrop, so the output still displayed the old playroom. Moved the `SCIENCE_LAB` branch ahead of the art-background branch and explicitly set `ART=off` for this render-only pilot. Pinned PHOTO assets remain handled by the stock-photo path.
+- The same inspection found the flow scene displayed only two of its three stages before the dialogue line ended. Changed the final stage cue from the last word `light` to the earlier, narration-accurate `generator` and added a parser regression test asserting all three items/cues survive.
+- The title label now requires a single line (font may shrink to 28px), preventing the orphan "Y" seen in the earlier render. Fresh preview run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) is running on commit `b751baa1e5a1c17ea2f3497c2dce7ea5f882c852`; visual-scene and growth tests passed on that head.
+
+
+## 2026-12-30T00:30:00+05:30 — flow-scene regression fixture corrected
+
+- The new three-stage flow parser test initially failed only because its fixture had 7 dialogue lines; the repository's script validator correctly requires 9–16. Added two natural dialogue lines to the test fixture (no production script change). The production render run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) continues on the preceding code head; the updated test is being revalidated separately.
+
+
+## 2026-12-30T00:34:00+05:30 — final EP113 candidate rerun and tests
+
+- The flow-scene fixture now meets the script validator's 9-line minimum; the new three-stage flow regression test passes. Growth engine tests, visual scene engine checks, automatic visual planner checks, and episode/queue validation all passed on head `8f209c9b9c1ca63e42fdacca23433d3b0a85c5e7`.
+- The authoritative EP113 preview run [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is now in progress with: science-lab branch prioritized ahead of generated art, `ART=off`, `BG=science_lab`, one-line title label fit, and generator cue for the third flow stage. Do not use artifacts from the superseded science-lab attempt as final.
+
+
+## 2026-12-30T00:38:00+05:30 — science-lab runtime constant and render override fixed
+
+- The next exact-head render exposed a runtime NameError: `SCIENCE_LAB` was referenced before its module constant was defined, and `daily.py` still hard-coded `BG=kids` in the final episode-engine subprocess (the thumbnail subprocess had already been updated). Both are corrected: `BG_MODE` now defines `SCIENCE_LAB`/KIDS consistently, and the final render subprocess receives the workflow's `BG=science_lab` override.
+- New exact-head render [52589468246](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589468246) is queued on commit `3c65f0bb4e3151ef2e75ee02c4decaca622f63ce`. Prior failed attempt [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is superseded; no artifact was produced.
+
+
+## 2026-12-30T00:43:00+05:30 — science-lab Skia gradient API correction
+
+- The first render after fixing the mode constants reached the science-lab branch, then failed because the installed Skia Python binding requires a list of `skia.Point` objects for `GradientShader.MakeLinear`, not separate coordinate tuples. Converted all six science-lab gradients to the supported point-list API. The next exact-head preview is queued; the previous run [52589468246](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589468246) failed before producing frames/artifacts.
+
+
+## 2026-12-30T00:47:00+05:30 — science-lab candidate rendering after Skia fix
+
+- Updated all science-lab gradient calls to the installed Skia point-list API. Visual-scene checks, growth tests, episode validation and planner checks passed on head `a6651f21e2ff8127ae1bf8396e67211a878b2fdb`.
+- Fresh preview [52589827938](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589827938) passed dependency/model/script setup and is now in the actual render step. This is the first run with the science-lab mode constant, final-render BG override, ART off, title one-line constraint and earlier generator cue all present together.
+
+
+## 2026-12-30T00:52:00+05:30 — science-lab canvas-height correction
+
+- The point-list gradient API is now accepted, but the next render reached the science-lab drawing function and exposed an undefined local canvas-height symbol `H`. Added the explicit 1920px portrait canvas height used by the science-lab floor/reflection geometry. The failed run [52589827938](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589827938) produced no artifact; the latest exact-head run will validate the corrected draw path.
+
+
+## 2026-12-30T00:58:00+05:30 — science-lab rounded-path API correction
+
+- The science-lab renderer reached frame drawing but failed because the helper `rrp()` returns a Skia Path, while the new code passed it to `Canvas.drawRRect()` (which requires an RRect). Replaced those calls with `drawPath()` for the glass, bench, battery terminal and bench legs. The failed run [52590146571](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52590146571) produced no video artifact; new render is triggered by commit `c020e56a869de4a317e05fc7a991717acb530b14`.
+
+
+## 2026-12-30T01:03:00+05:30 — final-review baseline workflow added
+
+- Added `.github/workflows/curiokids-final-review-baselines.yml` to PR #72. It rerenders EP012, EP027, EP050, EP066 and EP070 on the updated text-fit renderer, runs OCR every 2 seconds with a 3% edge margin, fails on edge-proximity boxes, and uploads contact sheets plus MP4/QC artifacts. Render-only, free Kokoro, no publishing credentials, no schedule changes.
+- Baseline matrix run [52591810578](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810578) is queued. The branch update also queued a latest-head EP113 rerender [52591810421](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421) on commit `b505c26f519709939b4de0b1ec199711feff9860`; this supersedes the older in-progress render on `c020e56`.
+
+
+## 2026-12-30T18:28:00+05:30 — consolidated review checkpoint (latest verified)
+
+- PR #72 remains draft/open and unmerged at head `b505c26f519709939b4de0b1ec199711feff9860`. Core tests passed on that head: visual-scene engine, automatic visual planner, episode/queue validation and publish-schedule tests.
+- EP113 render artifact is available from run [52591810421](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421), artifact [18175921387](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421/artifacts/18175921387). Render completed, but strict 3% OCR safe-margin check failed on one detected text box. Do not call this accepted/clipping-free; inspect that frame and fix layout before rerender.
+- Five baseline MP4 artifacts exist from run [52591810578](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810578): EP012 artifact 18175886663, EP027 18175731152, EP050 18175666136, EP066 18176320963, EP070 18177271927. All expire 2027-01-05 UTC. QC found safe-margin detections in EP012/027/066/070 (EP050 had zero), and contact-sheet generation failed for EP050 because the FFmpeg tile filter option was invalid. The workflow is failed overall; artifacts are review candidates only, not accepted outputs.
+- Next: fix the actual OCR-flagged frames in EP113 and affected baselines; correct contact-sheet FFmpeg syntax; rerun QC/contact sheets and ensure artifacts upload even if a QC gate fails. Then manually inspect the full MP4s/contact sheets for phone-safe text, inventor photos, topic-specific visual differentiation, narration sync and learning sequence.
+- No PR merge, production state/queue change, upload or publishing performed.
+
+## 2026-12-30T19:00:00+05:30 — owner instruction: complete both-channel review work before requesting manual review
+
+- Owner asked that all remaining work be completed by the assistant, with manual-review links supplied only when the respective channel's outputs are ready. This supersedes any earlier plan to request interim reviews.
+- Current main has advanced beyond the feature branch's base since the last checkpoint. PR #72 remains open/draft/unmerged at head `b505c26f519709939b4de0b1ec199711feff9860`; latest confirmed exact-head render run 52591810421 failed the strict 3% OCR safe-margin gate. The five baseline run 52591810578 also failed: edge-margin detections in EP012/027/066/070 and contact-sheet generation failure for EP050.
+- Immediate implementation sequence: inspect the exact OCR frame/boxes and source coordinates; fix the layout without weakening the 3% gate; repair FFmpeg contact-sheet filter syntax and failure-tolerant artifact upload; re-render EP113 and all five baselines on one consistent branch head; inspect full timelines, inventor portrait presence/licensing/legibility, phone-size text, visual differentiation, educational progression and audio/caption/scene sync.
+- Current repository main activity includes a scheduled topic-radar/state update on 2026-12-30; refresh main before each documentation write and preserve concurrent bot changes.
+- Do not ask owner to review partial artifacts. Provide a consolidated CurioKids review pack only after all automated gates pass and internal visual/audio checks are complete. No merge, queue/state mutation, upload, schedule or publishing.
+
+## 2026-12-30T19:30:00+05:30 — QC log diagnosis and contact-sheet fix committed
+
+- Read the exact failing job logs rather than relying only on workflow conclusions. EP113's single 3% edge-margin OCR detection is `STUDIED` at 14s. Baseline detections: EP012 `(Curie)` and `make` at 64s; EP027 `ceo` at 16s, `PHOTOSYNTHESIS:` at 42s and `ING` at 54s; EP066 `(Curio)` at 6s; EP070 `cor` at 30s and `(Curio` at 56s. EP050 has zero OCR edge detections.
+- Confirmed the baseline contact-sheet failure is a concrete FFmpeg syntax error: `tile=4x` is invalid because the filter expects a width-by-height layout. Updated the PR #72 workflow to `tile=4x4` and set contact-sheet generation to `if: always()` so sheets are generated even when OCR QC fails. Commit `af689ab59fb63e641539687c394fe7870e0b277e` on `feat/curiokids-watchtime-script-audit-20261225`.
+- The OCR labels identify the affected text fragments but do not provide frame coordinates in the log excerpt; source-level layout/frame inspection is still required. Do not suppress these detections or relax the 3% gate.
+- Fresh PR workflow run after the workflow change must confirm contact sheets are produced for all five baseline outputs. The previous render artifacts remain failed/candidate-only.
 
 - The first CurioKids matrix produced MP4s for all five episodes. EP070 rendered successfully after its Blender assets were generated, but post-render QC sampled beyond the final decodable frame and failed; the other four episode jobs succeeded.
 - PR #68 now uses the conservative final-frame sampling margin, and its QC test expectations have been updated. A fresh five-episode matrix and CI are running.

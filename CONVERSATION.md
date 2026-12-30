@@ -282,3 +282,132 @@ Owner approved fixing the existing CurioKids analytics pipeline and generating f
 
 
 Follow-up validation on 2026-12-16: Analytics workflow run #120 succeeded (23 tests passed); collected 75 rows for 2026-11-16 to 2026-12-13; growth brief reports 98.7% metadata coverage; detailed JSON/Markdown are in artifact #17024692698. Live run #118 had shown a daily-report HTTP 400, so daily playback, subscriber changes and unique viewers are now isolated into separate queries. Artifact #120 contents still need detailed inspection; data analysis is temporarily unavailable. No publishing or AInation changes.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement initiative
+
+- Owner requested a detailed task-by-task, phased implementation plan using Mimvox, MiniMax AI, Diagram Design, ECC/ECC Tools and selected AI agent harness patterns.
+- Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on `docs/ai-production-enhancement-plan-2026-12-25`.
+- Plan sequence: baseline and safeguards → ECC-inspired agent/quality harness → Diagram Design and geometry validation → local Mimvox voice benchmark → optional MiniMax API benchmark → render-only channel pilots → controlled rollout and analytics measurement.
+- Cost policy: local/free-first; no paid subscription, API usage or purchase without explicit owner approval. API keys, if later required, belong only in local environment/GitHub Actions Secrets.
+- Licence clarification: Mimvox README states free personal use and a one-time commercial licence for paid work. Channel ownership alone does not settle whether monetized/sponsored/affiliate video production is commercial; confirm before production use. Personal/non-commercial local evaluation can proceed subject to current terms.
+- Preserve existing channel defaults, voice rights/consent, visual identities, publishing settings and owner review gates. No production code or settings changed in this planning session.
+
+
+## 2026-12-25 — Owner implementation inputs
+- Owner confirmed neither channel is currently monetized.
+- Owner supplied workstation details: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64; Intel processor reported at ~2.2 GHz; BIOS 1.11.0 dated 2025-12-24. Exact CPU SKU, RAM, GPU/VRAM and available disk space remain outstanding.
+- Owner selected local-first execution. MiniMax hosted API/account/key/costs are deferred; no cloud calls or paid usage without explicit new approval.
+- Adjusted sequence to prioritize local inventory, harness and diagram/visual tasks. Voice-model feasibility remains gated on hardware inventory and licence verification.
+- No code, dependencies, model downloads, credentials, external uploads, API calls or publishing settings changed.
+
+
+## 2026-12-25 — Additional hardware inventory
+- Owner confirmed 32.0 GB RAM, Intel Core Ultra 7 265H (16 cores / 16 logical processors), and Intel Arc 140T GPU (reported 16 GB). MirrorOp Virtual Graphics Adaptor also appears in the device listing.
+- Treat the GPU memory figure as unverified dedicated/shared memory; verify in Task Manager or Intel graphics utility. Do not treat the virtual display adapter as compute hardware and do not assume CUDA compatibility.
+- Remaining inventory item: free disk space on the intended model drive. Favor small/quantized benchmarks with CPU fallback and documented Windows/Intel support.
+
+
+## 2026-12-25 — Owner decision: MiniMax excluded; storage confirmed
+- Owner prefers to avoid MiniMax because its API is not available on the free tier. The earlier optional MiniMax API benchmark is removed from the plan. No MiniMax account/key/API or paid/cloud dependency will be introduced unless the owner explicitly changes this decision.
+- Owner supplied disk inventory: C: has 618.8 GB free; another volume shows 8.8 GB free with no drive letter. C: is the intended model-storage drive for planning.
+- Local-first/free tooling remains the direction. GPU memory type still needs verification; use small, licensed, Windows/Intel-compatible models with CPU fallback.
+
+
+## 2026-12-25T17:00:00+05:30 — Execution handoff prepared
+- [x] Added `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` with selectable work packages, dependencies, deliverables, process, validation, rollback, approval gates and resume prompt.
+- [x] Initiative is ready for task selection; no implementation package has been assigned or started.
+- [x] MiniMax remains excluded by owner decision; local-first/free tooling and no paid/cloud dependency remain the constraints.
+- [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
+- [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
+- No downloads, installations, production changes, publishing actions or merges.
+
+
+## 2026-12-25T23:12:00+05:30 — Video editing work integrated into phased sequence
+- Updated `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` on `main`.
+- Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
+- Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
+- No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-29T23:07:00+05:30 — latest owner review and handoff
+
+- Owner reviewed the CurioKids EP113 preview links for runs 52573579004 and 52573759053 (job 162676114292). Latest render head is `992041a678176d2877fc2b1d013d562c394b8ffa`; artifact 18169085115 is available until 2027-01-05 UTC.
+- Owner feedback: long text touches/cuts off at screen edges, inventor photographs are missing, and the video does not look meaningfully different from older channel videos. Treat these as acceptance blockers despite the green render/QC result.
+- Technical diagnosis: the preview renders `scripts/growth-pilot-ep113-electricity.txt` via `script2episode.py`; that route builds board scenes from emoji/short text hints and does not import the pinned Franklin/Volta/Faraday photo-board metadata from the merged EP113 catalogue JSON. The text/OCR QC samples sparsely and explicitly does not certify clipping or aesthetics.
+- Next sequence: (1) robust safe-area text fit/wrapping and tests; (2) connect pinned inventor portraits to the preview route and verify visible output/provenance; (3) meaningful CurioKids-specific visual redesign and process animation; (4) same-topic before/after baseline comparison; (5) rerender and full human review including phone-size and narration sync.
+- PR #72 and PR #68 remain draft/unmerged. No publish/schedule/default changes. PR #54 was merged 2026-12-24; older TODO status is stale.
+
+
+## 2026-12-29T23:30:00+05:30 — owner asked to complete remaining visual tasks
+
+Execution has started on CurioKids EP113 and AInation PR #35. CurioKids code changes on PR #72 branch preserve pinned portrait boards from the text-script path and wrap long board text within measured safe widths. Regression tests and workflow triggers were added. Next gates are exact-head CI, fresh preview artifact inspection, and substantive before/after visual comparison. AInation still requires 16:9 render review, RAG layout/animation improvements and a true Remotion render comparison. Keep PRs draft/unmerged and do not publish or change production defaults.
+
+
+## 2026-12-29T23:42:00+05:30 — visual acceptance implementation handoff
+
+Owner asked to complete the remaining video-content tasks and review all outputs together. PR #72 branch now contains width-safe board text wrapping, structured PHOTO directives and pinned Franklin/Volta/Faraday portraits, cue-validated SCENE directives, a magnet→current→light flow board, and the sunrise visual-layer setting in the actual render step. All five exact-head validation workflows passed on commit `808653d27f737baa71cd9ea11b8d6ab3c41e37af`. Latest render-only preview run [52581465663](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52581465663) is running. A superseded run's logs confirm all three pinned images were eventually downloaded (Faraday succeeded after one 429 retry), but that run was canceled before artifact upload. Do not ask owner to review until a complete artifact exists and full timeline/phone-size checks are done.
+
+
+## 2026-12-29T23:59:30+05:30 — science-lab render validation
+
+- Corrected the unsupported `BACKDROP: science_lab` header after the first attempt failed script validation. The script now omits that image-asset field; the render-only environment supplies `BG=science_lab` through the new daily.py override.
+- Exact-head checks passed on commit `90a4ba069dda82f4658157b7c75266351b0b16c2`, including text-fit regression, scene engine and episode validation. Fresh render run [52585762678](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52585762678) is now rendering with the science-lab backdrop, intact title labels and 3% OCR edge screening.
+
+
+## 2026-12-30T00:02:00+05:30 — corrected science-lab render running
+
+- After fixing alpha handling in the glass/floor reflections, latest code head is `06a64c44e3a5cde01a1b9380a4fda75c305945bb`. Scene-engine and episode validation passed; final render-only run [52586502052](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52586502052) has passed dependency/model/script setup and is rendering.
+- This is the authoritative EP113 candidate: science-lab backdrop, 28px minimum title fit, pinned inventor photos, three-stage flow board, sunrise board palette, 3% OCR edge screening and no publishing credentials.
+
+
+## 2026-12-30T00:20:00+05:30 — science-lab render completed; strict OCR QC running
+
+- The corrected science-lab candidate on head `06a64c44e3a5cde01a1b9380a4fda75c305945bb` has completed the render-only MP4 step and the growth-script audit successfully in run [52586502052](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52586502052).
+- The final validation step is now running OCR every 2 seconds with a 3% edge margin; artifact upload follows. This is the first complete science-lab candidate, pending QC and manual frame inspection.
+
+
+## 2026-12-30T00:28:00+05:30 — science-lab priority and flow-cue corrections
+
+- Manual inspection of the first science-lab attempt showed the generated-art background took precedence over the code backdrop, so the output still displayed the old playroom. Moved the `SCIENCE_LAB` branch ahead of the art-background branch and explicitly set `ART=off` for this render-only pilot. Pinned PHOTO assets remain handled by the stock-photo path.
+- The same inspection found the flow scene displayed only two of its three stages before the dialogue line ended. Changed the final stage cue from the last word `light` to the earlier, narration-accurate `generator` and added a parser regression test asserting all three items/cues survive.
+- The title label now requires a single line (font may shrink to 28px), preventing the orphan "Y" seen in the earlier render. Fresh preview run [52588702591](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588702591) is running on commit `b751baa1e5a1c17ea2f3497c2dce7ea5f882c852`; visual-scene and growth tests passed on that head.
+
+
+## 2026-12-30T00:34:00+05:30 — final EP113 candidate rerun and tests
+
+- The flow-scene fixture now meets the script validator's 9-line minimum; the new three-stage flow regression test passes. Growth engine tests, visual scene engine checks, automatic visual planner checks, and episode/queue validation all passed on head `8f209c9b9c1ca63e42fdacca23433d3b0a85c5e7`.
+- The authoritative EP113 preview run [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is now in progress with: science-lab branch prioritized ahead of generated art, `ART=off`, `BG=science_lab`, one-line title label fit, and generator cue for the third flow stage. Do not use artifacts from the superseded science-lab attempt as final.
+
+
+## 2026-12-30T00:38:00+05:30 — science-lab runtime constant and render override fixed
+
+- The next exact-head render exposed a runtime NameError: `SCIENCE_LAB` was referenced before its module constant was defined, and `daily.py` still hard-coded `BG=kids` in the final episode-engine subprocess (the thumbnail subprocess had already been updated). Both are corrected: `BG_MODE` now defines `SCIENCE_LAB`/KIDS consistently, and the final render subprocess receives the workflow's `BG=science_lab` override.
+- New exact-head render [52589468246](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589468246) is queued on commit `3c65f0bb4e3151ef2e75ee02c4decaca622f63ce`. Prior failed attempt [52588952338](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52588952338) is superseded; no artifact was produced.
+
+
+## 2026-12-30T00:43:00+05:30 — science-lab Skia gradient API correction
+
+- The first render after fixing the mode constants reached the science-lab branch, then failed because the installed Skia Python binding requires a list of `skia.Point` objects for `GradientShader.MakeLinear`, not separate coordinate tuples. Converted all six science-lab gradients to the supported point-list API. The next exact-head preview is queued; the previous run [52589468246](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589468246) failed before producing frames/artifacts.
+
+
+## 2026-12-30T00:47:00+05:30 — science-lab candidate rendering after Skia fix
+
+- Updated all science-lab gradient calls to the installed Skia point-list API. Visual-scene checks, growth tests, episode validation and planner checks passed on head `a6651f21e2ff8127ae1bf8396e67211a878b2fdb`.
+- Fresh preview [52589827938](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589827938) passed dependency/model/script setup and is now in the actual render step. This is the first run with the science-lab mode constant, final-render BG override, ART off, title one-line constraint and earlier generator cue all present together.
+
+
+## 2026-12-30T00:52:00+05:30 — science-lab canvas-height correction
+
+- The point-list gradient API is now accepted, but the next render reached the science-lab drawing function and exposed an undefined local canvas-height symbol `H`. Added the explicit 1920px portrait canvas height used by the science-lab floor/reflection geometry. The failed run [52589827938](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52589827938) produced no artifact; the latest exact-head run will validate the corrected draw path.
+
+
+## 2026-12-30T00:58:00+05:30 — science-lab rounded-path API correction
+
+- The science-lab renderer reached frame drawing but failed because the helper `rrp()` returns a Skia Path, while the new code passed it to `Canvas.drawRRect()` (which requires an RRect). Replaced those calls with `drawPath()` for the glass, bench, battery terminal and bench legs. The failed run [52590146571](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52590146571) produced no video artifact; new render is triggered by commit `c020e56a869de4a317e05fc7a991717acb530b14`.
+
+
+## 2026-12-30T01:03:00+05:30 — final-review baseline workflow added
+
+- Added `.github/workflows/curiokids-final-review-baselines.yml` to PR #72. It rerenders EP012, EP027, EP050, EP066 and EP070 on the updated text-fit renderer, runs OCR every 2 seconds with a 3% edge margin, fails on edge-proximity boxes, and uploads contact sheets plus MP4/QC artifacts. Render-only, free Kokoro, no publishing credentials, no schedule changes.
+- Baseline matrix run [52591810578](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810578) is queued. The branch update also queued a latest-head EP113 rerender [52591810421](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421) on commit `b505c26f519709939b4de0b1ec199711feff9860`; this supersedes the older in-progress render on `c020e56`.

@@ -178,3 +178,85 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 - Rechecked the updated PR #71 head `cd9769102de2fbb4dba9fa6a4d5478c454f34b2d`: all four required workflows passed — Language badge checks, Growth engine tests, CurioKids publish schedule tests, and CurioKids episode and queue validation.
 - PR #71 remains open and unmerged pending owner approval. After merge, trigger a fresh Spanish workflow run with `SCRIPT_IN=scripts/what-is-christmas-santa-kindness.txt` and `LANG_IN=es`; do not retry the older run because it is pinned to the earlier commit.
 - The fix touches only language-specific duplicate-upload state selection and its regression test; schedule configuration is unchanged.
+
+
+## 2026-12-25T17:35:29+05:30 — visual baseline review and growth pilot handoff
+- CurioKids Phase 1 PR #68 exact-head CI and five-episode render matrix run 51779035232 passed. MP4/contact-sheet review completed for EP012/027/050/066/070. The EP050/EP070 OCR edge warnings were inspected at full resolution and are false positives (“aaa”/“LOW.”), not clipped text. EP070 Blender story assets are present in its artifact.
+- AInation PR #68 exact-head CI and five-episode render matrix run 51779032043 passed. Contact-sheet review completed for EP004/035/049/069/089; technical content is often too small relative to hosts, some opening boards are blank, and EP089 code/proof boards are dense. Detailed playback/audio sync review remains open.
+- New task from main: audit the script planner/template and choose one unpublished pilot. Reviewed CurioKids visual_planner.py and script2episode.py; selected EP113 (Who Discovered Electricity?) as the English-first pilot candidate. Current script has a child-directed comment-section CTA; remove it before any pilot render/release.
+- Draft PR #72: https://github.com/ambujkhanna/The-CurioKids-Club/pull/72. Advisory audit/tests and topic-specific search-intent/measurement brief added. Growth engine unit-test run 51782066231 passed. PR remains unmerged; no script/queue/metadata/live channel state or publishing behavior changed.
+- Next: revise EP113 pilot script on a feature branch, add natural search-intent phrasing and B.O.R.E./H.V.C. structure, render only, inspect at phone size, then prepare matched-cohort measurement plan. Keep all publishing and rollout gates owner-controlled.
+
+
+## 2026-12-25T17:40:18+05:30 — EP113 pilot script/render handoff
+- PR #72 now carries scripts/growth-pilot-ep113-electricity.txt, a PR-triggered render-only preview workflow, and audit JSON output alongside the script-quality audit/tests and pilot brief.
+- Updated the shared script template/guide to remove the old comment-section prompt. The pilot uses natural topic phrases in title/description/tags and narration; search phrases remain semantic candidates, not volume-verified rankings.
+- Script parser validation passed. Initial render-only run 51782543976 is still in the rendering step; inspect the eventual MP4/contact sheet and QC/audit JSON before acceptance. Final exact-head checks and preview rerun are pending.
+- Do not upload, schedule, publish or change the release queue. No merge performed.
+
+
+## 2026-12-25T18:08:00+05:30 — EP113 preview QC repair and AI enhancement handoff review
+- The first EP113 render itself succeeded and uploaded artifact 17847662324, but QC failed because the new pilot branch referenced `pipeline/visual_qc.py` without including it. This is now fixed by adding the same QC module already present in the Phase 1 branch; new exact-head preview run 51786543755 is running.
+- New run adds the advisory growth audit and sampled-frame/OCR QC before artifact upload. Await its result and inspect the actual MP4 plus both JSON reports.
+- Read merged `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` from PR #73. Recommended next package, when owner chooses: WP0.1 read-only inventory across both repositories; then WP0.2 licence/dependency/security register and WP0.5 acceptance rubric. No package selected or started.
+- Confirmed constraints: MiniMax excluded; local-first/free-first; no paid/cloud use, model downloads/installs, voice-data transfer, production defaults or publishing changes without approval. Intel Arc 140T's reported 16 GB graphics memory still needs dedicated/shared verification.
+
+
+## 2026-12-25T23:07:00+05:30 — latest validation and EP113 visual review
+
+- Confirmed the repaired CurioKids EP113 preview run 51786543755 completed successfully. All workflow steps passed: script validation, render, advisory growth audit, sampled-frame/OCR QC and artifact upload. Artifact 17849431318 contains the MP4, thumbnail, visual-QC JSON and growth-audit JSON.
+- Independently inspected the downloaded MP4 metadata: 1080x1920, 24 fps, 48 kHz stereo audio, approximately 67.46 seconds. Technical QC reports pass, 34 sampled frames, zero errors/warnings and no OCR edge-text boxes.
+- Human contact-sheet review found a release-blocking issue: the generated closing card still displays “Drop a topic in the comments!” despite removal of the child-directed comment prompt from the shared script template/guide. The advisory audit did not catch this renderer-generated end card. Trace and remove/replace this renderer-level prompt, add a regression test, then rerender and inspect the final frame. Do not accept or publish this pilot yet.
+- Audit JSON reports 132 spoken words, opening question/topic cue, visual beats and cause/effect candidates; it also flags an open-loop review. It is heuristic only and does not prove retention, search demand, factual accuracy or narration sync. Full playback/audio-sync and factual/editorial review remain open.
+- Confirmed AInation PR #68 baseline matrix run 51779032043 and CurioKids PR #68 baseline matrix run 51779035232 both completed successfully; all five render jobs in each matrix passed. This is render/QC evidence, not final human acceptance. Known AInation mobile-readability issues (small/dense EP049/EP069/EP089 boards) still need fixes/review.
+- PR #68 in both repositories and CurioKids PR #72 remain open/unmerged. The separate AI Production Enhancement plan remains reviewed only; no work package selected or started. No upload, schedule, publishing or production-default change.
+
+
+## 2026-12-25T23:30:00+05:30 — renderer-level kids CTA fix implemented; fresh validation pending
+
+- Traced the EP113 closing-card comment prompt to `pipeline/cta.py`, not the pilot script: the legacy card, action-bar and pop end-card implementations all called the shared topic bubble without checking the Made-for-Kids flag.
+- Updated PR #72 branch so `_topic_bubble(..., kids=True)` is a no-op and all three end-card styles forward their `kids` flag. Added `tests/test_cta_kids_safety.py`, a dependency-free AST regression test checking the guard and all three call sites.
+- Commits: renderer fix `f1a2b4a885d73f09f03db8efb35a17409a7cf591`; regression test `5ca17adf7d0043878a915dd6bd4258d17a804afd`; dependency-free test refinement `526a9a574647f1f9c812d9065d794e4b9aab8808`. Updated PR #72 description with the findings and remaining validation gates.
+- The AST regression logic was checked independently; however, GitHub currently reports no workflow run or commit status for the latest PR head. Do not treat this as CI validation. Fresh workflow execution and a new EP113 render/contact-sheet review are still required.
+- Baseline evidence remains: AInation and CurioKids each rendered all five selected episodes successfully with technical QC. This does not close Phase 1: full playback/audio-sync review, visual readability fixes, and regression validation remain outstanding. AInation EP049/EP069/EP089 mobile card readability remains a known issue.
+- No PR merged, no publishing/upload/schedule, no production defaults changed. AI Production Enhancement work packages remain unselected.
+
+
+## 2026-12-25T23:55:00+05:30 — preview trigger coverage corrected
+
+- Reviewed the EP113 preview workflow path filter and found it only watched the pilot script, audit module and workflow file. The renderer fix/test changes alone would not trigger the preview.
+- Expanded `.github/workflows/curiokids-growth-pilot-preview.yml` path filters to include `pipeline/cta.py` and `tests/test_cta_kids_safety.py`, committed as `1f8a3729fca2e0ab6c91fd4679697ac6c813d8ee`, and refreshed PR #72's validation notes.
+- Checked GitHub Actions run/status APIs for the latest head: no new workflow run/status is visible yet. The last successful EP113 artifact is pre-fix and is not acceptable as final output. Fresh CI and render remain a hard gate.
+- Current phase remains open. Do not send the final manual-review handoff until the latest renderer fix has a passing regression run, a new MP4 without any child-directed comment prompt, and the full review set has been validated.
+
+
+## 2026-12-26T00:06:20+05:30 — EP113 preview verified; regression test corrected; CI rerunning
+
+- Latest render-only preview run 51825064498 (PR #72 head `1f8a3729fca2e0ab6c91fd4679697ac6c813d8ee`) completed successfully. Artifact 17864286164 contains the MP4, thumbnail, sampled-frame/OCR QC JSON and growth-audit JSON.
+- MP4 metadata: 1080x1920, 24 fps, 48 kHz stereo, 67.456 seconds. Inspected the end-card sequence at 60/62/64/66 seconds and final frame: the kids-safe “Ask a grown-up to subscribe & like!” CTA is present; no “Drop a topic in the comments!” prompt appears. This validates the current default CurioKids bar style only, not every style.
+- The exact-head repository test run exposed a real test defect: the AST test expected three calls to `_topic_bubble`, but there are two. The legacy card is a separate implementation with an inline comment bubble. Hardened that legacy card with `and not kids`, corrected the call-site expectation, and added a regression test for the legacy inline prompt.
+- Latest fixes: renderer commit `b70e832feb184aeaff93a791019acc44852dda37`; test commit `d96a60ab5c1c74c1fc5f0b0ac4ab091e76dc64ac`. Fresh episode/queue validation and Growth engine test workflows are queued for the latest head; their results and a new preview render are still required.
+- PR #72 remains draft/unmerged. The prior preview artifact is accepted as a visual spot-check for default bar mode, not as final acceptance of all CTA styles. Full playback/audio-sync, factual/editorial review and all Phase 1 completion gates remain open. No merge, upload, schedule or publish action.
+
+
+## 2026-12-26T00:07:34+05:30 — regression-test matcher corrected; latest validation pending
+
+- First full CI on the new renderer/test commits caught an error in the new AST regression test itself: its selector looked for a direct `kids` name, while the actual guard is represented as `not kids`. The renderer guard is present; the test failed with `StopIteration`, not a renderer/runtime failure.
+- Corrected the AST matcher to assert the exact legacy-card condition `u > 1.2 and not kids` in commit `d64e6a086fa311f0518484cb1cba11dcefd4749f`. Awaiting fresh repository CI on this latest head.
+- Render-only preview run 51830243424 is still rendering the previous renderer/test head; it must complete QC/upload and a new render must run after the latest test-only commit if workflow trigger coverage does not include it.
+- PR #72 remains draft/unmerged. No merge, upload, schedule or publish action.
+
+
+## 2026-12-26T00:09:36+05:30 — AST test assertion refined; final CI retry pending
+
+- A second CI attempt showed the new regression test still failed because Python `ast.unparse()` normalizes the condition as `u > 1.2 and (not kids)`. Updated the exact AST expectation accordingly in commit `ca395bf507733474abe3a5c69870cef6eaa7af5c`.
+- This is test-matcher refinement only; the renderer change `if u > 1.2 and not kids` remains in place. Need fresh latest-head repository CI to pass, plus the in-progress render-only preview to finish and its output to be reviewed.
+- PR #72 remains draft/unmerged. No merge, upload, schedule or publish action.
+
+
+## 2026-12-26T00:10:21+05:30 — latest CurioKids CI green; final pilot preview still queued
+
+- Latest PR #72 head `ca395bf507733474abe3a5c69870cef6eaa7af5c`: Growth engine tests run 51830636205 passed; episode/queue validation run 51830636220 passed; language badge checks run 51830636265 passed.
+- The corrected Made-for-Kids regression suite is included in the passing Growth and episode/queue test runs. Earlier failures at commits `d96a60a` and `d64e6a0` were the test's AST matcher, now corrected.
+- Fresh render-only preview run 51830636211 is queued with no job started yet. An earlier preview run 51830243424 is still in its render step and has not reached audit/QC/artifact upload. The previous successful artifact is a good visual spot-check for the default bar style, but it predates the final legacy-card guard.
+- Keep PR #72 draft/unmerged until the latest-head preview finishes, QC passes, artifact is reviewed, and the owner completes editorial/audio-sync review. No merge, upload, schedule or publish action.
