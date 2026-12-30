@@ -327,3 +327,11 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - PR #72 was synchronized with the latest main after the roadmap merge. The latest exact-head render/technical checks remain in progress; no video acceptance is claimed until all six artifacts and reports are inspected.
 - AInation #64 is merged (test-only); #11 remains current with main and awaits remaining analytics/API and owner-review gates. #35 remains intentionally divergent (363 commits behind) and untouched.
 - No publishing, scheduling, queue, credentials or production settings were changed.
+
+
+## 2026-12-30T23:15:00+05:30 — visual QC review of five CurioKids baselines
+
+- Reviewed the contact sheets for EP012, EP027, EP050, EP066 and EP070 from run 52791207876. EP012/050/066/070 show coherent topic-specific progression and have no OCR safe-edge detections. Their MP4s are 1080×1920, 24 fps, with audio.
+- EP027 is 67.917s, 1080×1920, 24 fps, audio present. Its QC report flags one `Cor` OCR box at 16s with coordinates x=22/y=1345/w=443/h=135. Manual inspection of the extracted exact frame does not show text in that box; this is a suspected OCR coordinate/recognition false positive. Automated QC remains failed until investigated and rerun.
+- The 3% safe-edge threshold remains unchanged. No blanket suppression or manual pass override was added. No videos were uploaded or published.
+- The baseline workflow is not accepted until EP027 is corrected or the false positive is rigorously resolved and all five exact-head artifacts are regenerated.
