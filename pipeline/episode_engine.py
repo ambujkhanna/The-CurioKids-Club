@@ -228,9 +228,26 @@ def big_text(c, s, x, y, size, color, maxw, tf=FONT_XB, min_size=46, lines=3, ou
 
 
 def pill(c, x, y, label, col, size=46):
-    f = skia.Font(FONT_XB, size); w = f.measureText(label) + 70
-    r = rr(x - w / 2, y - size * 0.8, w, size * 1.6, size * 0.8); shadow_rrect(c, r, 6, 4, 0.2); c.drawRRect(r, P(col))
-    text(c, label, x, y, size, "#FFFFFF")
+    from text_fit import wrap_fit
+
+    def measure(value, font_size):
+        return skia.Font(FONT_XB, font_size).measureText(value)
+
+    max_text_width = max(180, BW - 120)
+    fitted_size, rows = wrap_fit(
+        label, measure, max_text_width, size, min_size=28, max_lines=2
+    )
+    line_height = fitted_size * 1.08
+    widths = [measure(row, fitted_size) for row in rows]
+    w = min(BW - 40, max(widths, default=0) + 70)
+    h = max(fitted_size * 1.6, len(rows) * line_height + 24)
+    r = rr(x - w / 2, y - h / 2, w, h, min(fitted_size * 0.8, h / 2))
+    shadow_rrect(c, r, 6, 4, 0.2)
+    c.drawRRect(r, P(col))
+    y0 = y - line_height * (len(rows) - 1) / 2
+    for row in rows:
+        text(c, row, x, y0, fitted_size, "#FFFFFF")
+        y0 += line_height
 
 
 def card_bg(c, x, y, w, h, col, border="#1F2D44"):
