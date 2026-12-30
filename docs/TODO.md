@@ -432,3 +432,13 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Manually inspect complete MP4s: title fit, inventor portraits, science-lab look, stage completeness, captions, audio/narration sync and meaningful visual change vs old channel videos.
 - [ ] Review script factual/age appropriateness and CTA; preserve English/Hindi/Spanish strategy; keep PR #72 unmerged until review package is ready.
 - [ ] Prepare one consolidated review package with six videos, contact sheets and QC summaries. No publishing/scheduling without explicit approval.
+
+## 2026-12-30 — consolidated CurioKids completion gate
+
+- [ ] Inspect/fix the actual EP113 OCR safe-margin detection; retain strict 3% threshold.
+- [ ] Inspect/fix EP012, EP027, EP066 and EP070 safe-margin detections; EP050 remains QC-clean but needs contact sheet.
+- [ ] Correct FFmpeg contact-sheet tile-filter invocation and ensure MP4/QC/report artifacts upload even when a QC step fails.
+- [ ] Re-render EP113 + EP012/027/050/066/070 from one exact branch head; verify all six artifacts and QC reports.
+- [ ] Full timeline/contact-sheet review: text/title safe areas, Franklin/Volta/Faraday portraits, science-lab visual differentiation, staged cause/effect animation, child-safe CTA, factual/story progression, narration/caption/scene sync and audio continuity.
+- [ ] Only after all internal gates pass, provide one consolidated manual-review package with direct downloadable MP4s and a short review checklist. Keep PR #72 unmerged until owner approval.
+
