@@ -460,3 +460,8 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - [x] Move the CurioKids top wordmark away from the 3% top frame edge (y=84 → y=120) in shared background and renderer paths.
 - [ ] Confirm the new renders have no top-edge logo detections and that the logo does not overlap the opening hook/title.
+
+## 2026-12-30T22:45:00+05:30 — caption implementation follow-up
+
+- [x] Keep caption font measurement aligned with the actual ASS font for both vertical and long-form Doodle variants.
+- [ ] Confirm latest PR #72 CI and six-episode OCR outputs after all caption and wordmark changes.
