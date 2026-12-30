@@ -495,3 +495,14 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Finish exact-head PR #72 unit/validation workflows and inspect all six render artifacts/contact sheets/OCR reports.
 - [ ] Keep AInation PR #11 open until the Reach Basic API limitation and remaining owner-review items are resolved.
 - [ ] Keep AInation PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.
+
+
+## 2026-12-30T23:35:00+05:30 — CurioKids single-PR and OCR precision follow-up
+
+- [x] Keep PR #72 as the only open CurioKids implementation PR; PRs #64–#68 remain closed as superseded, with their intended QC/storyboard changes represented in #72.
+- [x] Inspect contact sheets for EP012, EP027, EP050, EP066 and EP070. EP012/050/066/070 pass media/OCR QC; all five render with 1080×1920, 24 fps and audio.
+- [x] Investigate EP027's single OCR edge-box finding (16s, reported `Cor` box at x=22/y=1345/w=443/h=135). Manual inspection of the exact artifact frame shows no visible text in that reported region; this is a suspected OCR false-positive/seek mismatch, not a QC pass.
+- [x] Update OCR frame extraction to seek accurately after opening the video input; retain the 3% safe-edge threshold and add a regression test for timestamp accuracy.
+- [x] Latest visual-scene, growth, planner, queue/episode and schedule checks pass on the accurate-seek change.
+- [ ] Inspect the new exact-head five-episode baseline run and confirm whether accurate seeking resolves EP027's false-positive box. Do not weaken the 3% threshold or broadly allowlist text.
+- [ ] Inspect EP113 render and all five baseline outputs before owner review. No upload/publish/scheduling changes.
