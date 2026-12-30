@@ -422,3 +422,13 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - Added `.github/workflows/curiokids-final-review-baselines.yml` to PR #72. It rerenders EP012, EP027, EP050, EP066 and EP070 on the updated text-fit renderer, runs OCR every 2 seconds with a 3% edge margin, fails on edge-proximity boxes, and uploads contact sheets plus MP4/QC artifacts. Render-only, free Kokoro, no publishing credentials, no schedule changes.
 - Baseline matrix run [52591810578](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810578) is queued. The branch update also queued a latest-head EP113 rerender [52591810421](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421) on commit `b505c26f519709939b4de0b1ec199711feff9860`; this supersedes the older in-progress render on `c020e56`.
+
+
+## 2026-12-30T18:28:00+05:30 — remaining CurioKids work (not yet complete)
+
+- [ ] Inspect OCR edge detections from EP113 and EP012/EP027/EP066/EP070; identify exact frames/text elements and correct actual clipping/safe-area problems (do not merely relax the 3% gate).
+- [ ] Fix contact-sheet FFmpeg tile filter invocation; make report generation/artifact upload robust when QC fails.
+- [ ] Rerun EP113 and all five baselines on the same latest head; require zero unintended safe-margin detections or documented false-positive review.
+- [ ] Manually inspect complete MP4s: title fit, inventor portraits, science-lab look, stage completeness, captions, audio/narration sync and meaningful visual change vs old channel videos.
+- [ ] Review script factual/age appropriateness and CTA; preserve English/Hindi/Spanish strategy; keep PR #72 unmerged until review package is ready.
+- [ ] Prepare one consolidated review package with six videos, contact sheets and QC summaries. No publishing/scheduling without explicit approval.
