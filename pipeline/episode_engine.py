@@ -235,7 +235,7 @@ def pill(c, x, y, label, col, size=46):
 
     max_text_width = max(180, BW - 120)
     fitted_size, rows = wrap_fit(
-        label, measure, max_text_width, size, min_size=28, max_lines=2
+        label, measure, max_text_width, size, min_size=28, max_lines=1
     )
     line_height = fitted_size * 1.08
     widths = [measure(row, fitted_size) for row in rows]
