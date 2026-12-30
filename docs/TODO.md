@@ -486,3 +486,12 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Validate the new PR #72 exact-head workflow runs (52790743550, 52790743563, 52790743570, 52790743591, 52790743595, 52790743700).
 - [ ] Wait for and inspect EP113 and all five baseline render artifacts from runs 52790743608 and 52790743601.
 - [ ] After latest render validation, decide whether PR #72 is ready for owner review; do not merge or publish without approval.
+
+
+## 2026-12-30T21:54:35+05:30 — roadmap merged and PR #72 synchronized
+
+- [x] Merge CurioKids PR #59 (documentation-only roadmap and handoff) into main.
+- [x] Synchronize active PR #72 with the post-merge main commit while preserving its renderer, caption, OCR/QC and storyboard-audit changes.
+- [ ] Finish exact-head PR #72 unit/validation workflows and inspect all six render artifacts/contact sheets/OCR reports.
+- [ ] Keep AInation PR #11 open until the Reach Basic API limitation and remaining owner-review items are resolved.
+- [ ] Keep AInation PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.
