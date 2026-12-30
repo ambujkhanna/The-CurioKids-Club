@@ -495,3 +495,13 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Finish exact-head PR #72 unit/validation workflows and inspect all six render artifacts/contact sheets/OCR reports.
 - [ ] Keep AInation PR #11 open until the Reach Basic API limitation and remaining owner-review items are resolved.
 - [ ] Keep AInation PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.
+
+
+## 2026-12-30T23:15:00+05:30 — final baseline contact-sheet review
+
+- [x] Downloaded and inspected contact sheets for EP012, EP027, EP050, EP066 and EP070 from final-review run 52791207876.
+- [x] EP012, EP050, EP066 and EP070 pass technical QC: 1080×1920, 24 fps, audio present, no OCR edge boxes.
+- [ ] EP027 remains blocked by one OCR edge-box result at 16s (`Cor`, x=22, y=1345, w=443, h=135) against the unchanged 3% safe margin. Manual inspection of the exact 16s frame shows no visible text inside that reported box; the visible captions and board text appear inset. Treat as an OCR false-positive candidate, not as a passed QC result.
+- [ ] Investigate the EP027 Tesseract box/coordinate discrepancy and correct the detector or rendering only with evidence; do not reduce the 3% threshold or add a broad allowlist.
+- [ ] Re-render EP027 and re-run all five baselines on the final PR #72 head, then inspect exact-head contact sheets and OCR reports again.
+- [ ] Manual review package remains gated on all videos from both channels passing internal checks.
