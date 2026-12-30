@@ -505,3 +505,14 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Investigate the EP027 Tesseract box/coordinate discrepancy and correct the detector or rendering only with evidence; do not reduce the 3% threshold or add a broad allowlist.
 - [ ] Re-render EP027 and re-run all five baselines on the final PR #72 head, then inspect exact-head contact sheets and OCR reports again.
 - [ ] Manual review package remains gated on all videos from both channels passing internal checks.
+
+
+## 2026-12-30T23:35:00+05:30 — CurioKids single-PR and OCR precision follow-up
+
+- [x] Keep PR #72 as the only open CurioKids implementation PR; PRs #64–#68 remain closed as superseded, with their intended QC/storyboard changes represented in #72.
+- [x] Inspect contact sheets for EP012, EP027, EP050, EP066 and EP070. EP012/050/066/070 pass media/OCR QC; all five render with 1080×1920, 24 fps and audio.
+- [x] Investigate EP027's single OCR edge-box finding (16s, reported `Cor` box at x=22/y=1345/w=443/h=135). Manual inspection of the exact artifact frame shows no visible text in that reported region; this is a suspected OCR false-positive/seek mismatch, not a QC pass.
+- [x] Update OCR frame extraction to seek accurately after opening the video input; retain the 3% safe-edge threshold and add a regression test for timestamp accuracy.
+- [x] Latest visual-scene, growth, planner, queue/episode and schedule checks pass on the accurate-seek change.
+- [ ] Inspect the new exact-head five-episode baseline run and confirm whether accurate seeking resolves EP027's false-positive box. Do not weaken the 3% threshold or broadly allowlist text.
+- [ ] Inspect EP113 render and all five baseline outputs before owner review. No upload/publish/scheduling changes.
