@@ -25,7 +25,7 @@ MIA: Subscribe to The CurioKids Club for more fun discoveries!
             f.write(script)
             path = f.name
         try:
-            ep, _, problems = script2episode.build(path)
+            ep, _, _, problems = script2episode.build(path)
         finally:
             os.unlink(path)
         self.assertEqual(problems, [])

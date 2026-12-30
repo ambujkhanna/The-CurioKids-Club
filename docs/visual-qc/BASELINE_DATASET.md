@@ -147,3 +147,8 @@ The latest CI audit of the five selected manifests reports zero warnings under t
 ## OCR safe-area pilot — 2026-12-25T15:55:00+05:30
 
 A local Tesseract pilot was run on the EP012 Spanish and EP048 Spanish samples using the conservative English OCR configuration as an initial smoke test. No remaining OCR text boxes entered the edge margin in the inspected samples after filtering icon-like detections. Spanish-language OCR should be re-run with the Spanish language pack before relying on language-specific text coverage. This is a sampled warning signal, not proof that all captions or labels are unclipped.
+
+
+## EP070 render prerequisite — 2026-12-25T16:20:00+05:30
+
+The first render-only matrix attempt failed before video output because EP070's storyboard references four generated Blender PNGs under out/blender/story/. These are created by pipeline/blender/create_story_assets.py; they are not checked in and must be generated on the runner before daily.py --dry-run. Draft PR #68 adds that conditional generation step. EP070 remains unverified until a successful MP4 artifact is inspected.
