@@ -249,3 +249,12 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 
 - Added `.github/workflows/curiokids-final-review-baselines.yml` to PR #72. It rerenders EP012, EP027, EP050, EP066 and EP070 on the updated text-fit renderer, runs OCR every 2 seconds with a 3% edge margin, fails on edge-proximity boxes, and uploads contact sheets plus MP4/QC artifacts. Render-only, free Kokoro, no publishing credentials, no schedule changes.
 - Baseline matrix run [52591810578](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810578) is queued. The branch update also queued a latest-head EP113 rerender [52591810421](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421) on commit `b505c26f519709939b4de0b1ec199711feff9860`; this supersedes the older in-progress render on `c020e56`.
+
+
+## 2026-12-30T18:28:00+05:30 — consolidated review checkpoint (latest verified)
+
+- PR #72 remains draft/open and unmerged at head `b505c26f519709939b4de0b1ec199711feff9860`. Core tests passed on that head: visual-scene engine, automatic visual planner, episode/queue validation and publish-schedule tests.
+- EP113 render artifact is available from run [52591810421](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421), artifact [18175921387](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810421/artifacts/18175921387). Render completed, but strict 3% OCR safe-margin check failed on one detected text box. Do not call this accepted/clipping-free; inspect that frame and fix layout before rerender.
+- Five baseline MP4 artifacts exist from run [52591810578](https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/52591810578): EP012 artifact 18175886663, EP027 18175731152, EP050 18175666136, EP066 18176320963, EP070 18177271927. All expire 2027-01-05 UTC. QC found safe-margin detections in EP012/027/066/070 (EP050 had zero), and contact-sheet generation failed for EP050 because the FFmpeg tile filter option was invalid. The workflow is failed overall; artifacts are review candidates only, not accepted outputs.
+- Next: fix the actual OCR-flagged frames in EP113 and affected baselines; correct contact-sheet FFmpeg syntax; rerun QC/contact sheets and ensure artifacts upload even if a QC gate fails. Then manually inspect the full MP4s/contact sheets for phone-safe text, inventor photos, topic-specific visual differentiation, narration sync and learning sequence.
+- No PR merge, production state/queue change, upload or publishing performed.
