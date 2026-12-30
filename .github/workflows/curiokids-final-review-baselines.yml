@@ -188,11 +188,12 @@ jobs:
           PY
 
       - name: Generate contact sheets for manual review
+        if: always()
         run: |
           set -euo pipefail
           shopt -s nullglob
           for video in out/*.mp4; do
-            ffmpeg -hide_banner -loglevel error -y -i "$video" -vf "fps=1/8,scale=270:-1,tile=4x" -frames:v 1 "${video%.mp4}.contact-sheet.jpg"
+            ffmpeg -hide_banner -loglevel error -y -i "$video" -vf "fps=1/8,scale=270:-1,tile=4x4" -frames:v 1 "${video%.mp4}.contact-sheet.jpg"
           done
 
       - name: Upload render-only review artifact
