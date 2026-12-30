@@ -318,3 +318,12 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - PR #72 latest head at this entry: `1254a72bb808079959416b6d3e61ddbb2bcaf5ee`; branch was 0 commits behind main before this documentation correction. New exact-head unit/validation workflows are running (run IDs 52790743550, 52790743563, 52790743570, 52790743591, 52790743595, 52790743700). EP113 and five-baseline render workflows are pending (52790743608 and 52790743601).
 - PR #59 remains the separate documentation roadmap PR. AInation PR #64 has been merged as a test-only regression improvement; AInation PR #11 remains open and current with main. AInation #35 remains intentionally unsynchronized due to 363 main-only commits and extensive conflicts.
 - No production publishing, queue, schedule, credential or channel-setting changes were made.
+
+
+## 2026-12-30T21:54:35+05:30 — roadmap PR merged; active renderer branch synchronized
+
+- Merged documentation-only PR #59 (squash commit `7727b325ed243718271b21ce56b01468328cea57`). The phased Visual Quality Upgrade roadmap and handoff are now on `main`.
+- PR #72 remains the active implementation and render-validation branch. It contains the visual storyboard audit and OCR/QC regression coverage ported from the now-closed PR #68.
+- PR #72 was synchronized with the latest main after the roadmap merge. The latest exact-head render/technical checks remain in progress; no video acceptance is claimed until all six artifacts and reports are inspected.
+- AInation #64 is merged (test-only); #11 remains current with main and awaits remaining analytics/API and owner-review gates. #35 remains intentionally divergent (363 commits behind) and untouched.
+- No publishing, scheduling, queue, credentials or production settings were changed.
