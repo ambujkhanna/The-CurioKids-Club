@@ -274,3 +274,9 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - The OCR labels identify the affected text fragments but do not provide frame coordinates in the log excerpt; source-level layout/frame inspection is still required. Do not suppress these detections or relax the 3% gate.
 - Fresh PR workflow run after the workflow change must confirm contact sheets are produced for all five baseline outputs. The previous render artifacts remain failed/candidate-only.
 
+
+## 2026-12-30T21:02:00+05:30 — remove case-colliding root progress/conversation duplicates
+
+- Removed the lowercase root paths `conversation.md` and `progress.md` from the canonical `main` tree. The uppercase `CONVERSATION.md` and `PROGRESS.md` files are retained as the sole canonical copies; the duplicate lowercase paths had identical blob contents at the time of cleanup.
+- This addresses the macOS case-insensitive checkout collision that made Git status/checkout behave inconsistently. No application code, rendering behavior, channel state, queue, publishing credentials or production configuration was changed.
+- Open PR branches still need to be refreshed/cleaned individually; this main-branch tree fix does not rewrite their heads automatically. Keep PRs unmerged pending branch-level verification and CI.

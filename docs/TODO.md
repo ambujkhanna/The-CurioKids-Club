@@ -442,3 +442,9 @@ The five CurioKids baseline episodes from the earlier Phase 1 preview (EP012, EP
 - [ ] Full timeline/contact-sheet review: text/title safe areas, Franklin/Volta/Faraday portraits, science-lab visual differentiation, staged cause/effect animation, child-safe CTA, factual/story progression, narration/caption/scene sync and audio continuity.
 - [ ] Only after all internal gates pass, provide one consolidated manual-review package with direct downloadable MP4s and a short review checklist. Keep PR #72 unmerged until owner approval.
 
+
+## 2026-12-30T21:02:00+05:30 — repository case-collision cleanup
+
+- [x] Remove duplicate lowercase root `conversation.md` and `progress.md` from `main`, retaining uppercase canonical files.
+- [ ] Refresh each open CurioKids PR branch against the cleaned `main`; remove case-only duplicates on each head and verify unique work is preserved.
+- [ ] Re-run CI on updated PR heads; do not merge without explicit owner approval.
