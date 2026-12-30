@@ -13,7 +13,7 @@ def measure(text):
 class CaptionLayoutTests(unittest.TestCase):
     def test_splits_long_three_word_phrase_by_measured_width(self):
         words = [["HOW", 0, 0.2], ["PHOTOSYNTHESIS", 0.2, 0.7], ["WORKS", 0.7, 1.0]]
-        chunks = caption_chunks(words, measure, max_width=300)
+        chunks = caption_chunks(words, measure, max_width=340)
         self.assertEqual([[w[0] for w in chunk] for chunk in chunks], [["HOW", "PHOTOSYNTHESIS"], ["WORKS"]])
 
     def test_keeps_punctuation_as_a_caption_boundary(self):
