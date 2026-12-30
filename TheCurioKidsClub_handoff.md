@@ -89,6 +89,43 @@ Owner instruction: all future CurioKids YouTube Shorts and videos should be sche
 | 2026-12-24T14:13:28+05:30 | Curio | Documentation governance update: adopted a project-wide rule for timestamped documentation changes. All progress, TODO and handoff updates must use full ISO 8601 timestamps with the +05:30 timezone; retain earlier history as append-only; update task status and its dated note together; fetch latest file SHAs before edits and refetch/reapply on conflicts; keep all three tracking documents aligned in the same commit. This policy was appended to PROGRESS.md, docs/TODO.md and this handoff. Existing history was preserved. |
 
 
+## 2026-12-24 16:33 IST (11:03 UTC) — CurioKids Visual Quality Upgrade handoff
+
+Owner confirmed PR #57 has been merged and requested a phased plan for the ep049 visual-review findings. The detailed roadmap/task IDs are in root plan.md; status is in progress.md.
+
+### Baseline
+- Visual validation run: https://github.com/ambujkhanna/The-CurioKids-Club/actions/runs/51571253419
+- Artifact: curio-kids-short-222 (Actions retention through 2027-01-07).
+- Source branch: modern-visual-engine-latest.
+- Source SHA: 2995ab3de7d1740df3ada8a234d9a0d52e51cd62.
+- Run completed with render/QC and artifact upload successful. This is not equivalent to human visual approval.
+
+### Findings to fix
+1. Ghost/invalid third shape card and incorrect 0-corners placeholder.
+2. Unintended empty teaching boards/visual gaps during narration.
+3. Repetitive presenter pose and limited interaction with learning objects.
+4. Inconsistent mix of 3D classroom, 2D presenter and flat vector teaching graphics.
+5. Teaching objects mostly appear as static/revealed cards rather than demonstrating concepts through motion.
+6. Recap should assemble from earlier visual elements.
+7. CTA should not overlap or compete with the final learning question.
+
+### Execution order
+- Phase 0: verify merged main and inventory renderer, scene planner, board schema, asset pipeline and QC.
+- Phase 1: fix visual correctness, empty boards, safe areas, collisions and CTA timing.
+- Phase 2: establish coherent art direction and reusable scene layouts.
+- Phase 3: implement reusable narration-synchronized animation and presenter interaction.
+- Phase 4: improve hooks, demonstrations, quiz/pause/reveal and recap storytelling.
+- Phase 5: run EN/HI/ES and representative-episode regressions; inspect actual MP4s before rollout.
+
+### Guardrails
+- Fix shared engine components rather than hardcoding ep049-only behavior where possible.
+- Keep deterministic fallbacks and feature flags while new systems are validated.
+- Preserve CurioKids character identity; do not import AInation visual styling.
+- No paid APIs/models or publishing/schedule/queue changes without explicit approval.
+- Every documentation update must carry an explicit timestamp with timezone and record SHAs, run IDs, artifacts, validation and remaining tasks.
+
+### Current state
+Documentation roadmap only; no production code or episode content has been modified. Next engineering task is VQ-00.1: verify the merged main SHA and confirm the PR #57 changes are present on main, then inventory relevant renderer paths.
 ## Documentation and implementation workflow (2026-12-24T18:18:00+05:30)
 
 - Keep the canonical project plan, progress log and handoff documentation on `main` as the single source of truth. Do not maintain competing copies of these tracking documents on feature branches or in parallel PRs.
