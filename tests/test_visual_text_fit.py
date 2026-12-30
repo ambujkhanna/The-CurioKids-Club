@@ -32,9 +32,9 @@ class VisualTextFitTests(unittest.TestCase):
 
     def test_long_scene_title_fits_single_line_before_clipping(self):
         source = "HOW A GENERATOR MAKES ELECTRICITY"
-        size, rows = wrap_fit(source, measure, 760, 44, min_size=28, max_lines=2)
+        size, rows = wrap_fit(source, measure, 760, 44, min_size=28, max_lines=1)
         self.assertLess(size, 44)
-        self.assertLessEqual(len(rows), 2)
+        self.assertEqual(len(rows), 1)
         self.assertTrue(all(measure(row, size) <= 760 for row in rows))
         self.assertEqual(" ".join(rows), source)
 
