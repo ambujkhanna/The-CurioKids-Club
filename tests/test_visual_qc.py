@@ -64,6 +64,22 @@ class VisualQCTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             frame_delta(b"\x10", b"\x10\x20")
 
+    def test_ocr_frame_extraction_uses_accurate_post_input_seek(self):
+        from unittest.mock import patch, Mock
+        from visual_qc import ocr_sample
+
+        tsv = (
+            "level\\tpage_num\\tblock_num\\tpar_num\\tline_num\\tword_num\\tleft\\ttop\\twidth\\theight\\tconf\\ttext\\n"
+        )
+        with patch("visual_qc.subprocess.run", side_effect=[
+            Mock(stdout=b""),
+            Mock(stdout=tsv),
+        ]) as run:
+            ocr_sample("sample.mp4", 16.0, 1080, 1920)
+
+        command = run.call_args_list[0].args[0]
+        self.assertLess(command.index("-i"), command.index("-ss"))
+
 
 if __name__ == "__main__":
     unittest.main()
