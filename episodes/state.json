@@ -1822,7 +1822,7 @@
         "video_id": "E02bQrcbY0g",
         "url": "https://www.youtube.com/shorts/E02bQrcbY0g",
         "uploaded_at": "2026-12-30T07:55:39+05:30",
-        "thumbnail_checked": "2026-12-30T22:14+05:30 set"
+        "thumbnail_checked": "2026-12-31T07:36+05:30 set"
       }
     },
     "ep041": {
@@ -1841,7 +1841,27 @@
         "status": "uploaded",
         "video_id": "_zj__gaR-dU",
         "url": "https://www.youtube.com/shorts/_zj__gaR-dU",
-        "uploaded_at": "2026-12-30T22:13:45+05:30"
+        "uploaded_at": "2026-12-30T22:13:45+05:30",
+        "thumbnail_checked": "2026-12-31T07:35+05:30 set"
+      }
+    },
+    "ep045": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 hay d\u00eda y noche? | Why Do We Have Day and Night? \ud83c\udf0d Space for Kids",
+        "rendered_at": "2026-12-31T07:33:04+05:30",
+        "duration_s": 68.76,
+        "publish_at_ist": "2027-01-01T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1732266895215242), cover set",
+        "instagram": "posted (reel 18139173670756095), designed cover",
+        "status": "uploaded",
+        "video_id": "8UrB0R_WrVU",
+        "url": "https://www.youtube.com/shorts/8UrB0R_WrVU",
+        "uploaded_at": "2026-12-31T07:35:03+05:30"
       }
     }
   }
