@@ -1842,8 +1842,27 @@
         "video_id": "_zj__gaR-dU",
         "url": "https://www.youtube.com/shorts/_zj__gaR-dU",
         "uploaded_at": "2026-12-30T22:13:45+05:30",
-        "thumbnail_checked": "2026-12-31T07:35+05:30 set"
-      }
+        "thumbnail_checked": "2026-12-31T22:25+05:30 set"
+      },
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "Wash Your Hands Rhyme \ud83e\uddfc Poem for Kids",
+      "rendered_at": "2026-12-31T22:22:10+05:30",
+      "duration_s": 58.43,
+      "publish_at_ist": "2027-01-01T03:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en; titles: hi",
+      "facebook": "posted (reel 2392543768236963), cover set",
+      "instagram": "posted (reel 17894276337622395) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "J9z6EhMyJxY",
+      "url": "https://www.youtube.com/shorts/J9z6EhMyJxY",
+      "uploaded_at": "2026-12-31T22:25:09+05:30"
     },
     "ep045": {
       "es": {
@@ -1861,7 +1880,8 @@
         "status": "uploaded",
         "video_id": "8UrB0R_WrVU",
         "url": "https://www.youtube.com/shorts/8UrB0R_WrVU",
-        "uploaded_at": "2026-12-31T07:35:03+05:30"
+        "uploaded_at": "2026-12-31T07:35:03+05:30",
+        "thumbnail_checked": "2026-12-31T22:25+05:30 set"
       }
     }
   }
