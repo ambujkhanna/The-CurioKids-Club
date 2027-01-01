@@ -1862,7 +1862,8 @@
       "status": "uploaded",
       "video_id": "J9z6EhMyJxY",
       "url": "https://www.youtube.com/shorts/J9z6EhMyJxY",
-      "uploaded_at": "2026-12-31T22:25:09+05:30"
+      "uploaded_at": "2026-12-31T22:25:09+05:30",
+      "thumbnail_checked": "2027-01-01T07:53+05:30 set"
     },
     "ep045": {
       "es": {
@@ -1881,7 +1882,26 @@
         "video_id": "8UrB0R_WrVU",
         "url": "https://www.youtube.com/shorts/8UrB0R_WrVU",
         "uploaded_at": "2026-12-31T07:35:03+05:30",
-        "thumbnail_checked": "2026-12-31T22:25+05:30 set"
+        "thumbnail_checked": "2027-01-01T07:53+05:30 set"
+      }
+    },
+    "ep035": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 Marte es rojo? | Why Is Mars Red? \ud83d\udd34 Space Facts for Kids",
+        "rendered_at": "2027-01-01T07:45:16+05:30",
+        "duration_s": 75.41,
+        "publish_at_ist": "2027-01-02T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 4672210593054599), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "XwfX38mssOU",
+        "url": "https://www.youtube.com/shorts/XwfX38mssOU",
+        "uploaded_at": "2027-01-01T07:52:39+05:30"
       }
     }
   }
