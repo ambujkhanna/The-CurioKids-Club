@@ -1763,6 +1763,23 @@
         "url": "https://www.youtube.com/shorts/MUw0eGKTN2o",
         "uploaded_at": "2026-12-27T06:49:46+05:30",
         "thumbnail_checked": "2026-12-28T07:19+05:30 set"
+      },
+      "hi": {
+        "voices": "kokoro",
+        "title": "\u0939\u092e\u093e\u0930\u0947 \u0930\u094b\u0902\u0917\u091f\u0947 \u0915\u094d\u092f\u094b\u0902 \u0916\u0921\u093c\u0947 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902? | Why Do We Get Goosebumps? \ud83e\udd76",
+        "rendered_at": "2027-01-01T22:33:47+05:30",
+        "duration_s": 104.66,
+        "publish_at_ist": "2027-01-02T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (curiokids)",
+        "made_for_kids": "no",
+        "subtitles": "hi; en; titles: en",
+        "facebook": "posted (reel 1224361450544099), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "IqoN_N7Enn4",
+        "url": "https://www.youtube.com/shorts/IqoN_N7Enn4",
+        "uploaded_at": "2027-01-01T22:42:07+05:30"
       }
     },
     "ep040": {
@@ -1863,7 +1880,7 @@
       "video_id": "J9z6EhMyJxY",
       "url": "https://www.youtube.com/shorts/J9z6EhMyJxY",
       "uploaded_at": "2026-12-31T22:25:09+05:30",
-      "thumbnail_checked": "2027-01-01T07:53+05:30 set"
+      "thumbnail_checked": "2027-01-01T22:42+05:30 set"
     },
     "ep045": {
       "es": {
@@ -1901,7 +1918,8 @@
         "status": "uploaded",
         "video_id": "XwfX38mssOU",
         "url": "https://www.youtube.com/shorts/XwfX38mssOU",
-        "uploaded_at": "2027-01-01T07:52:39+05:30"
+        "uploaded_at": "2027-01-01T07:52:39+05:30",
+        "thumbnail_checked": "2027-01-01T22:42+05:30 set"
       }
     }
   }
