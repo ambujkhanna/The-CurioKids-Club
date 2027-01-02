@@ -1,21 +1,54 @@
 TITLE: Who Started New Year? 🎉 The Story for Kids
+TITLE_HI: नए साल की शुरुआत किसने की?
+TITLE_ES: ¿Quién inició el Año Nuevo?
 COVER: NEW YEAR!
 HASHTAGS: #NewYear #NewYearForKids #HistoryForKids #TheCurioKidsClub
 DESCRIPTION: Who started New Year celebrations, and why is January 1 the first day of the year? Travel back thousands of years to discover the surprising story!
+DESCRIPTION_HI: नए साल का जश्न सबसे पहले कहाँ शुरू हुआ? जानिए जनवरी की पहली तारीख, प्राचीन बेबीलोन और रोमन कैलेंडर की रोचक कहानी।
+DESCRIPTION_ES: ¿Quién comenzó a celebrar el Año Nuevo y por qué el 1 de enero marca el comienzo del año? Descubre la historia de Babilonia y Roma.
+TAGS: New Year for kids, New Year history, Julius Caesar, ancient Babylon, Gregorian calendar, Janus
 TITLE_BOARD: 🌙 Ancient Babylon -> 🎉 New Year
 BACKDROP: night sky
 ---
 LEO: Mia, who decided that New Year should begin on January first? | 🎉 January 1
+HI: मिया, नए साल की शुरुआत पहली जनवरी से करने का फैसला किसने किया?
+ES: Mía, ¿quién decidió que el Año Nuevo comenzara el primero de enero?
 MIA: Nobody invented New Year celebrations all by themselves! People have welcomed a fresh year for thousands of years.
+HI: नए साल का जश्न किसी एक व्यक्ति ने शुरू नहीं किया था! लोग हज़ारों सालों से नए साल का स्वागत करते आए हैं।
+ES: ¡Nadie inventó las celebraciones de Año Nuevo por sí solo! La gente lleva miles de años dando la bienvenida a un nuevo año.
 LEO: Thousands? Where did it begin? | 🏛️ Ancient Babylon
+HI: हज़ारों सालों से? इसकी शुरुआत कहाँ हुई थी?
+ES: ¿Miles de años? ¿Dónde comenzó todo?
 MIA: One of the earliest recorded New Year festivals was celebrated by the ancient Babylonians, around four thousand years ago. Their new year began in spring, not January!
+HI: नए साल के सबसे पुराने दर्ज त्योहारों में से एक प्राचीन बेबीलोन में लगभग चार हज़ार साल पहले मनाया जाता था। उनका नया साल जनवरी में नहीं, बल्कि वसंत ऋतु में शुरू होता था।
+ES: Una de las primeras fiestas de Año Nuevo registradas la celebraban los antiguos babilonios hace unos cuatro mil años. ¡Su año nuevo comenzaba en primavera, no en enero!
 LEO: So who brought January first into the picture?
+HI: तो फिर पहली जनवरी को नए साल की शुरुआत किसने बनाया?
+ES: Entonces, ¿quién hizo que el primero de enero fuera el comienzo del año?
 MIA: A Roman leader named Julius Caesar introduced the Julian calendar in 45 BCE. It made January first the start of the year in the Roman calendar. | 📅 Julian calendar
+HI: जूलियस सीज़र नाम के एक रोमन नेता ने 45 ईसा पूर्व जूलियन कैलेंडर शुरू किया। रोमन कैलेंडर में इसी से पहली जनवरी साल का पहला दिन बनी।
+ES: Un líder romano llamado Julio César introdujo el calendario juliano en el año 45 antes de Cristo. Así, el primero de enero pasó a ser el inicio del año en el calendario romano.
 LEO: Was January named after Julius?
+HI: क्या जनवरी का नाम जूलियस के नाम पर रखा गया था?
+ES: ¿Enero recibió su nombre de Julio César?
 MIA: Nope! January was named after Janus, a Roman god linked with beginnings. He was shown with two faces: one looking back and one looking ahead!
+HI: नहीं! जनवरी का नाम जानुस नाम के रोमन देवता पर पड़ा, जिनका संबंध नई शुरुआत से था। उन्हें दो चेहरों के साथ दिखाया जाता था—एक पीछे और दूसरा आगे की ओर देखता हुआ!
+ES: ¡No! Enero recibió su nombre de Jano, un dios romano relacionado con los comienzos. Lo representaban con dos caras: una miraba al pasado y la otra al futuro.
 LEO: That's just like remembering last year and getting excited for the new one! | 👀 Past + future
+HI: यह तो पिछले साल को याद करने और आने वाले नए साल के लिए उत्साहित होने जैसा है!
+ES: ¡Es como recordar el año pasado y emocionarse por todo lo que traerá el nuevo!
 MIA: Much later, in 1582, Pope Gregory the Thirteenth introduced the Gregorian calendar. It became the calendar most of the world uses today, and it kept January first as New Year's Day.
+HI: बहुत बाद में, 1582 में पोप ग्रेगरी तेरहवें ने ग्रेगोरियन कैलेंडर शुरू किया। आज दुनिया के ज़्यादातर हिस्सों में यही कैलेंडर इस्तेमाल होता है और इसमें पहली जनवरी नए साल का दिन बनी रही।
+ES: Mucho después, en 1582, el papa Gregorio XIII presentó el calendario gregoriano. Se convirtió en el calendario que usa hoy gran parte del mundo y mantuvo el primero de enero como Año Nuevo.
 LEO: Does everyone celebrate on January first?
+HI: क्या हर कोई पहली जनवरी को ही नया साल मनाता है?
+ES: ¿Todo el mundo celebra el Año Nuevo el primero de enero?
 MIA: No! India has New Year festivals like Ugadi, Gudi Padwa and Baisakhi at other times. Different cultures follow different calendars and traditions.
+HI: नहीं! भारत में उगादी, गुड़ी पड़वा और बैसाखी जैसे नए साल के त्योहार दूसरी तारीखों पर भी मनाए जाते हैं। अलग-अलग संस्कृतियों के अपने कैलेंडर और परंपराएँ होती हैं।
+ES: ¡No! En India también hay fiestas de Año Nuevo como Ugadi, Gudi Padwa y Baisakhi, que se celebran en otras fechas. Cada cultura tiene sus propios calendarios y tradiciones.
 LEO: What new thing will you learn this year? Ask a grown-up to share your answer in the comments!
+HI: आप इस साल क्या नया सीखेंगे? किसी बड़े से अपना जवाब कमेंट में साझा करने को कहें!
+ES: ¿Qué cosa nueva aprenderás este año? ¡Pídele a un adulto que comparta tu respuesta en los comentarios!
 MIA: Ask a grown-up to subscribe to The Curio Kids Club for more amazing discoveries. Happy New Year!
+HI: और भी मज़ेदार जानकारियों के लिए किसी बड़े से द क्यूरियो किड्स क्लब को सब्सक्राइब करने को कहें। नया साल मुबारक!
+ES: Pídele a un adulto que se suscriba a The Curio Kids Club para descubrir más cosas. ¡Feliz Año Nuevo!
