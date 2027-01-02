@@ -276,6 +276,27 @@
         "thumbnail_checked": "2026-12-26T07:25+05:30 set"
       },
       "thumbnail_checked": "2026-12-25T21:46+05:30 set"
+    },
+    "s-newyear2027": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.944,
+        "ok": true
+      },
+      "title": "Who Started New Year? \ud83c\udf89 The Story for Kids",
+      "rendered_at": "2027-01-02T17:11:22+05:30",
+      "duration_s": 89.13,
+      "publish_at_ist": "2027-01-02T17:11+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "playlist": "added (curiokids)",
+      "made_for_kids": "no",
+      "subtitles": "en",
+      "facebook": "posted (reel 1528098419415031), cover set",
+      "instagram": "posted (reel 18126581900470103) with the 2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "byPfq20G6Xs",
+      "url": "https://www.youtube.com/shorts/byPfq20G6Xs",
+      "uploaded_at": "2027-01-02T17:16:45+05:30"
     }
   }
 }
