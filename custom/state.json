@@ -299,7 +299,24 @@
       "uploaded_at": "2027-01-02T17:16:45+05:30",
       "problems": [
         "no es.json (Spanish version) for this episode"
-      ]
+      ],
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfQui\u00e9n inici\u00f3 el A\u00f1o Nuevo? | Who Started New Year? \ud83c\udf89 The Story for Kids",
+        "rendered_at": "2027-01-02T18:23:18+05:30",
+        "duration_s": 104.41,
+        "publish_at_ist": "2027-01-02T18:23+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 2054908191853618), cover set",
+        "instagram": "failed: 1) direct: [size-budget] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [3 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Reque [2 Mbps] HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"R | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+        "status": "uploaded",
+        "video_id": "TLPHZufWSaY",
+        "url": "https://www.youtube.com/shorts/TLPHZufWSaY",
+        "uploaded_at": "2027-01-02T18:32:08+05:30"
+      }
     }
   }
 }
