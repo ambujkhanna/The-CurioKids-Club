@@ -1779,7 +1779,8 @@
         "status": "uploaded",
         "video_id": "IqoN_N7Enn4",
         "url": "https://www.youtube.com/shorts/IqoN_N7Enn4",
-        "uploaded_at": "2027-01-01T22:42:07+05:30"
+        "uploaded_at": "2027-01-01T22:42:07+05:30",
+        "thumbnail_checked": "2027-01-02T07:54+05:30 set"
       }
     },
     "ep040": {
@@ -1919,7 +1920,26 @@
         "video_id": "XwfX38mssOU",
         "url": "https://www.youtube.com/shorts/XwfX38mssOU",
         "uploaded_at": "2027-01-01T07:52:39+05:30",
-        "thumbnail_checked": "2027-01-01T22:42+05:30 set"
+        "thumbnail_checked": "2027-01-02T07:54+05:30 set"
+      }
+    },
+    "ep029": {
+      "es": {
+        "voices": "kokoro",
+        "title": "\u00bfPor qu\u00e9 bostezamos? | Why Do We Yawn? \ud83e\udd71",
+        "rendered_at": "2027-01-02T07:50:01+05:30",
+        "duration_s": 68.78,
+        "publish_at_ist": "2027-01-03T03:00+05:30",
+        "thumbnail": "set (re-applied after posting: set)",
+        "playlist": "added (CurioKids_Spanish)",
+        "made_for_kids": "no",
+        "subtitles": "es; en; titles: en",
+        "facebook": "posted (reel 1912971326373680), cover set",
+        "instagram": "posted (reel 18156286522559618) with the 3 Mbps copy, designed cover",
+        "status": "uploaded",
+        "video_id": "Hy7mic31dKI",
+        "url": "https://www.youtube.com/shorts/Hy7mic31dKI",
+        "uploaded_at": "2027-01-02T07:53:22+05:30"
       }
     }
   }
