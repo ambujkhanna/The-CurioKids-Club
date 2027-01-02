@@ -1,134 +1,21 @@
-CURIOKIDS CLUB
-EPISODE: NEW YEAR! WHO STARTED IT?
-File: script/newyear2027.txt
-Language: English
-Format: Educational story / Dad–Kids conversation
-Target audience: Kids (approx. 6–12)
-Estimated duration: 3–4 minutes
-
-TITLE
-Who Started New Year? 🎉 The 4,000-Year-Old Story!
-
-CHARACTERS
-DAD – curious, warm and funny guide
-LEO – energetic, asks simple questions
-MIA – thoughtful, spots interesting details
-
-PRODUCTION NOTE
-Keep the visuals colourful, cinematic and story-led. Use animated maps, ancient city scenes, calendar pages and simple diagrams. Keep on-screen text short. Dialogue names must remain visible in the script.
-
-[SCENE 1 – THE BIG COUNTDOWN]
-VISUAL: A dark sky fills with colourful fireworks. A giant countdown appears: 3… 2… 1… HAPPY NEW YEAR! Leo and Mia cheer. Confetti falls.
-
-LEO: Happy New Year!
-MIA: New year, new calendar, new adventures!
-DAD: And a very big question… who decided that a new year should begin on January first?
-LEO: The calendar company?
-MIA: Maybe the person who invented fireworks!
-DAD: (laughs) Good guesses! But the real story is thousands of years old. Let's travel back in time!
-
-[SCENE 2 – ANCIENT BABYLON]
-VISUAL: A magical time machine spins backwards. A map zooms towards ancient Mesopotamia, near modern-day Iraq. Show a bustling Babylonian city, fields and people watching the sky.
-
-DAD: Our journey takes us to ancient Mesopotamia, where people celebrated the arrival of a new year around four thousand years ago!
-LEO: Four thousand? That's older than my great-great-great-great-grandparents!
-MIA: How did they know when a new year began?
-DAD: They watched nature and the seasons. In ancient Babylon, the new year was connected to the first new moon after the spring equinox, around March.
-VISUAL: Show the Sun, Earth, equal day-and-night illustration, then a crescent moon.
-DAD: They held a festival called Akitu. It lasted eleven days and included ceremonies, celebrations and special traditions.
-LEO: So their New Year wasn't in January?
-DAD: Exactly! Different people in history started their years at different times.
-
-[SCENE 3 – ENTER THE ROMANS]
-VISUAL: The time machine lands in ancient Rome. Roman streets, buildings and a calendar appear. A page flips to the month of January.
-
-MIA: Then how did January first become New Year's Day?
-DAD: Great question! Let's meet the Romans.
-DAD: In 45 BCE, a Roman leader named Julius Caesar introduced a new calendar called the Julian calendar. It made January first the official start of the year in the Roman calendar.
-LEO: Was January named after Julius Caesar?
-DAD: Not quite! January was named after Janus, a Roman god associated with beginnings and transitions.
-VISUAL: Show a friendly illustrated Janus with two faces: one looking backwards and one looking forwards.
-MIA: Two faces? Why?
-DAD: One face looked back at the past, and the other looked towards the future. What a perfect symbol for a new year!
-LEO: Looking back at what I learned… and forward to what I'll discover!
-
-[SCENE 4 – THE CALENDAR GETS AN UPDATE]
-VISUAL: Calendar pages drift out of alignment with the seasons. A clockwork calendar wobbles, then a new calendar appears.
-
-DAD: But the Julian calendar wasn't perfectly accurate. Over many centuries, its dates slowly drifted away from the seasons.
-MIA: So the calendar needed an update?
-DAD: Exactly! In 1582, Pope Gregory the Thirteenth introduced a revised calendar. It became known as the Gregorian calendar.
-VISUAL: Show the words JULIAN CALENDAR → GREGORIAN CALENDAR, with a calendar page turning to JANUARY 1.
-DAD: This is the calendar used for everyday dates in most countries today. It kept January first as New Year's Day.
-LEO: So… was Julius Caesar the person who invented New Year?
-DAD: No! People had celebrated new beginnings long before him. Caesar helped establish January first in the Roman calendar, and the later Gregorian reform helped shape the calendar widely used today.
-
-[SCENE 5 – NEW YEAR AROUND THE WORLD]
-VISUAL: A colourful globe spins. Show quick, respectful illustrations of different celebrations: spring festival decorations, lanterns, family gatherings and fireworks.
-
-MIA: Does everyone celebrate New Year on January first?
-DAD: Not at all! Many cultures follow their own calendars and traditions.
-LEO: Tell us some examples!
-DAD: In India, different communities celebrate new year festivals such as Ugadi, Gudi Padwa, Baisakhi and Vishu, at different times of the year.
-VISUAL: Show a quick montage of these festivals, with their names appearing briefly.
-DAD: Lunar New Year is celebrated in several East and Southeast Asian communities, usually between late January and February on the Gregorian calendar.
-MIA: So there can be more than one New Year celebration in a year!
-DAD: That's right. Different calendars give people different ways to mark a fresh beginning.
-
-[SCENE 6 – WHAT DOES A NEW YEAR MEAN?]
-VISUAL: Leo writes a goal on a colourful board: LEARN SOMETHING NEW. Mia draws a picture. Dad plants a tiny seedling.
-
-LEO: I think New Year means getting a fresh start!
-MIA: And making promises to ourselves. Like reading more books!
-DAD: Those promises are often called New Year's resolutions. They can be small, helpful goals.
-LEO: My resolution is to learn one amazing new fact every day!
-MIA: Mine is to be kinder and help others.
-DAD: Wonderful goals. Remember, we don't need to wait for January first to learn, improve or do something kind. Every day can be a fresh start.
-
-[SCENE 7 – QUICK QUIZ]
-VISUAL: Bright quiz cards pop up. Give viewers a moment to think before the answer appears.
-
-DAD: Time for the CurioKids Quick Quiz!
-DAD: Question one: Which ancient civilization held one of the earliest recorded New Year celebrations?
-LEO: A. Ancient Babylonians, B. Dinosaurs, or C. Robots?
-PAUSE: 2 seconds.
-MIA: The answer is A – the ancient Babylonians!
-
-DAD: Question two: Which Roman leader introduced the Julian calendar?
-PAUSE: 2 seconds.
-LEO: Julius Caesar!
-
-DAD: Last one: Does every culture celebrate New Year on January first?
-PAUSE: 2 seconds.
-MIA: No! Different cultures follow different calendars and traditions.
-
-[SCENE 8 – HAPPY NEW YEAR, CURIOKIDS!]
-VISUAL: Dad, Leo and Mia stand together in front of a beautiful night sky. Fireworks form the words: HAPPY NEW YEAR 2027!
-
-LEO: Now we know New Year is much older than we thought!
-MIA: And there isn't just one way to celebrate a new beginning.
-DAD: That's the magic of learning about the world. Whatever date you celebrate, make this year full of curiosity, kindness and wonderful discoveries.
-ALL: Happy New Year, CurioKids!
-LEO: Like, share and subscribe for more amazing adventures!
-MIA: And tell us in the comments: what's one thing you want to learn this year?
-VISUAL: CurioKids Club logo and cheerful end screen.
-
-END OF SCRIPT
-
-FACT-CHECK / EDITORIAL NOTES
-1. Avoid claiming that one person invented New Year celebrations. The earliest recorded celebrations date back roughly 4,000 years to ancient Mesopotamia.
-2. The Babylonian Akitu festival was associated with the new year around the spring equinox; calendars and practices varied across periods and places.
-3. Julius Caesar's Julian calendar took effect on January 1, 45 BCE and established January 1 as the start of the year in the Roman calendar.
-4. January is associated with Janus, the Roman god of beginnings and transitions—not Julius Caesar.
-5. Pope Gregory XIII introduced the Gregorian calendar reform in 1582. Adoption spread gradually across countries.
-6. Do not imply that all Indian New Year festivals or all Lunar New Year celebrations happen on January 1. Dates and traditions vary by calendar and community.
-
-RESEARCH REFERENCES
-- University of Hamburg, Centre for the Study of Manuscript Cultures – The New Year and calendar in Ancient Mesopotamia:
-  https://www.csmc.uni-hamburg.de/publications/mesopotamia/2017-12-24.html
-- HISTORY – New Year's: Eve, Day, Traditions & Resolutions:
-  https://www.history.com/articles/new-years
-- American Astronomical Society – Calendar Reform:
-  https://aas.org/posts/news/2017/03/month-astronomical-history-calendar-reform
-- NASA – Calendars and their History:
-  https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html
+TITLE: Who Started New Year? 🎉 The Story for Kids
+COVER: NEW YEAR!
+HASHTAGS: #NewYear #NewYearForKids #HistoryForKids #TheCurioKidsClub
+DESCRIPTION: Who started New Year celebrations, and why is January 1 the first day of the year? Travel back thousands of years to discover the surprising story!
+TITLE_BOARD: 🌙 Ancient Babylon -> 🎉 New Year
+BACKDROP: night sky
+---
+LEO: Mia, who decided that New Year should begin on January first? | 🎉 January 1
+MIA: Nobody invented New Year celebrations all by themselves! People have welcomed a fresh year for thousands of years.
+LEO: Thousands? Where did it begin? | 🏛️ Ancient Babylon
+MIA: One of the earliest recorded New Year festivals was celebrated by the ancient Babylonians, around four thousand years ago. Their new year began in spring, not January!
+LEO: So who brought January first into the picture?
+MIA: A Roman leader named Julius Caesar introduced the Julian calendar in 45 BCE. It made January first the start of the year in the Roman calendar. | 📅 Julian calendar
+LEO: Was January named after Julius?
+MIA: Nope! January was named after Janus, a Roman god linked with beginnings. He was shown with two faces: one looking back and one looking ahead!
+LEO: That's just like remembering last year and getting excited for the new one! | 👀 Past + future
+MIA: Much later, in 1582, Pope Gregory the Thirteenth introduced the Gregorian calendar. It became the calendar most of the world uses today, and it kept January first as New Year's Day.
+LEO: Does everyone celebrate on January first?
+MIA: No! India has New Year festivals like Ugadi, Gudi Padwa and Baisakhi at other times. Different cultures follow different calendars and traditions.
+LEO: What new thing will you learn this year? Ask a grown-up to share your answer in the comments!
+MIA: Ask a grown-up to subscribe to The Curio Kids Club for more amazing discoveries. Happy New Year!
